@@ -22,14 +22,14 @@ jobs:
       - name: Obtener el repositorio
         uses: actions/checkout@v6
 
-      - name: Activar Corepack
-        run: corepack enable
-
       - name: Preparar Node
         uses: actions/setup-node@v6
         with:
-          node-version: 22
+          node-version: 24
           cache: yarn
+
+      - name: Activar Corepack
+        run: corepack enable
 
       - name: Instalar dependencias
         run: yarn install --immutable
@@ -41,10 +41,10 @@ jobs:
         run: yarn release
 
       - name: Preparar GitHub Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
       - name: Empaquetar sitio
-        uses: actions/upload-pages-artifact@v4
+        uses: actions/upload-pages-artifact@v5
         with:
           path: publico
 
@@ -57,4 +57,4 @@ jobs:
     steps:
       - name: Publicar
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
