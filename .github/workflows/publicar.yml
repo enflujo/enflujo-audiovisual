@@ -22,14 +22,15 @@ jobs:
       - name: Obtener el repositorio
         uses: actions/checkout@v6
 
+      # La caché de setup-node invoca Yarn, por eso Corepack debe activarse primero.
+      - name: Activar Corepack
+        run: corepack enable
+
       - name: Preparar Node
         uses: actions/setup-node@v6
         with:
           node-version: 24
           cache: yarn
-
-      - name: Activar Corepack
-        run: corepack enable
 
       - name: Instalar dependencias
         run: yarn install --immutable
