@@ -1,0 +1,18 @@
+---
+import { getCollection } from 'astro:content';
+import PageHeader from '../../components/PageHeader.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { mediaUrl } from '../../lib/media';
+const gallery = (await getCollection('gallery')).sort((a, b) => a.data.orden - b.data.orden);
+---
+<BaseLayout title="Cuaderno visual" description="Pruebas, recorridos y notas visuales de los cursos.">
+  <main class="pagina-listado galeria-pagina">
+    <PageHeader number="06" title="Cuaderno visual" description="Fragmentos del proceso: pruebas de luz, recorridos, errores fértiles y notas hechas con la cámara." />
+    <section class="galeria-reticula">
+      {gallery.map((item, index) => <figure class={`galeria-item galeria-item-${(index % 5) + 1}`}>
+        <img src={mediaUrl(item.data.imagen)} alt={item.data.titulo} loading="lazy" />
+        <figcaption><span>{String(index + 1).padStart(2, '0')} / {item.data.fecha}</span><strong>{item.data.titulo}</strong><p>{item.data.bajada}</p></figcaption>
+      </figure>)}
+    </section>
+  </main>
+</BaseLayout>

@@ -1,0 +1,5 @@
+---
+interface Props { tipo?: string }
+const { tipo = 'nota' } = Astro.props;
+---
+<aside class="mdx-callout"><p>{tipo}</p><div><slot /></div></aside>

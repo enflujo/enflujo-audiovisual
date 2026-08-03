@@ -1,0 +1,98 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import programasArchivados from '../../contenido/programas-archivados.json';
+import { crearCalendario } from '../lib/calendario';
+import { mdxComponents } from '../lib/mdx-components';
+import { route } from '../lib/routes';
+
+interface Props {
+  entry: CollectionEntry<'programs'>;
+  impresion?: boolean;
+}
+
+interface ProgramaArchivado {
+  id: string;
+  curso: string;
+  periodo: string;
+  archivo: string;
+  fechaArchivo: string;
+}
+
+const { entry, impresion = false } = Astro.props;
+const { Content } = await render(entry);
+const edicion = entry.data.edicion;
+if (!edicion) throw new Error(`El programa ${entry.id} no tiene datos de edición.`);
+const calendario = crearCalendario(edicion);
+const semanas = Map.groupBy(calendario, (sesion) => sesion.pausa ?? sesion.semana ?? 'Pausa');
+const pdf = route(`/programas/${entry.data.curso.id}/${edicion.periodo}.pdf`);
+const totalEvaluacion = edicion.entregas.reduce((total, entrega) => total + (entrega.porcentaje ?? 0), 0);
+const archivados = impresion
+  ? []
+  : (programasArchivados as ProgramaArchivado[])
+      .filter((archivo) => archivo.curso === entry.data.curso.id)
+      .sort((a, b) => b.periodo.localeCompare(a.periodo));
+---
+
+<main class:list={['programa-edicion', { 'programa-edicion--impresion': impresion }]} data-programa-periodo={edicion.periodo}>
+  <header class="programa-edicion-portada">
+    <div class="programa-edicion-marca">
+      <img src={route('/ArteHumEdit_Logos-17-1.svg')} alt="Universidad de los Andes · artehum, Facultad de Artes y Humanidades" width="1428" height="248" />
+      <span>{entry.data.codigo}</span>
+    </div>
+    {!impresion && <nav class="migas" aria-label="Ruta de navegación"><a href={route(`/cursos/${entry.data.curso.id}/`)}>{entry.data.curso.id}</a><span>/</span><span>Programa</span></nav>}
+    <div class="programa-edicion-titulo">
+      <p class="sobrelinea">Programa de curso · {edicion.semanas} semanas</p>
+      <h1>{entry.data.titulo.replace('Programa · ', '')}</h1>
+      <p>{entry.data.bajada}</p>
+    </div>
+    <div class="programa-edicion-periodo"><span>Periodo</span><strong>{edicion.periodo}</strong>{edicion.nombreAnterior && <small>Antes: {edicion.nombreAnterior}</small>}</div>
+    {!impresion && <div class="programa-acciones"><a class="boton-linea" href={pdf} download>Descargar programa · PDF ↓</a><a href={route(`/cursos/${entry.data.curso.id}/programa/imprimir/`)} target="_blank">Vista de impresión ↗</a></div>}
+  </header>
+
+  <section class="programa-ficha" aria-label="Información de la edición">
+    <div><dt>Docente</dt><dd>{edicion.encabezado.docente.nombre}</dd><a href={`mailto:${edicion.encabezado.docente.correo}`}>{edicion.encabezado.docente.correo}</a></div>
+    <div><dt>{edicion.encabezado.monitores.length === 1 ? 'Monitoría' : 'Monitorías'}</dt>{edicion.encabezado.monitores.map((monitor) => <><dd>{monitor.nombre}</dd><a href={`mailto:${monitor.correo}`}>{monitor.correo}</a></>)}</div>
+    <div><dt>Horario y lugar</dt><dd>{edicion.encabezado.horario}</dd><span>{edicion.encabezado.salon}</span></div>
+    <div><dt>Atención</dt><dd>{edicion.encabezado.atencion}</dd><span>{edicion.inicio} → {edicion.fin}</span></div>
+  </section>
+
+  <div class="programa-edicion-cuerpo">
+    <article class="prosa programa-prosa"><Content components={mdxComponents} /></article>
+
+    <section class="programa-cronograma" aria-labelledby="titulo-cronograma">
+      <header>
+        <p class="sobrelinea">Calendario generado</p>
+        <h2 id="titulo-cronograma">Cronograma</h2>
+        <p>Las fechas parten del rango, los días de clase y los festivos colombianos. Las entregas se vinculan a una fecha o a un número de sesión.</p>
+        <dl><div><dt>Semanas</dt><dd>{edicion.semanas}</dd></div><div><dt>Sesiones</dt><dd>{calendario.filter((item) => item.numero !== undefined).length}</dd></div><div><dt>Evaluación fechada</dt><dd>{totalEvaluacion} %</dd></div></dl>
+      </header>
+      <div class="programa-semanas">
+        {[...semanas].map(([semana, sesiones]) => <section class:list={['programa-semana', { 'programa-semana--pausa': typeof semana === 'string' }] }>
+          <h3><span>{typeof semana === 'number' ? 'Semana' : 'Pausa'}</span>{typeof semana === 'number' ? String(semana).padStart(2, '0') : '—'}</h3>
+          <ol>
+            {sesiones.map((sesion) => <li class:list={{ entrega: sesion.entrega, festivo: sesion.sinClase }}>
+              <div class="programa-sesion-fecha"><span>{sesion.numero ? String(sesion.numero).padStart(2, '0') : '—'}</span><time datetime={sesion.fecha}>{sesion.fechaLarga}</time></div>
+              <div class="programa-sesion-contenido">
+                {sesion.entrega && <p class="programa-entrega"><span>Entrega</span>{sesion.entrega.porcentaje !== undefined && <strong>{sesion.entrega.porcentaje} %</strong>}</p>}
+                {sesion.pausa && <p class="programa-festivo">Pausa académica</p>}
+                {sesion.festivo && <p class="programa-festivo">Festivo · {sesion.festivo}</p>}
+                <h4>{sesion.entrega?.titulo ?? sesion.titulo}</h4>
+                <p>{sesion.descripcion}</p>
+                {(sesion.entrega?.nota || sesion.nota) && <small>{sesion.entrega?.nota ?? sesion.nota}</small>}
+              </div>
+            </li>)}
+          </ol>
+        </section>)}
+      </div>
+    </section>
+  </div>
+
+  {archivados.length > 0 && <section class="programa-archivo">
+    <p class="sobrelinea">Archivo</p>
+    <h2>Programas anteriores</h2>
+    <p>Versiones cerradas, conservadas únicamente como documentos PDF.</p>
+    <div>{archivados.map((archivo) => <a href={route(archivo.archivo)} download><span>{archivo.periodo}</span><strong>PDF</strong><i>Descargar ↓</i></a>)}</div>
+  </section>}
+
+  {impresion && <footer class="programa-pie-impresion"><span>{entry.data.codigo} · {edicion.periodo}</span><span>Archivo de clase</span></footer>}
+</main>

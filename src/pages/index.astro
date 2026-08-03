@@ -1,0 +1,77 @@
+---
+import { getCollection } from 'astro:content';
+import ContentImage from '../components/ContentImage.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { route } from '../lib/routes';
+
+const courses = (await getCollection('courses')).sort((a, b) => a.data.numero.localeCompare(b.data.numero));
+const references = (await getCollection('references')).sort((a, b) => a.data.orden - b.data.orden);
+const projects = (await getCollection('projects')).filter((item) => item.data.publicado);
+const featured = projects.find((item) => item.data.destacado) ?? projects[0];
+---
+
+<BaseLayout active="inicio" title="Archivo de clase" description="Tres cursos audiovisuales y una biblioteca común de herramientas, referentes y proyectos.">
+  <main>
+    <section class="portada">
+      <div class="portada-meta">
+        <p class="sobrelinea">Cursos de creación / 2026</p>
+        <p>Animación, imagen y sonido<br />como formas de pensamiento.</p>
+      </div>
+      <h1>Tres cursos,<br /><em>un archivo</em><br />en común.</h1>
+      <div class="portada-visual">
+        <div class="portada-marco">
+          <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1600&q=85" alt="Claqueta sobre una mesa de producción audiovisual" />
+        </div>
+        <p class="nota-manuscrita"><span>Vol. 01—03</span> Programas, herramientas y procesos para aprender haciendo.</p>
+      </div>
+      <div class="portada-intro">
+        <span class="numero-grande">*</span>
+        <p>Este sitio contiene los tres cursos y una biblioteca transversal. Cada curso conserva su recorrido; los tutoriales, referentes y proyectos se comparten.</p>
+        <a href={route('/cursos/')} class="enlace-flecha">Explorar los cursos <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section class="franja" aria-label="Índice del sitio">
+      <span>Índice</span><i>01</i><span>Animar</span><i>02</i><span>Observar</span><i>03</i><span>Investigar</span><i>04</i><span>Compartir</span>
+    </section>
+
+    <section class="bloque-recorrido">
+      <div class="seccion-cabecera">
+        <p class="sobrelinea">Cursos / colección 2026</p>
+        <h2>Tres entradas a la creación audiovisual.</h2>
+        <p>Los cursos comparten una biblioteca, pero cada uno organiza sus propias preguntas, ejercicios y ritmos.</p>
+      </div>
+      <ol class="movimientos cursos-lista">
+        {courses.map((course) => <li style={`--curso-color:${course.data.color}`}>
+          <span>{course.data.codigo} / {course.data.duracion}</span>
+          <h3><a href={route(`/cursos/${course.id}/`)}>{course.data.titulo}</a></h3>
+          <p>{course.data.descripcion}</p>
+          <i>{course.data.numero}</i>
+        </li>)}
+      </ol>
+    </section>
+
+    <section class="doble-destacado">
+      <article class="destacado-tutorial">
+        <p class="sobrelinea">Guía para comenzar</p>
+        <h2>Antes de grabar:<br />una lista de decisiones.</h2>
+        <p>No es una lista de equipo. Es una breve secuencia para convertir una intuición en una situación filmable.</p>
+        <a href={route('/tutoriales/antes-de-grabar/')} class="boton-linea">Leer tutorial — 8 min</a>
+      </article>
+      {featured && <article class="destacado-proyecto">
+        <ContentImage src={featured.data.imagen} alt={featured.data.titulo} label={featured.data.tipo} />
+        <div><p class="sobrelinea">Proyecto destacado</p><h2>{featured.data.titulo}</h2><p>{featured.data.bajada}</p><a href={route(`/proyectos/${featured.id}/`)} class="enlace-flecha">Ver proyecto ↗</a></div>
+      </article>}
+    </section>
+
+    <section class="archivo-home">
+      <div><p class="sobrelinea">Archivo en expansión</p><h2>Referentes para<br />mirar con pausa.</h2></div>
+      <div class="archivo-lista">
+        {references.slice(0, 3).map((item, index) => <a href={item.data.enlace} target="_blank" rel="noreferrer">
+          <span>{String(index + 1).padStart(2, '0')}</span><strong>{item.data.titulo}</strong><em>{item.data.tipo}</em><i>↗</i>
+        </a>)}
+        <a href={route('/referentes/')} class="archivo-todo">Abrir el archivo completo</a>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

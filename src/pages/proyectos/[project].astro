@@ -1,0 +1,22 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import ProjectEmbed from '../../components/mdx/ProjectEmbed.astro';
+import Vimeo from '../../components/mdx/Vimeo.astro';
+import YouTube from '../../components/mdx/YouTube.astro';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { mdxComponents } from '../../lib/mdx-components';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.filter((entry) => entry.data.publicado && entry.data.consentimiento).map((entry) => ({ params: { project: entry.id }, props: { entry } }));
+}
+interface Props { entry: CollectionEntry<'projects'> }
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+---
+<ArticleLayout title={entry.data.titulo} description={entry.data.bajada} type={entry.data.tipo} meta={`${entry.data.autor} · ${entry.data.periodo}`} image={entry.data.imagen} backHref="/proyectos/" headings={headings} active="proyectos">
+  {entry.data.embed?.proveedor === 'youtube' && entry.data.embed.id && <YouTube id={entry.data.embed.id} title={entry.data.titulo} />}
+  {entry.data.embed?.proveedor === 'vimeo' && entry.data.embed.id && <Vimeo id={entry.data.embed.id} title={entry.data.titulo} />}
+  {entry.data.embed?.proveedor === 'sitio' && entry.data.embed.url && <ProjectEmbed src={entry.data.embed.url} title={entry.data.titulo} />}
+  <Content components={mdxComponents} />
+</ArticleLayout>

@@ -1,0 +1,9 @@
+---
+import { mediaUrl } from '../../lib/media';
+interface ImageItem { src: string; alt: string; caption?: string }
+interface Props { images: ImageItem[]; columns?: 2 | 3 }
+const { images, columns = 2 } = Astro.props;
+---
+<div class="mdx-gallery" style={`--gallery-columns:${columns}`}>
+  {images.map((image) => <figure><img src={mediaUrl(image.src)} alt={image.alt} loading="lazy" decoding="async" />{image.caption && <figcaption>{image.caption}</figcaption>}</figure>)}
+</div>

@@ -1,0 +1,151 @@
+---
+titulo: Formatos de finalización
+bajada: Cómo relacionar captura, contenedor, códec, profundidad de color y formato de salida antes de comenzar a editar.
+tipo: Técnica
+clase: tutorial
+compartido: true
+cursos: [laboratorio-animacion, taller-audiovisual-1, taller-audiovisual-2]
+duracion: 14 min
+orden: 10
+---
+
+Hoy vamos a tomar una decisión importante: en qué formato van a finalizar su entrega. Es una decisión que se debe tomar desde el principio y tiene que ver con los detalles técnicos que revisamos cuando identificamos las posibilidades de sus cámaras.
+
+Un error común es dejar esta decisión para el final, pero en ese punto ya es demasiado tarde. Si capturamos en un formato que no coincide con el de salida, vamos a tener que transformar nuestro material y eso puede significar cierta degradación. Más crítico aún: si al iniciar nuestro proyecto de edición no tenemos en cuenta el formato en el que queremos finalizar, siempre vamos a tener una sorpresa en el resultado final.
+
+Todo profesional debe conocer muy bien los siguientes conceptos técnicos. Al principio puede ser abrumador, pero con la práctica estos conceptos se van a volver familiares y parte de su vocabulario.
+
+## Captura y salida
+
+### Captura(s)
+
+Pueden ser múltiples formatos si usamos distintas configuraciones en la misma cámara o si usamos diferentes cámaras cuyos formatos no coinciden.
+
+### Salida
+
+En una pieza monocanal conviene definir una base para la línea de tiempo: tamaño, fotogramas por segundo y espacio de color. Sin embargo, del mismo proyecto suelen salir varios archivos: un máster de alta calidad, una copia para la web, otra para revisión y, si es necesario, un DCP. Cada entrega puede usar un contenedor y un códec distintos sin que tengamos que cambiar la estructura creativa del proyecto.
+
+<Callout tipo="decisión inicial">
+  Antes de editar, escribe en una línea dónde se va a reproducir la pieza, cuál será su resolución, cuántos fotogramas
+  por segundo tendrá, en qué espacio de color vas a trabajar y qué archivos debes entregar.
+</Callout>
+
+## Contenedores
+
+Nuestros videos se capturan y se exportan en contenedores. Dentro de ese contenedor existen el video, el audio, los metadatos y, potencialmente, otros archivos como subtítulos y fuentes de audio alternativas.
+
+Ejemplos comunes:
+
+- **.mp4:** universal, compatible con la web y los dispositivos.
+- **.mov:** muy usado en producción y edición, sobre todo en Apple.
+- **.mkv:** flexible, admite casi cualquier códec y puede ser útil para archivo.
+- **.avi:** antiguo y poco eficiente, pero aún usado en algunas capturas.
+
+El contenedor es como la “caja” o la “maleta” donde guardamos nuestras cosas. La caja no determina por sí sola la calidad de la imagen, pero sí afecta la compatibilidad y las funciones disponibles: subtítulos, varias pistas de audio, metadatos o códigos de tiempo.
+
+## Códec
+
+El códec es la tecnología que permite codificar y decodificar el video o el audio. Muchos códecs comprimen la información: algunos lo hacen **con pérdida**, descartando datos para reducir el tamaño, y otros **sin pérdida**, conservando los valores originales aunque el archivo pese menos que uno sin comprimir.
+
+Ejemplos comunes:
+
+- **H.264 / AVC:** muy extendido y compatible; en sus usos habituales comprime con pérdida y balancea calidad y tamaño para la web y las copias de distribución. El códec no convierte los negros en gris. Si una exportación se ve lavada, hay que revisar los niveles de video —limitados o completos—, la gamma, el espacio de color y la interpretación de metadatos.
+- **H.265 / HEVC:** puede lograr una calidad similar a H.264 con menor tasa de datos, especialmente en resoluciones altas, pero exige más procesamiento y no tiene la misma compatibilidad en todos los equipos.
+- **ProRes:** familia de códecs intracuadro con compresión y alta calidad, desarrollada por Apple y muy usada en postproducción. Produce archivos grandes, pero fáciles de editar. Algunos festivales lo reciben como máster, aunque siempre hay que revisar sus especificaciones.
+- **DNxHR:** desarrollado por Avid, similar a ProRes y pensado para edición.
+- **VP9 / AV1:** códecs abiertos orientados a distribución web y _streaming_; AV1 suele comprimir con mayor eficiencia, pero puede ser más lento de codificar.
+
+El códec es “el idioma” o “la forma en que está escrita la película dentro de la caja”. Dos cajas pueden verse iguales —por ejemplo, dos archivos .mp4—, pero una puede estar en H.264 y otra en H.265, y no todos los programas entienden todos los idiomas.
+
+## Relación entre contenedor y códec
+
+Un contenedor puede aceptar varios códecs:
+
+- Un .mp4 puede contener H.264, H.265 o audio AAC, MP3, entre otros.
+- Un .mov puede contener ProRes o DNxHR, pero también H.264.
+
+Lo que define el flujo de trabajo es:
+
+1. ¿Dónde lo vas a reproducir? —compatibilidad—.
+2. ¿Lo vas a editar o solo a reproducir? —fluidez frente a compresión—.
+3. ¿Qué peso y calidad necesitas? —archivo, _streaming_, proyección, web o redes sociales—.
+
+### Guía rápida
+
+| Necesidad              | Contenedor | Códec                | Por qué                                          |
+| ---------------------- | ---------- | -------------------- | ------------------------------------------------ |
+| Editar un cortometraje | .mov       | ProRes 422           | Rápido de manipular; archivos grandes.           |
+| Subir a redes          | .mp4       | H.264                | Muy compatible y relativamente liviano.          |
+| Preservar              | .mkv       | FFV1 v3, sin pérdida | Comprime sin descartar información de la imagen. |
+
+## Profundidad de color
+
+Es la cantidad de niveles disponibles para representar cada componente de la imagen.
+
+- **8 bits:** 256 tonos por canal; RGB ofrece 16,7 millones de colores. Es el estándar en la mayoría de los videos para la web.
+- **10 bits:** 1024 tonos por canal, más de mil millones de colores. Funciona mejor para gradaciones suaves como cielos y pieles.
+- **12 bits o más:** común en intercambio de cine digital, algunos flujos RAW y procesos de finalización. Muchas entregas HDR usan 10 bits.
+
+Es como tener más o menos crayones en una caja de colores. Con 8 bits tienes suficientes para un dibujo común; con 10 o 12 bits puedes pintar degradados suaves sin que aparezcan bandas o cortes.
+
+Cuando hablamos de 10 bits, 12 bits, etc., nos referimos a cuántos niveles puede tener cada componente —por ejemplo R, G y B, o luminancia y crominancia en una señal Y′CbCr—. La profundidad de bits no indica por sí sola el rango dinámico ni el espacio de color, aunque una mayor profundidad permite representar gradaciones con más precisión.
+
+El ojo humano suele ser más sensible al detalle de luminancia que al detalle de color. Por esta razón, muchos formatos reducen la resolución de crominancia para ahorrar datos. Esto se llama **submuestreo de color** y no significa reducir el brillo ni el contraste. H.264 suele distribuirse en 4:2:0, pero el estándar también admite otras profundidades y formas de muestreo según el perfil utilizado.
+
+## Submuestreo de color
+
+Las cifras describen cuántas muestras de crominancia se conservan en relación con las muestras de luminancia. No indican si el archivo está comprimido ni cuántos bits tiene.
+
+### 4:4:4 · sin submuestreo de color
+
+- Cada posición de luminancia conserva muestras correspondientes de crominancia.
+- Calidad máxima, ideal para VFX y _chroma key_.
+- Suele necesitar más datos que 4:2:2 o 4:2:0 bajo condiciones equivalentes, aunque puede estar comprimido.
+- Ejemplo: ProRes 4444 XQ.
+
+### 4:2:2 · reducción moderada
+
+- Conserva toda la resolución vertical de color, pero la reduce a la mitad en el eje horizontal.
+- Buena para _broadcast_ y edición profesional.
+- Mantiene suficiente detalle en bordes y degradados.
+- Ejemplos: ProRes 422 HQ y DNxHR HQX.
+
+### 4:2:0 · reducción fuerte
+
+- Reduce la resolución de color a la mitad tanto en el eje horizontal como en el vertical: un bloque de 2 × 2 muestras de luminancia comparte un par de muestras de crominancia.
+- Calidad perceptualmente buena para consumo doméstico, _streaming_, Blu-ray y cámaras DSLR.
+- Produce más artefactos en _chroma key_, corrección de color agresiva o proyecciones grandes.
+- Ejemplo: entregas habituales en H.264 o H.265.
+
+## Cómo elegir en proyectos audiovisuales
+
+- **Edición pesada / cine:** ProRes en .mov o DNxHR en .mxf/.mov según el programa, preferiblemente en 10 bits si el material y el flujo lo permiten.
+- **Distribución web / redes:** .mp4 + H.264, normalmente en 8 bits.
+- **_Streaming_ 4K / HDR:** .mp4 + H.265 o AV1, mejor en 10 bits.
+- **Archivo / preservación:** conservar la resolución, la cadencia, el muestreo y la profundidad útiles del máster. FFV1 v3 en .mkv ofrece compresión sin pérdida; ProRes 4444, 4444 XQ o 422 HQ son alternativas comprimidas de alta calidad cuando el archivo receptor las acepta.
+
+## Distribución y proyección en salas
+
+Si quieren llevar su proyecto a festivales de cine o distribuirlo en salas, es importante saber sobre el formato DCP.
+
+El **DCP —Digital Cinema Package—** es el paquete usado para la distribución y proyección de cine digital en salas. No es un archivo .mov o .mp4, sino un conjunto de pistas y documentos que incluye:
+
+- **Imagen:** fotogramas comprimidos con JPEG 2000 y envueltos en pistas MXF.
+- **Audio:** PCM lineal sin compresión, normalmente a 24 bits y 48 o 96 kHz, también dentro de pistas MXF. Los archivos de mezcla que recibe quien crea el DCP suelen entregarse como WAV.
+- **Composición, subtítulos y metadatos:** documentos XML que describen, relacionan y sincronizan los elementos del paquete.
+
+El proyector digital de la sala interpreta directamente ese paquete, que tiene estas características:
+
+- **Profundidad de codificación:** la imagen DCP se representa con 12 bits por componente en XYZ. Esto ofrece más precisión de niveles, pero el rango dinámico final depende del máster y del sistema de proyección.
+- **Resoluciones estándar:** 2K —2048 × 1080— y 4K —4096 × 2160—.
+- **Cadencia:** 24 fps es muy común, pero las velocidades aceptadas dependen del tipo de DCP, la sala y las condiciones del festival. Hay que confirmar antes de exportar.
+- **Espacio de color:** XYZ, no sRGB ni Rec.709, usado para estandarizar el intercambio de cine digital.
+- **Protección:** puede estar cifrado con llaves KDM —_Key Delivery Message_— que autorizan a un cine a reproducirlo durante un tiempo y en un proyector específico.
+
+## Para profundizar
+
+- [RFC 9043 · FFV1 Video Coding Format](https://www.rfc-editor.org/rfc/rfc9043.html)
+- [Apple · Acerca de Apple ProRes](https://support.apple.com/102207)
+- [ITU · Recomendación H.264 / AVC](https://www.itu.int/rec/T-REC-H.264)
+- [Library of Congress · Formatos recomendados para imagen en movimiento](https://www.loc.gov/preservation/resources/rfs/moving.html)
+- [DCI · Digital Cinema System Specification](https://documents.dcimovies.com/DCSS/0f7d382dabf6e84847ce7e4413f198f25b81af05/Digital%20Cinema%20System%20Specification.pdf)

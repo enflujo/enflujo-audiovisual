@@ -1,0 +1,19 @@
+---
+import { getCollection } from 'astro:content';
+import PageHeader from '../../components/PageHeader.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { route } from '../../lib/routes';
+const courses = (await getCollection('courses')).sort((a, b) => a.data.numero.localeCompare(b.data.numero));
+---
+<BaseLayout active="cursos" title="Cursos" description="Tres recorridos audiovisuales que comparten una biblioteca común.">
+  <main class="pagina-listado cursos-indice">
+    <PageHeader number="01" title="Cursos" description="Tres recorridos independientes que comparten herramientas, referentes y una galería de procesos." section="Colección de cursos" />
+    <section class="indice-cursos">
+      {courses.map((course) => <a class="indice-curso" href={route(`/cursos/${course.id}/`)} style={`--curso-color:${course.data.color}`}>
+        <span>{course.data.numero}</span>
+        <div><p class="sobrelinea">{course.data.codigo} · {course.data.enfoque}</p><h2>{course.data.titulo}</h2></div>
+        <p>{course.data.descripcion}</p><i>→</i>
+      </a>)}
+    </section>
+  </main>
+</BaseLayout>

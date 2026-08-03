@@ -1,0 +1,18 @@
+---
+import { mediaUrl } from '../lib/media';
+
+interface Props {
+  src?: string;
+  alt: string;
+  label?: string;
+  class?: string;
+  eager?: boolean;
+}
+
+const { src, alt, label = 'Apunte visual', class: className = '', eager = false } = Astro.props;
+---
+
+{src && <figure class={`imagen ${className}`}>
+  <img src={mediaUrl(src)} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+  <figcaption><span>{label}</span><span>↘</span></figcaption>
+</figure>}

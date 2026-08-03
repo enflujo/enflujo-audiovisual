@@ -1,0 +1,16 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import ArticleLayout from '../../../../layouts/ArticleLayout.astro';
+import { mdxComponents } from '../../../../lib/mdx-components';
+
+export async function getStaticPaths() {
+  const materials = await getCollection('materials');
+  return materials.flatMap((entry) => entry.data.compartido || entry.data.borrador ? [] : entry.data.cursos.map((course) => ({ params: { course: course.id, material: entry.id }, props: { entry, courseId: course.id } })));
+}
+interface Props { entry: CollectionEntry<'materials'>; courseId: string }
+const { entry, courseId } = Astro.props;
+const { Content, headings } = await render(entry);
+---
+<ArticleLayout title={entry.data.titulo} description={entry.data.bajada} type={entry.data.tipo} meta={entry.data.duracion} image={entry.data.imagen} backHref={`/cursos/${courseId}/`} headings={headings} active="cursos">
+  <Content components={mdxComponents} />
+</ArticleLayout>

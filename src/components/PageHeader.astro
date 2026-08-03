@@ -1,0 +1,16 @@
+---
+interface Props {
+  number: string;
+  title: string;
+  description: string;
+  section?: string;
+}
+
+const { number, title, description, section = 'Biblioteca común' } = Astro.props;
+---
+
+<header class="pagina-cabecera">
+  <span class="pagina-numero">{number}</span>
+  <div><p class="sobrelinea">{section}</p><h1>{title}</h1></div>
+  <p>{description}</p>
+</header>

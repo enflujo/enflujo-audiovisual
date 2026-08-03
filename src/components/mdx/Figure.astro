@@ -1,0 +1,9 @@
+---
+import { mediaUrl } from '../../lib/media';
+interface Props { src: string; alt: string; caption?: string; credit?: string }
+const { src, alt, caption = '', credit = '' } = Astro.props;
+---
+<figure class="mdx-figure">
+  <img src={mediaUrl(src)} alt={alt} loading="lazy" decoding="async" />
+  {(caption || credit) && <figcaption><span>{caption}</span><span>{credit}</span></figcaption>}
+</figure>

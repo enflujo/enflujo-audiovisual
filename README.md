@@ -1,0 +1,219 @@
+# Archivo de clase
+
+Sitio editorial estático para **Laboratorio de animación**, **Taller Audiovisual I** y **Taller Audiovisual II**. Cada curso conserva su programa y recursos internos; tutoriales, referentes, registros y proyectos forman un archivo común.
+
+La arquitectura usa Astro y colecciones de contenido validadas. El texto vive en Markdown/MDX, el sitio se publica gratis en GitHub Pages y las imágenes pueden comenzar dentro del repositorio para trasladarse después a Cloudflare R2 sin reescribir los componentes.
+
+## Trabajar en local
+
+Necesitas Node.js 22 y Corepack:
+
+```bash
+corepack enable
+yarn install
+yarn dev
+```
+
+Astro mostrará la dirección local. La compilación de producción se comprueba con:
+
+```bash
+yarn build
+```
+
+Este comando valida tipos, cabeceras de contenido, referencias entre colecciones y todas las rutas antes de generar los archivos en `publico`.
+
+## Dónde vive cada cosa
+
+- `contenido/cursos.json`: nombre, código, color y descripción de los tres cursos.
+- `contenido/cursos/<curso>/programa.md`: único programa vigente de cada curso, incluidos sus datos semestrales y calendario.
+- `contenido/programas-archivados.json`: índice de los PDF que decidiste congelar como archivo.
+- `contenido/materiales`: tutoriales compartidos y recursos internos de los cursos.
+- `contenido/referentes`: fichas y enlaces de la biblioteca de referentes.
+- `contenido/proyectos`: proyectos de estudiantes, publicación, consentimiento y embebidos.
+- `contenido/galeria`: registros visuales breves del proceso de clase.
+- `src/content.config.ts`: reglas que validan todas esas colecciones.
+- `src/pages`: plantillas y rutas del sitio.
+- `src/components/mdx`: bloques editoriales disponibles dentro de archivos `.mdx`.
+- `estaticos`: archivos públicos pequeños, iconos y tarjeta social.
+
+## Crear contenido
+
+Para un tutorial compartido, duplica un archivo de `contenido/materiales` y usa esta cabecera:
+
+```md
+---
+titulo: Del material al primer corte
+bajada: Una descripción breve para la tarjeta y la portada.
+tipo: Montaje
+clase: tutorial
+compartido: true
+cursos: [laboratorio-animacion, taller-audiovisual-1, taller-audiovisual-2]
+duracion: 15 min
+orden: 3
+imagen: /imagenes/primer-corte.jpg
+---
+```
+
+Para un recurso interno cambia `clase` a `recurso`, `compartido` a `false` y deja solamente los cursos que deben mostrarlo. El nombre del archivo se convierte en su dirección; por ejemplo, `primer-corte.md` crea `tutoriales/primer-corte/`.
+
+Existe un solo programa web vigente por curso. Los proyectos no aparecen públicamente hasta tener estas dos banderas:
+
+```yaml
+publicado: true
+consentimiento: true
+```
+
+El sitio omite cualquier proyecto que no cumpla ambas condiciones.
+
+## Programa vigente
+
+El archivo `programa.md` de cada curso es la única fuente del programa que se lee en el sitio y del PDF que se descarga. No existe una segunda página web por semestre.
+
+`contenido/cursos/taller-audiovisual-2/programa.md` funciona como ejemplo completo. Su cabecera contiene tres grupos de datos:
+
+- Identificación: curso, código, periodo y nombre anterior.
+- Información variable: docente, monitorías, horario, salón y atención.
+- Calendario: inicio, fin, número de semanas, días de clase, sesiones y entregas.
+
+Los días de clase usan la numeración de JavaScript: domingo `0`, lunes `1`, martes `2`, miércoles `3`, jueves `4`, viernes `5` y sábado `6`.
+
+```yaml
+inicio: '2026-01-20'
+fin: '2026-03-12'
+semanas: 8
+diasClase: [2, 4]
+
+entregas:
+  - sesion: 5
+    titulo: Entrega 1 · Simulacro del final
+    porcentaje: 20
+  - fecha: '2026-02-15'
+    titulo: Entrega fuera del horario de clase
+    porcentaje: 20
+
+pausas:
+  - inicio: '2026-03-16'
+    fin: '2026-03-20'
+    titulo: Semana de receso
+```
+
+El sitio calcula las fechas de las sesiones dentro del rango, comprueba que realmente corresponda a 8 o 16 semanas y vincula cada entrega al número de sesión o a una fecha concreta. Si una entrega cambia de fecha porque se mueve el calendario, no hay que modificarla por separado. Una entrega fechada puede caer fuera del horario de clase y no crea una sesión adicional.
+
+Las pausas académicas se muestran en el cronograma, pero no consumen una de las semanas de contenido. Esto permite registrar el receso o la Semana Santa sin desplazar manualmente la numeración de las sesiones.
+
+Los festivos nacionales colombianos se detectan automáticamente. Cuando coinciden con un día de clase, aparecen como una jornada sin clase y el contenido siguiente avanza a la próxima fecha disponible. Si esto deja sesiones por fuera del rango, la compilación se detiene y pide ampliar la fecha final o añadir una reposición.
+
+Las decisiones particulares del calendario se escriben así:
+
+```yaml
+excepciones:
+  - fecha: '2026-02-10'
+    tipo: sin-clase
+    nota: Jornada institucional.
+  - fecha: '2026-02-14'
+    tipo: reposicion
+    nota: Reposición acordada con el grupo.
+
+festivosAdicionales:
+  - fecha: '2026-07-13'
+    nombre: Festivo nacional adicional
+
+festivosIgnorados: []
+```
+
+Una excepción de tipo `clase` permite dictar una sesión aunque la fecha haya sido identificada como festivo. Las listas de festivos adicionales e ignorados permiten responder a cambios legales o decisiones específicas del calendario universitario sin modificar el generador.
+
+El programa vigente crea automáticamente:
+
+- Una página web en `cursos/<curso>/programa/`.
+- Una vista tipográfica de impresión en `cursos/<curso>/programa/imprimir/`.
+- Un PDF descargable en `programas/<curso>/<periodo>.pdf`.
+- Una copia local del PDF en `output/pdf/<curso>/` para revisión o entrega institucional.
+
+Los PDF se regeneran desde la misma fuente; no se editan manualmente.
+
+## Archivar un programa
+
+Archivar es una decisión manual. El sitio nunca convierte automáticamente el programa vigente en histórico. Cuando una edición esté cerrada:
+
+1. Ejecuta `yarn release` para generar el sitio y el PDF.
+2. Revisa `output/pdf/<curso>/<periodo>.pdf` y confirma que esa es la versión definitiva.
+3. Ejecuta `yarn archivar <curso> <periodo>`. Por ejemplo: `yarn archivar taller-audiovisual-2 2026-1`.
+4. Revisa los cambios de Git y haz commit únicamente cuando quieras congelar esa versión.
+
+El comando se niega a sobrescribir un PDF o a registrar dos veces el mismo periodo. Al aprobarlo, copia el documento definitivo a `estaticos/programas/<curso>/`, que sí queda versionado, y añade su enlace a `contenido/programas-archivados.json`. El histórico público muestra solamente esos PDF: no crea páginas web antiguas.
+
+Después de archivar puedes actualizar el mismo `programa.md` con el periodo siguiente. El PDF archivado no cambia aunque el programa vigente continúe evolucionando.
+
+## Texto enriquecido con MDX
+
+Usa `.md` para páginas principalmente escritas. Cambia la extensión a `.mdx` cuando necesites composiciones más ricas:
+
+```mdx
+<Callout tipo="antes de salir">Lleva una batería adicional y graba diez segundos de prueba.</Callout>
+
+<Figure src="/imagenes/prueba.jpg" alt="Prueba de iluminación" caption="Luz lateral, 17:40." />
+
+<Gallery
+  images={[
+    { src: '/imagenes/plano-01.jpg', alt: 'Primer plano', caption: 'Ensayo 01' },
+    { src: '/imagenes/plano-02.jpg', alt: 'Segundo plano', caption: 'Ensayo 02' },
+  ]}
+/>
+
+<YouTube id="ID_DEL_VIDEO" title="Demostración" />
+<Vimeo id="ID_DEL_VIDEO" title="Proyecto final" />
+<ProjectEmbed src="https://sitio-del-proyecto.example" title="Proyecto interactivo" />
+<Download href="/archivos/plantilla.pdf" titulo="Plantilla de rodaje" meta="PDF · 220 KB" />
+```
+
+Los videos cargan su reproductor solamente cuando alguien decide reproducirlos. Así las páginas largas siguen siendo ligeras aunque contengan varios embebidos.
+
+## Imágenes ahora y en R2 después
+
+Mientras el archivo sea pequeño, guarda imágenes comprimidas en `estaticos/imagenes` y escribe rutas como `/imagenes/fotograma.jpg`. Evita subir videos al repositorio: usa YouTube, Vimeo u otro reproductor embebido.
+
+Cuando el volumen de imágenes crezca, crea un bucket público en Cloudflare R2 y define una única variable:
+
+```env
+PUBLIC_MEDIA_BASE_URL=https://media.tu-dominio.example
+```
+
+Las rutas relativas seguirán siendo iguales en el contenido; `mediaUrl()` les añadirá automáticamente el dominio de R2. Las direcciones externas completas continúan funcionando sin cambios. El archivo `.env.example` documenta la variable y `.env` permanece fuera de Git.
+
+En GitHub configura la misma variable como `PUBLIC_MEDIA_BASE_URL` en **Settings → Secrets and variables → Actions → Variables**. No es necesario activar R2 todavía: dejarla vacía conserva todos los recursos locales.
+
+### Imágenes de la sección Dónde ver
+
+Las plataformas de `contenido/donde-ver.json` forman una colección independiente de los tutoriales y los referentes. Sus fichas pueden filtrarse por región, acceso y tipo de obra.
+
+Para intentar recuperar o actualizar las imágenes públicas que cada plataforma declara en sus metadatos Open Graph:
+
+```bash
+yarn imagenes:donde-ver
+```
+
+El comando guarda las imágenes disponibles en `estaticos/imagenes/donde-ver` e informa cuáles sitios no publican una imagen compatible. Esas fichas usan automáticamente una portada tipográfica. Después de una actualización, comprueba si cambió la extensión del archivo antes de modificar su campo `imagen`.
+
+## Publicar en GitHub Pages
+
+La acción `.github/workflows/publicar.yml` valida, compila y publica cada cambio enviado a `main`.
+
+1. En GitHub abre **Settings → Pages**.
+2. Selecciona **GitHub Actions** como fuente.
+3. Envía los cambios a `main`.
+
+La configuración detecta el nombre del repositorio y genera correctamente las rutas cuando Pages sirve el sitio dentro de una subcarpeta. Si más adelante usas un dominio propio, define `SITE_URL` en las variables de Actions con su URL completa.
+
+## Comandos
+
+- `yarn dev`: servidor local con recarga automática.
+- `yarn build`: valida el contenido y genera el sitio.
+- `yarn pdf`: genera los PDF a partir del último build.
+- `yarn release`: genera el sitio y todos los PDF; es el comando usado para publicar.
+- `yarn archivar <curso> <periodo>`: congela, de forma explícita, un PDF ya revisado.
+- `yarn imagenes:donde-ver`: intenta descargar las imágenes OG de las plataformas de visionado.
+- `yarn preview`: sirve localmente el último build.
+- `yarn lint`: comprueba el formato.
+- `yarn lint:fix`: aplica el formato del repositorio.
+- `yarn check`: ejecuta formato y build en una sola pasada.

@@ -1,0 +1,11 @@
+---
+import { mediaUrl } from '../../lib/media';
+
+interface Props { src: string; title: string; poster?: string }
+const { src, title, poster } = Astro.props;
+---
+<figure class="mdx-project-embed">
+  {poster && <img src={mediaUrl(poster)} alt="" loading="lazy" />}
+  <iframe src={src} title={title} loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms allow-popups" allowfullscreen></iframe>
+  <figcaption><span>{title}</span><a href={src} target="_blank" rel="noreferrer">Abrir aparte ↗</a></figcaption>
+</figure>

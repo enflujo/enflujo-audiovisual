@@ -1,0 +1,7 @@
+---
+interface Props { id: string; title: string }
+const { id, title } = Astro.props;
+---
+<div class="mdx-embed mdx-embed--vimeo" data-video-embed data-provider="vimeo" data-id={id} data-title={title}>
+  <button type="button" aria-label={`Reproducir ${title}`}><span>▶</span>{title}</button>
+</div>

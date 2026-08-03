@@ -1,0 +1,27 @@
+---
+import { getCollection } from 'astro:content';
+import PageHeader from '../../components/PageHeader.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+const references = (await getCollection('references')).sort((a, b) => a.data.orden - b.data.orden);
+const categories = [...new Set(references.flatMap((item) => item.data.etiquetas))];
+---
+<BaseLayout active="referentes" title="Referentes" description="Una estantería de películas, artistas, textos y conversaciones para volver a visitar.">
+  <main class="pagina-listado">
+    <PageHeader number="03" title="Referentes" description="Una estantería imperfecta de películas, artistas, textos y conversaciones para volver a visitar." />
+    <section class="herramientas-archivo">
+      <label><span>Buscar en el archivo</span><input id="busqueda" type="search" placeholder="Título, autor, palabra…" /></label>
+      <div class="filtros" role="group" aria-label="Filtrar referentes">
+        <button class="activo" data-filtro="todos">Todos <sup>{references.length}</sup></button>
+        {categories.map((category) => <button data-filtro={category.toLowerCase()}>{category}</button>)}
+      </div>
+    </section>
+    <section class="referentes-lista" id="resultados">
+      {references.map((item, index) => <article data-busqueda={`${item.data.titulo} ${item.data.autor} ${item.data.bajada}`.toLowerCase()} data-etiquetas={item.data.etiquetas.map((tag) => tag.toLowerCase()).join('|')}>
+        <span>{String(index + 1).padStart(2, '0')}</span>
+        <div><p class="sobrelinea">{item.data.tipo} · {item.data.fecha}</p><h2>{item.data.titulo}</h2><p>{item.data.autor}</p></div>
+        <p>{item.data.bajada}</p><a href={item.data.enlace} target="_blank" rel="noreferrer" aria-label={`Abrir ${item.data.titulo}`}>↗</a>
+      </article>)}
+      <p class="sin-resultados" hidden>No encontramos coincidencias. Prueba otra palabra o categoría.</p>
+    </section>
+  </main>
+</BaseLayout>

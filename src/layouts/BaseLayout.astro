@@ -1,0 +1,180 @@
+---
+import '@fontsource-variable/manrope';
+import '@fontsource-variable/newsreader';
+import '@fontsource-variable/newsreader/wght-italic.css';
+import '../scss/estilos.scss';
+import { route } from '../lib/routes';
+
+interface Props {
+  title?: string;
+  description?: string;
+  active?: string;
+}
+
+const {
+  title = 'Archivo de clase',
+  description = 'Programas, recursos y proyectos de tres cursos audiovisuales.',
+  active = '',
+} = Astro.props;
+
+const links = [
+  { href: '/', label: 'Inicio', key: 'inicio' },
+  { href: '/cursos/', label: 'Cursos', key: 'cursos' },
+  { href: '/tutoriales/', label: 'Tutoriales', key: 'tutoriales' },
+  { href: '/referentes/', label: 'Referentes', key: 'referentes' },
+  { href: '/donde-ver/', label: 'Dónde ver', key: 'donde-ver' },
+  { href: '/proyectos/', label: 'Proyectos', key: 'proyectos' },
+];
+
+const ogImage = new URL(route('/og.png'), Astro.site ?? Astro.url).href;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f3f1ea" />
+    <link rel="icon" href={route('/favicon.ico')} sizes="any" />
+    <link rel="icon" href={route('/favicon.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={route('/apple-touch-icon.png')} />
+    <link rel="manifest" href={route('/sitio.webmanifest')} />
+    <title>{title === 'Archivo de clase' ? title : `${title} — Archivo de clase`}</title>
+    <meta name="description" content={description} />
+    <meta property="og:locale" content="es_CO" />
+    <meta property="og:site_name" content="Archivo de clase" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content="Tres cursos, un archivo en común" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogImage} />
+    <slot name="head" />
+  </head>
+  <body>
+    <header class="cabecera">
+      <a class="marca" href={route('/')}>
+        <span class="marca-sello" aria-hidden="true">A/3</span>
+        <span>Archivo de clase</span>
+      </a>
+      <button class="menu-boton" type="button" aria-expanded="false" aria-controls="navegacion">
+        <span>Menú</span><span aria-hidden="true">＋</span>
+      </button>
+      <nav class="navegacion" id="navegacion" aria-label="Navegación principal">
+        {links.map((link) => <a href={route(link.href)} aria-current={active === link.key ? 'page' : undefined}>{link.label}</a>)}
+      </nav>
+      <a
+        class="firma-institucional"
+        href="https://artehum.uniandes.edu.co/pregrado/nadi/"
+        target="_blank"
+        rel="noreferrer"
+        aria-label="Visitar NADI en la Facultad de Artes y Humanidades de la Universidad de los Andes"
+      >
+        <img
+          src={route('/ArteHumEdit_Logos-17-1.svg')}
+          alt="Universidad de los Andes · artehum, Facultad de Artes y Humanidades"
+          width="1428"
+          height="248"
+        />
+      </a>
+    </header>
+
+    <slot />
+
+    <footer class="pie">
+      <a
+        class="pie-institucional"
+        href="https://artehum.uniandes.edu.co/pregrado/nadi/"
+        target="_blank"
+        rel="noreferrer"
+        aria-label="Visitar NADI en la Facultad de Artes y Humanidades de la Universidad de los Andes"
+      >
+        <span class="sobrelinea">Identidad institucional</span>
+        <img
+          src={route('/ArteHumEdit_Logos-17-1.svg')}
+          alt="Universidad de los Andes · artehum, Facultad de Artes y Humanidades"
+          width="1428"
+          height="248"
+          loading="lazy"
+        />
+      </a>
+      <div>
+        <span class="sobrelinea">Archivo de clase / 2026</span>
+        <p>Tres cursos.<br />Una práctica compartida.</p>
+      </div>
+      <div class="pie-enlaces">
+        <a href={route('/cursos/')}>Cursos y programas</a>
+        <a href={route('/tutoriales/')}>Biblioteca de tutoriales</a>
+        <a href={route('/referentes/')}>Archivo de referentes</a>
+        <a href={route('/donde-ver/')}>Dónde ver obras</a>
+      </div>
+      <p class="pie-nota">Edición 01 · agosto de 2026<br />Contenido abierto y editable.</p>
+    </footer>
+
+    <script>
+      const menuButton = document.querySelector<HTMLButtonElement>('.menu-boton');
+      menuButton?.addEventListener('click', () => {
+        const open = document.body.classList.toggle('menu-abierto');
+        menuButton.setAttribute('aria-expanded', String(open));
+        const symbol = menuButton.lastElementChild;
+        if (symbol) symbol.textContent = open ? '×' : '＋';
+      });
+
+      const search = document.querySelector<HTMLInputElement>('#busqueda');
+      const filterButtons = document.querySelectorAll<HTMLButtonElement>('[data-filtro]');
+      let activeFilter = 'todos';
+
+      const filterResults = () => {
+        const term = search?.value.trim().toLowerCase() ?? '';
+        const items = document.querySelectorAll<HTMLElement>('#resultados > article');
+        let visible = 0;
+        items.forEach((item) => {
+          const matchesText = (item.dataset.busqueda ?? '').includes(term);
+          const matchesCategory =
+            activeFilter === 'todos' || (item.dataset.etiquetas ?? '').split('|').includes(activeFilter);
+          const show = matchesText && matchesCategory;
+          item.hidden = !show;
+          if (show) visible += 1;
+        });
+        const empty = document.querySelector<HTMLElement>('.sin-resultados');
+        if (empty) empty.hidden = visible !== 0;
+      };
+
+      search?.addEventListener('input', filterResults);
+      filterButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+          activeFilter = button.dataset.filtro ?? 'todos';
+          filterButtons.forEach((other) => other.classList.toggle('activo', other === button));
+          filterResults();
+        });
+      });
+
+      document.querySelectorAll<HTMLElement>('[data-video-embed]').forEach((container) => {
+        container.querySelector('button')?.addEventListener('click', () => {
+          const id = container.dataset.id;
+          const title = container.dataset.title ?? 'Video';
+          const source = container.dataset.provider === 'vimeo'
+            ? `https://player.vimeo.com/video/${id}?autoplay=1`
+            : `https://www.youtube-nocookie.com/embed/${id}?autoplay=1`;
+          const iframe = document.createElement('iframe');
+          iframe.src = source;
+          iframe.title = title;
+          iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+          iframe.allowFullscreen = true;
+          container.replaceChildren(iframe);
+        }, { once: true });
+      });
+
+      const progress = document.querySelector<HTMLElement>('.progreso-lectura');
+      if (progress) {
+        const updateProgress = () => {
+          const total = document.documentElement.scrollHeight - window.innerHeight;
+          progress.style.transform = `scaleX(${total > 0 ? Math.min(1, window.scrollY / total) : 0})`;
+        };
+        updateProgress();
+        window.addEventListener('scroll', updateProgress, { passive: true });
+      }
+    </script>
+  </body>
+</html>

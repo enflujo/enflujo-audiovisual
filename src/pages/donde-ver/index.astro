@@ -1,0 +1,123 @@
+---
+import { getCollection } from 'astro:content';
+import PageHeader from '../../components/PageHeader.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { mediaUrl } from '../../lib/media';
+
+const sitios = (await getCollection('viewing')).sort((a, b) => a.data.orden - b.data.orden);
+const filtros = ['Latinoamérica', 'Colombia', 'Animación', 'Documental', 'Videoarte', 'Archivo', 'Gratis'];
+---
+
+<BaseLayout
+  active="donde-ver"
+  title="Dónde ver"
+  description="Plataformas, archivos y cineclubes para encontrar cine, animación, documental y videoarte."
+>
+  <main class="pagina-listado donde-ver-pagina">
+    <PageHeader
+      number="04"
+      title="Dónde ver"
+      description="Una cartografía para encontrar obras completas: cine, animación, documental, videoarte y archivos que vale la pena recorrer."
+    />
+
+    <section class="donde-ver-intro" aria-labelledby="donde-ver-entrada">
+      <p class="sobrelinea">Puerta de entrada</p>
+      <h2 id="donde-ver-entrada">No es una lista de enlaces.<br />Es una ruta para mirar.</h2>
+      <p>
+        La selección prioriza Latinoamérica y el acceso gratuito o de bajo costo. Algunas plataformas cambian su
+        catálogo o aplican restricciones territoriales; cada ficha indica qué conviene esperar antes de entrar.
+      </p>
+    </section>
+
+    <section class="herramientas-archivo donde-ver-herramientas">
+      <label>
+        <span>Buscar una plataforma</span>
+        <input id="donde-ver-busqueda" type="search" placeholder="Cine, país, técnica…" autocomplete="off" />
+      </label>
+      <div class="filtros" role="group" aria-label="Filtrar sitios para ver obras">
+        <button class="activo" type="button" data-biblioteca-filtro="todos">Todos <sup>{sitios.length}</sup></button>
+        {filtros.map((filtro) => <button type="button" data-biblioteca-filtro={filtro.toLowerCase()}>{filtro}</button>)}
+      </div>
+    </section>
+
+    <section class="donde-ver-grid" id="donde-ver-resultados" aria-live="polite">
+      {sitios.map((sitio, index) => {
+        const busqueda = [sitio.data.titulo, sitio.data.bajada, sitio.data.region, sitio.data.utilidad, ...sitio.data.etiquetas]
+          .join(' ')
+          .toLowerCase();
+        const etiquetas = sitio.data.etiquetas.map((etiqueta) => etiqueta.toLowerCase()).join('|');
+        return (
+          <article class="donde-ver-ficha" data-busqueda={busqueda} data-etiquetas={etiquetas}>
+            <a class:list={['donde-ver-imagen', { 'donde-ver-imagen--contain': sitio.data.ajusteImagen === 'contain' }]} href={sitio.data.enlace} target="_blank" rel="noreferrer">
+              {sitio.data.imagen ? (
+                <img src={mediaUrl(sitio.data.imagen)} alt="" loading={index < 4 ? 'eager' : 'lazy'} decoding="async" />
+              ) : (
+                <span class="donde-ver-lamina" aria-hidden="true">
+                  <i>Archivo de clase</i>
+                  <strong>{sitio.data.titulo}</strong>
+                  <em>{String(index + 1).padStart(2, '0')}</em>
+                </span>
+              )}
+              <span class="donde-ver-visita">Visitar sitio ↗</span>
+            </a>
+            <div class="donde-ver-info">
+              <p class="sobrelinea">{sitio.data.tipo} · {sitio.data.region}</p>
+              <h2><a href={sitio.data.enlace} target="_blank" rel="noreferrer">{sitio.data.titulo}</a></h2>
+              <p>{sitio.data.bajada}</p>
+              <dl>
+                <div><dt>Acceso</dt><dd>{sitio.data.acceso}</dd></div>
+                <div><dt>Para qué sirve</dt><dd>{sitio.data.utilidad}</dd></div>
+              </dl>
+              <ul aria-label="Categorías">
+                {sitio.data.etiquetas.slice(0, 4).map((etiqueta) => <li>{etiqueta}</li>)}
+              </ul>
+            </div>
+          </article>
+        );
+      })}
+      <p class="sin-resultados" hidden>No encontramos un sitio con esos criterios. Prueba otra palabra o categoría.</p>
+    </section>
+
+    <aside class="donde-ver-nota">
+      <p class="sobrelinea">Uso en clase · agosto de 2026</p>
+      <p>
+        Que una película sea gratuita para visionado individual no significa automáticamente que pueda proyectarse
+        públicamente. Antes de una proyección colectiva conviene revisar las condiciones educativas o solicitar
+        autorización.
+      </p>
+    </aside>
+  </main>
+
+  <script>
+  const input = document.querySelector<HTMLInputElement>('#donde-ver-busqueda');
+  const botones = document.querySelectorAll<HTMLButtonElement>('[data-biblioteca-filtro]');
+  const fichas = document.querySelectorAll<HTMLElement>('#donde-ver-resultados > article');
+  const vacio = document.querySelector<HTMLElement>('#donde-ver-resultados > .sin-resultados');
+  let filtroActivo = 'todos';
+
+  const aplicarFiltros = () => {
+    const termino = input?.value.trim().toLowerCase() ?? '';
+    let visibles = 0;
+
+    fichas.forEach((ficha) => {
+      const coincideTexto = (ficha.dataset.busqueda ?? '').includes(termino);
+      const coincideFiltro =
+        filtroActivo === 'todos' || (ficha.dataset.etiquetas ?? '').split('|').includes(filtroActivo);
+      const mostrar = coincideTexto && coincideFiltro;
+      ficha.hidden = !mostrar;
+      if (mostrar) visibles += 1;
+    });
+
+    if (vacio) vacio.hidden = visibles !== 0;
+  };
+
+  input?.addEventListener('input', aplicarFiltros);
+  botones.forEach((boton) => {
+    boton.addEventListener('click', () => {
+      filtroActivo = boton.dataset.bibliotecaFiltro ?? 'todos';
+      botones.forEach((otro) => otro.classList.toggle('activo', otro === boton));
+      aplicarFiltros();
+    });
+  });
+  </script>
+</BaseLayout>

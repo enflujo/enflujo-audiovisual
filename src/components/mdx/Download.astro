@@ -1,0 +1,6 @@
+---
+import { mediaUrl } from '../../lib/media';
+interface Props { href: string; formato?: string }
+const { href, formato = 'Archivo' } = Astro.props;
+---
+<a class="mdx-download" href={mediaUrl(href)} download><span><slot /></span><small>{formato}</small><i>↓</i></a>

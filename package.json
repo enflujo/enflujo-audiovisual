@@ -1,0 +1,38 @@
+{
+  "name": "taller-audiovisual",
+  "packageManager": "yarn@4.18.0",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "pdf": "node scripts/generar-pdfs.mjs",
+    "archivar": "node scripts/archivar-programa.mjs",
+    "imagenes:donde-ver": "node scripts/actualizar-imagenes-donde-ver.mjs",
+    "release": "yarn build && yarn pdf",
+    "typecheck": "astro check",
+    "check": "yarn lint && yarn build",
+    "preview": "astro preview",
+    "lint": "prettier --check .",
+    "lint:fix": "prettier --write --list-different ."
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.5.4",
+    "cssnano": "^8.0.2",
+    "playwright-core": "^1.62.1",
+    "postcss": "^8.5.25",
+    "prettier": "^3.9.6",
+    "sass": "^1.102.0",
+    "typescript": "^6.0.0"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.10",
+    "@astrojs/mdx": "^7.0.5",
+    "@astrojs/sitemap": "^3.7.3",
+    "@fontsource-variable/manrope": "^5.3.0",
+    "@fontsource-variable/newsreader": "^5.3.0",
+    "astro": "^7.1.6",
+    "colombian-holidays": "^7.1.2"
+  }
+}

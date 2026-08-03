@@ -1,0 +1,220 @@
+---
+titulo: Corrección de color y LUTs en DaVinci Resolve
+bajada: Un taller para construir una corrección base consistente, separar corrección y estilo, y aplicar LUTs con criterio.
+tipo: Color
+clase: tutorial
+compartido: true
+cursos: [laboratorio-animacion, taller-audiovisual-1, taller-audiovisual-2]
+duracion: 25 min
+orden: 11
+---
+
+Al finalizar este módulo deberán poder:
+
+- Diferenciar corrección de color, estilo y LUT.
+- Construir una corrección base consistente.
+- Aplicar LUTs con criterio, no como filtro automático.
+- Evaluar cuándo un LUT funciona y cuándo no.
+
+## Parte 1 · Conceptos fundamentales
+
+### Qué es corrección de color
+
+La corrección de color es el proceso de ajustar una imagen para que sea técnicamente consistente y visualmente creíble. Incluye:
+
+- Exposición.
+- Balance de blancos.
+- Contraste.
+- Saturación base.
+
+El objetivo es lograr una imagen neutra y usable antes de pensar en un estilo visual.
+
+### Qué es un estilo
+
+Un estilo es una decisión estética y narrativa. Define la atmósfera, la emoción y el estilo visual del proyecto.
+
+- Una imagen fría puede producir una sensación distante.
+- Una imagen cálida puede producir una sensación íntima.
+
+### Qué es un LUT
+
+Un LUT —_Look-Up Table_— es un archivo que transforma valores de color. Es una tabla que funciona así:
+
+> Si entra este color, sale este otro color.
+
+No mejora automáticamente la imagen. No corrige la exposición ni el balance de blancos. Solo transforma.
+
+<Callout tipo="idea clave">
+  LUT = traductor de color. No decide qué quieres decir; solo traduce lo que ya existe.
+</Callout>
+
+### Tipos de LUT
+
+**LUT 1D:** transforma cada canal por separado mediante una curva de entrada y salida. Sirve, por ejemplo, para modificar gamma o contraste, pero no puede mezclar los canales entre sí para hacer transformaciones complejas de tono y saturación.
+
+**LUT 3D:** transforma combinaciones de valores de rojo, verde y azul. Puede modificar las relaciones entre canales y producir cambios complejos de color.
+
+Los LUTs funcionan por mapeo: un píxel con valor X entra y sale convertido a valor Y.
+
+### Advertencia importante
+
+Un LUT solo produce el resultado previsto cuando recibe el tipo de señal para el que fue creado: un espacio de color y una gamma específicos. Si un LUT espera ARRI LogC y recibe Rec.709, por ejemplo, la transformación será incorrecta aunque la imagen esté bien expuesta.
+
+Además, un LUT no analiza la imagen. Puede incluir una transformación técnica o un estilo, pero no detecta ni corrige por sí solo una exposición o un balance de blancos equivocados en cada plano.
+
+### Riesgo creativo del uso excesivo
+
+El uso indiscriminado de LUTs puede generar:
+
+- Estéticas genéricas.
+- Homogeneización visual.
+- Dependencia de archivos externos, que se deben incluir cuando se mueve el proyecto de un computador a otro.
+- Pérdida de intención narrativa.
+
+Aprendan a usarlos, pero con criterio.
+
+## Parte 2 · Flujo de trabajo en DaVinci Resolve
+
+### Antes de crear nodos · gestión de color
+
+Primero hay que decirle a Resolve cómo está codificado el material de cámara y cuál será el espacio de salida. Hay dos caminos posibles:
+
+1. **Proyecto gestionado por color:** usar DaVinci YRGB Color Managed o ACES y asignar correctamente el espacio de entrada de cada clip. Resolve se encarga de las transformaciones hacia el espacio de trabajo y la salida.
+2. **Proyecto manual:** usar nodos Color Space Transform —CST— o LUTs técnicos para convertir entre espacios. En este caso hay que conocer con precisión qué recibe y qué entrega cada transformación.
+
+<Callout tipo="evitar doble transformación">
+  Si el proyecto ya convierte automáticamente el material Log, no apliques además un LUT técnico Log → Rec.709. La
+  imagen quedaría transformada dos veces.
+</Callout>
+
+### Orden recomendado para este taller
+
+1. Confirmar el espacio de entrada y la gestión de color.
+2. Corregir exposición y balance de blancos.
+3. Igualar los planos entre sí.
+4. Construir el estilo o aplicar un LUT creativo compatible con el espacio de trabajo.
+5. Hacer ajustes finales y comprobar la salida en los scopes.
+
+### Estructura de nodos recomendada
+
+En un proyecto gestionado por color, una estructura sencilla puede ser:
+
+| Nodo   | Función                                                     |
+| ------ | ----------------------------------------------------------- |
+| Node 1 | Exposición y balance de blancos                             |
+| Node 2 | Igualación y correcciones secundarias                       |
+| Node 3 | Estilo o LUT creativo compatible con el espacio de la línea |
+| Node 4 | Ajustes finales, solo si son necesarios                     |
+
+Las transformaciones de entrada y salida las gestiona el proyecto. En un flujo manual pueden aparecer nodos CST antes y después de estos ajustes; por eso no existe un orden universal que sirva para cualquier LUT.
+
+## Parte 3 · Taller 1: corrección base
+
+El objetivo es construir una imagen neutra y consistente.
+
+Descarga material original de cámara desde alguna de estas fuentes:
+
+- [Blackmagic Design · Camera Original File](https://www.blackmagicdesign.com/uk/products/blackmagicpocketcinemacamera/gallery)
+- [ARRI · ARRIRAW sample footage](https://www.arri.com/en/learn-help/learn-help-camera-system/camera-sample-footage-reference-image)
+- [Sony Cinematography · Test footage](https://sony-cinematography.com/testfootage/)
+
+### Paso 1 · Ajustar exposición
+
+Busca:
+
+- Piel natural.
+- Conservar textura en las altas luces cuando forme parte de la intención.
+- Evitar recortes accidentales en blancos y negros.
+- Una distribución tonal coherente con la escena, comprobada en el waveform además del monitor.
+
+### Paso 2 · Balance de blancos
+
+Busca:
+
+- Elementos que deban ser neutros sin dominantes no deseadas.
+- Piel creíble.
+
+No neutralices una luz cálida o fría cuando esa dominante sea parte de la escena.
+
+### Paso 3 · Ajustar contraste
+
+Busca una separación clara entre sombras, medios y altas luces.
+
+### Paso 4 · Saturación base
+
+Mejor quedarse corto que saturar demasiado.
+
+### Validación
+
+Antes de continuar, revisa la imagen y los scopes:
+
+- ¿La piel se ve natural?
+- ¿Las sombras no están lavadas?
+- ¿Las zonas brillantes aún tienen textura o se volvieron blanco plano?
+  - Camisa blanca con textura → bien.
+  - Camisa completamente blanca, sin textura → recortada.
+- ¿La imagen se siente consistente?
+
+### Entrega del taller 1
+
+Exportar una **base consistente**, sin un estilo añadido que dificulte comparar los planos.
+
+## Parte 4 · Taller 2: LUTs
+
+El objetivo es usar los LUTs como herramienta, no como filtro automático.
+
+### Paso 1 · Verificar y aplicar el LUT
+
+Comprueba qué espacio de entrada espera cada LUT. Después, aplica mínimo dos LUTs creativos compatibles sobre la base corregida. Un LUT técnico de conversión no es una alternativa estética y no se debe comparar como si fuera un _look_.
+
+### Paso 2 · Controlar intensidad
+
+Si es necesario, reduce la intensidad del LUT usando _Key Output_.
+
+### Paso 3 · Alimentar y ajustar el LUT
+
+Si algo se rompe, revisa primero que el LUT reciba el espacio correcto. Después usa un nodo anterior al LUT para ajustar la señal que entra y uno posterior para retoques finales. Esto suele funcionar mejor que intentar reparar todo después de la transformación.
+
+### Ejercicio de análisis
+
+Completa esta tabla para cada prueba:
+
+| LUT | Qué mejora | Qué rompe | Qué emoción genera |
+| --- | ---------- | --------- | ------------------ |
+|     |            |           |                    |
+|     |            |           |                    |
+
+## Parte 5 · Evaluación crítica
+
+Responde:
+
+- ¿Por qué usar este LUT?
+- ¿Cuándo no lo usarías?
+- ¿Qué hace mejor que un ajuste manual?
+
+## Parte 6 · Bibliotecas de LUTs
+
+### [FreshLUTs](https://freshluts.com/)
+
+Colección grande de LUTs gratuitos con estilos cinematográficos y creativos.
+
+### [Uppbeat](https://uppbeat.io/luts)
+
+Colección de LUTs creativos. Revisa la licencia y el espacio de entrada indicado para cada descarga.
+
+### [FixThePhoto](https://fixthephoto.com/free-luts)
+
+Colecciones organizadas por estilos como cine, GoPro, retro y _vlog_.
+
+### [PremiumBeat](https://www.premiumbeat.com/blog/29-free-luts-for-video/)
+
+Colección curada para estilos comerciales.
+
+### Recomendación de uso
+
+No descarguen LUTs para “arreglar” material. Descárguenlos para probar estilos, comparar resultados y entender transformaciones.
+
+## Para profundizar
+
+- [Blackmagic Design · Gestión profesional del color](https://www.blackmagicdesign.com/es/products/davinciresolve/color)
+- [Blackmagic Design · Manuales de DaVinci Resolve](https://www.blackmagicdesign.com/support/family/davinci-resolve-and-fusion)

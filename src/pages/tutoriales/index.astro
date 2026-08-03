@@ -1,0 +1,28 @@
+---
+import { getCollection } from 'astro:content';
+import ContentImage from '../../components/ContentImage.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { route } from '../../lib/routes';
+const tutorials = (await getCollection('materials'))
+  .filter((item) => item.data.compartido && !item.data.borrador)
+  .sort((a, b) => a.data.orden - b.data.orden);
+---
+<BaseLayout active="tutoriales" title="Tutoriales" description="Guías compartidas para resolver asuntos técnicos sin separar la herramienta de las decisiones creativas.">
+  <main class="pagina-listado">
+    <PageHeader number="02" title="Tutoriales" description="Guías breves para resolver asuntos técnicos sin separar la herramienta de las decisiones creativas." />
+    <section class="tutoriales-grid">
+      {tutorials.map((item, index) => <article class="tutorial-ficha">
+        <a href={route(`/tutoriales/${item.id}/`)}>
+          <span class="tutorial-numero">{String(index + 1).padStart(2, '0')}</span>
+          {item.data.imagen
+            ? <ContentImage src={item.data.imagen} alt={item.data.titulo} label={item.data.tipo} />
+            : <div class="tutorial-lamina" aria-hidden="true"><span>Archivo de clase</span><strong>{String(index + 1).padStart(2, '0')}</strong><i>{item.data.tipo}</i></div>}
+          <div class="tutorial-texto">
+            <p class="sobrelinea">{item.data.tipo} · {item.data.duracion}</p><h2>{item.data.titulo}</h2><p>{item.data.bajada}</p><span class="leer">Abrir guía ↗</span>
+          </div>
+        </a>
+      </article>)}
+    </section>
+  </main>
+</BaseLayout>

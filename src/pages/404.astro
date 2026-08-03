@@ -1,0 +1,7 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { route } from '../lib/routes';
+---
+<BaseLayout title="Página no encontrada">
+  <main class="no-encontrada"><p class="sobrelinea">Error 404</p><h1>Esta escena no estaba en el guion.</h1><p>La página que buscas cambió de lugar o todavía no existe.</p><a href={route('/')} class="boton-linea">Volver al inicio →</a></main>
+</BaseLayout>

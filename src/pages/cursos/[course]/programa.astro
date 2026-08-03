@@ -1,0 +1,25 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import ProgramEdition from '../../../components/ProgramEdition.astro';
+import ArticleLayout from '../../../layouts/ArticleLayout.astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { mdxComponents } from '../../../lib/mdx-components';
+
+export async function getStaticPaths() {
+  const programs = await getCollection('programs');
+  return programs.map((entry) => ({ params: { course: entry.data.curso.id }, props: { entry } }));
+}
+
+interface Props { entry: CollectionEntry<'programs'> }
+const { entry } = Astro.props;
+const rendered = entry.data.edicion ? undefined : await render(entry);
+---
+{entry.data.edicion ? (
+  <BaseLayout active="cursos" title={`${entry.data.titulo} · ${entry.data.edicion.periodo}`} description={entry.data.bajada}>
+    <ProgramEdition entry={entry} />
+  </BaseLayout>
+) : (
+  <ArticleLayout title={entry.data.titulo} description={entry.data.bajada} type={entry.data.tipo} meta={entry.data.duracion} image={entry.data.imagen} backHref={`/cursos/${entry.data.curso.id}/`} headings={rendered?.headings ?? []} active="cursos">
+    {rendered && <rendered.Content components={mdxComponents} />}
+  </ArticleLayout>
+)}

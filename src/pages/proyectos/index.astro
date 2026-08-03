@@ -1,0 +1,23 @@
+---
+import { getCollection } from 'astro:content';
+import ContentImage from '../../components/ContentImage.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { route } from '../../lib/routes';
+const projects = (await getCollection('projects')).filter((item) => item.data.publicado && item.data.consentimiento).sort((a, b) => a.data.orden - b.data.orden);
+const categories = [...new Set(projects.flatMap((item) => item.data.etiquetas))];
+---
+<BaseLayout active="proyectos" title="Proyectos" description="Galería compartida de trabajos y procesos de los tres cursos.">
+  <main class="pagina-listado proyectos-pagina">
+    <PageHeader number="05" title="Proyectos" description="La galería compartida reúne ejercicios terminados y procesos todavía abiertos de los tres cursos." />
+    <div class="filtros proyectos-filtros" role="group" aria-label="Filtrar proyectos">
+      <button class="activo" data-filtro="todos">Todos</button>{categories.map((category) => <button data-filtro={category.toLowerCase()}>{category}</button>)}
+    </div>
+    <section class="proyectos-grid" id="resultados">
+      {projects.map((item, index) => <article class:list={['proyecto-ficha', { 'proyecto-ancho': index === 0 }]} data-etiquetas={item.data.etiquetas.map((tag) => tag.toLowerCase()).join('|')} data-busqueda={`${item.data.titulo} ${item.data.autor}`.toLowerCase()}>
+        <a class="proyecto-imagen-enlace" href={route(`/proyectos/${item.id}/`)}><ContentImage src={item.data.imagen} alt={item.data.titulo} label={item.data.tipo} /></a>
+        <div class="proyecto-info"><p class="sobrelinea">{item.data.tipo} · {item.data.fecha}</p><h2><a href={route(`/proyectos/${item.id}/`)}>{item.data.titulo}</a></h2><p>Por {item.data.autor}</p><p>{item.data.bajada}</p></div>
+      </article>)}
+    </section>
+  </main>
+</BaseLayout>

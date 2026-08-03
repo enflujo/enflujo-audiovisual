@@ -1,0 +1,55 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { route } from '../../lib/routes';
+
+export async function getStaticPaths() {
+  const courses = await getCollection('courses');
+  return courses.map((course) => ({ params: { course: course.id }, props: { course } }));
+}
+
+interface Props { course: CollectionEntry<'courses'> }
+const { course } = Astro.props;
+const programs = await getCollection('programs');
+const materials = await getCollection('materials');
+const program = programs.find((item) => item.data.curso.id === course.id);
+const resources = materials
+  .filter((item) => !item.data.borrador && !item.data.compartido && item.data.cursos.some((ref) => ref.id === course.id))
+  .sort((a, b) => a.data.orden - b.data.orden);
+---
+<BaseLayout active="cursos" title={course.data.titulo} description={course.data.descripcion}>
+  <main class="curso-pagina" style={`--curso-color:${course.data.color}`}>
+    <header class="curso-portada">
+      <nav class="migas" aria-label="Ruta de navegación"><a href={route('/cursos/')}>Cursos</a><span>/</span><span>{course.data.codigo}</span></nav>
+      <span class="curso-folio">{course.data.numero}</span>
+      <div class="curso-titulo"><p class="sobrelinea">{course.data.enfoque}</p><h1>{course.data.titulo}</h1></div>
+      <p class="curso-bajada">{course.data.descripcion}</p>
+      <dl class="curso-datos"><div><dt>Duración</dt><dd>{course.data.duracion}</dd></div><div><dt>Edición</dt><dd>{course.data.periodo}</dd></div><div><dt>Recursos propios</dt><dd>{resources.length}</dd></div></dl>
+    </header>
+    <nav class="curso-subnav" aria-label="Contenido del curso">
+      <span>{course.data.codigo}</span><a href="#programa">Programa</a><a href="#recursos">Recursos internos</a><a href={route('/referentes/')}>Biblioteca común ↗</a>
+    </nav>
+    <section class="curso-programa" id="programa">
+      <div><p class="sobrelinea">01 / Programa</p><span class="marca-color" aria-hidden="true"></span></div>
+      <div>
+        <h2>{program?.data.titulo ?? 'Programa en preparación'}</h2>
+        <p>{program?.data.bajada ?? 'El programa de este curso estará disponible próximamente.'}</p>
+        {program && <a href={route(`/cursos/${course.id}/programa/`)} class="boton-linea">Leer el programa completo →</a>}
+      </div>
+    </section>
+    <section class="curso-recursos" id="recursos">
+      <header><p class="sobrelinea">02 / Recursos internos</p><h2>Materiales para este curso.</h2><p>Guías, plantillas y protocolos ligados al recorrido de {course.data.tituloCorto}.</p></header>
+      <div class="recursos-curso-lista">
+        {resources.map((item, index) => <a href={route(`/cursos/${course.id}/recursos/${item.id}/`)}>
+          <span>{String(index + 1).padStart(2, '0')}</span>
+          <div><p class="sobrelinea">{item.data.tipo} · {item.data.duracion}</p><h3>{item.data.titulo}</h3></div>
+          <p>{item.data.bajada}</p><i>↗</i>
+        </a>)}
+      </div>
+    </section>
+    <section class="biblioteca-llamado">
+      <p class="sobrelinea">Biblioteca transversal</p><h2>Lo que se comparte<br />entre los tres cursos.</h2>
+      <div><a href={route('/tutoriales/')}>Tutoriales →</a><a href={route('/referentes/')}>Referentes →</a><a href={route('/donde-ver/')}>Dónde ver →</a><a href={route('/proyectos/')}>Proyectos →</a></div>
+    </section>
+  </main>
+</BaseLayout>

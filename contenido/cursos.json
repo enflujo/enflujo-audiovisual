@@ -1,0 +1,38 @@
+[
+  {
+    "id": "laboratorio-animacion",
+    "codigo": "CPER 1005",
+    "numero": "01",
+    "titulo": "Laboratorio de animación",
+    "tituloCorto": "Animación",
+    "descripcion": "Movimiento, ritmo y transformación mediante técnicas análogas, digitales e híbridas.",
+    "enfoque": "Materia / tiempo / sistema",
+    "color": "#283bb8",
+    "duracion": "16 semanas",
+    "periodo": "2026-1"
+  },
+  {
+    "id": "taller-audiovisual-1",
+    "codigo": "AV1",
+    "numero": "02",
+    "titulo": "Taller Audiovisual I",
+    "tituloCorto": "Audiovisual I",
+    "descripcion": "Una introducción a la observación, el registro, la puesta en escena y el montaje.",
+    "enfoque": "Observar / registrar / montar",
+    "color": "#a7c71d",
+    "duracion": "16 semanas",
+    "periodo": "2026—02"
+  },
+  {
+    "id": "taller-audiovisual-2",
+    "codigo": "CPER 2302",
+    "numero": "03",
+    "titulo": "Taller Audiovisual II",
+    "tituloCorto": "Audiovisual II",
+    "descripcion": "Investigación y acompañamiento para desarrollar una pieza propia hasta su forma pública.",
+    "enfoque": "Investigar / probar / publicar",
+    "color": "#e65c3b",
+    "duracion": "16 semanas",
+    "periodo": "2026-1"
+  }
+]

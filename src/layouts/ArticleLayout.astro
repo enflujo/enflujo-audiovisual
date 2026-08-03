@@ -1,0 +1,40 @@
+---
+import type { MarkdownHeading } from 'astro';
+import { mediaUrl } from '../lib/media';
+import { route } from '../lib/routes';
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  type: string;
+  meta?: string;
+  image?: string;
+  backHref: string;
+  headings?: MarkdownHeading[];
+  active?: string;
+}
+
+const { title, description, type, meta = '', image, backHref, headings = [], active = '' } = Astro.props;
+const indexHeadings = headings.filter((heading) => heading.depth === 2);
+---
+
+<BaseLayout title={title} description={description} active={active}>
+  <main class="pagina-articulo">
+    <div class="progreso-lectura" aria-hidden="true"></div>
+    <header class="articulo-portada">
+      <div class="articulo-tipo"><span>{type}</span><span>{meta}</span></div>
+      <h1>{title}</h1>
+      <p>{description}</p>
+      {image && <img src={mediaUrl(image)} alt={title} />}
+    </header>
+    <div class="articulo-cuerpo">
+      <aside class="articulo-indice">
+        <p class="sobrelinea">En esta página</p>
+        {indexHeadings.map((heading, index) => <a href={`#${heading.slug}`}><span>{String(index + 1).padStart(2, '0')}</span>{heading.text}</a>)}
+        <a class="volver" href={route(backHref)}>← Volver</a>
+      </aside>
+      <article class="prosa"><slot /></article>
+    </div>
+  </main>
+</BaseLayout>
