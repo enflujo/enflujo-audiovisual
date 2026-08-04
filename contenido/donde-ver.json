@@ -57,6 +57,7 @@
     "utilidad": "Documental corto, cine comunitario e investigación temática.",
     "etiquetas": ["Latinoamérica", "Documental", "Cortometraje", "Gratis"],
     "enlace": "https://curtadoc.com.br/es/acervo/",
+    "imagen": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTychpCfHjGpSDmM525ygEJbweMshMD6LKU73W3Tl9UI2A4OizWnF_tZVM5&s=10",
     "orden": 4
   },
   {
@@ -87,6 +88,7 @@
     "utilidad": "Memoria audiovisual, restauración e historia del cine chileno.",
     "etiquetas": ["Chile", "Cine", "Archivo", "Animación", "Gratis"],
     "enlace": "https://cinetecanacional.gob.cl/cineteca-online/",
+    "imagen": "https://cdn.cclm.cl/web/wp-content/uploads/2023/08/Chile-11-de-septiembre-de-1974-02-800x400.jpg",
     "orden": 6
   },
   {
@@ -101,7 +103,23 @@
     "utilidad": "Cine chileno contemporáneo y recorridos históricos.",
     "etiquetas": ["Chile", "Cine", "Animación", "Gratis"],
     "enlace": "https://ondamedia.cl/",
+    "imagen": "https://lavozdelosquesobran.cl/wp-content/uploads/2020/07/fondo_om_03.png.webp",
     "orden": 7
+  },
+  {
+    "id": "play-ficvaldivia",
+    "publicado": true,
+    "titulo": "Play FICValdivia",
+    "bajada": "Películas y colecciones vinculadas al Festival Internacional de Cine de Valdivia: cineastas, primeras obras, memoria regional y programas para públicos jóvenes y familiares.",
+    "tipo": "Plataforma de festival",
+    "region": "Chile",
+    "acceso": "Gratis; la disponibilidad puede variar según cada colección u obra.",
+    "accesoTipo": "gratuito",
+    "utilidad": "Cine chileno independiente, memoria del festival y formación de públicos.",
+    "etiquetas": ["Chile", "Cine", "Festivales", "Archivo", "Gratis"],
+    "enlace": "https://playficvaldivia.cl/",
+    "imagen": "https://ficvaldivia.cl/wp-content/uploads/2026/04/Coleccion-Seleccion-Oficial-FICValdivia-jueves-23_4k-portada-scaled.jpg",
+    "orden": 8
   },
   {
     "id": "pammtv",
@@ -116,7 +134,7 @@
     "etiquetas": ["Latinoamérica", "Videoarte", "Performance", "Gratis"],
     "enlace": "https://www.pamm.tv/",
     "imagen": "/imagenes/donde-ver/pammtv.png",
-    "orden": 8
+    "orden": 9
   },
   {
     "id": "porta-curtas",
@@ -132,7 +150,7 @@
     "enlace": "https://www.portacurtas.org.br/",
     "imagen": "/imagenes/donde-ver/porta-curtas.jpg",
     "ajusteImagen": "contain",
-    "orden": 9
+    "orden": 10
   },
   {
     "id": "itau-cultural-play",
@@ -147,7 +165,7 @@
     "etiquetas": ["Brasil", "Cine", "Documental", "Animación", "Gratis"],
     "enlace": "https://www.itaucultural.org.br/ic-play",
     "imagen": "/imagenes/donde-ver/itau-cultural-play.png",
-    "orden": 10
+    "orden": 11
   },
   {
     "id": "bcc",
@@ -161,7 +179,8 @@
     "utilidad": "Preservación, arqueología de medios e historia del cine brasileño.",
     "etiquetas": ["Brasil", "Archivo", "Cine", "Gratis"],
     "enlace": "https://bcc.org.br/",
-    "orden": 11
+    "imagen": "https://m.media-amazon.com/images/M/MV5BNzA4ZjQ1MTQtZTEyZC00YmNmLWJkN2ItNWJjYWY0YmU0ZTdjXkEyXkFqcGc@._V1_.jpg",
+    "orden": 12
   },
   {
     "id": "videobrasil",
@@ -175,7 +194,7 @@
     "utilidad": "Videoarte, performance y prácticas poscoloniales.",
     "etiquetas": ["Latinoamérica", "Videoarte", "Archivo", "Performance", "Gratis"],
     "enlace": "https://site.videobrasil.org.br/",
-    "orden": 12
+    "orden": 13
   },
   {
     "id": "tela-brasil",
@@ -189,7 +208,7 @@
     "utilidad": "Memoria audiovisual y artes brasileñas.",
     "etiquetas": ["Brasil", "Cine", "Archivo", "Animación", "Gratis"],
     "enlace": "https://telabrasil.cultura.gov.br/",
-    "orden": 13
+    "orden": 14
   },
   {
     "id": "nfb",
@@ -203,9 +222,9 @@
     "utilidad": "Animación, documental creativo y cine indígena.",
     "etiquetas": ["Internacional", "Animación", "Documental", "Experimental", "Gratis"],
     "enlace": "https://www.nfb.ca/",
-    "imagen": "/imagenes/donde-ver/nfb.png",
+    "imagen": "https://proyectoidis.org/wp-content/uploads/1939/08/DSC02000-Small.jpg",
     "ajusteImagen": "contain",
-    "orden": 14
+    "orden": 15
   },
   {
     "id": "e-flux-film",
@@ -220,7 +239,7 @@
     "etiquetas": ["Internacional", "Videoarte", "Experimental", "Textos", "Gratis"],
     "enlace": "https://www.e-flux.com/film/online-programs",
     "imagen": "/imagenes/donde-ver/e-flux-film.png",
-    "orden": 15
+    "orden": 16
   },
   {
     "id": "le-cinema-club",
@@ -234,7 +253,7 @@
     "utilidad": "Curaduría, cortometraje y descubrimiento semanal.",
     "etiquetas": ["Internacional", "Cine", "Cortometraje", "Gratis"],
     "enlace": "https://www.lecinemaclub.com/",
-    "orden": 16
+    "orden": 17
   },
   {
     "id": "another-screen",
@@ -249,7 +268,7 @@
     "etiquetas": ["Internacional", "Cine", "Feminismos", "Archivo", "Gratis"],
     "enlace": "https://www.another-screen.com/",
     "imagen": "/imagenes/donde-ver/another-screen.jpg",
-    "orden": 17
+    "orden": 18
   },
   {
     "id": "festival-scope",
@@ -264,7 +283,7 @@
     "etiquetas": ["Internacional", "Festivales", "Cine", "Cortometraje"],
     "enlace": "https://www.festivalscope.com/",
     "imagen": "/imagenes/donde-ver/festival-scope.png",
-    "orden": 18
+    "orden": 19
   },
   {
     "id": "internet-archive",
@@ -278,7 +297,7 @@
     "utilidad": "Archivo, investigación y alfabetización crítica de fuentes.",
     "etiquetas": ["Internacional", "Archivo", "Cine", "Experimental", "Gratis"],
     "enlace": "https://archive.org/details/movies",
-    "orden": 19
+    "orden": 20
   },
   {
     "id": "prelinger",
@@ -292,7 +311,7 @@
     "utilidad": "Found footage, apropiación, montaje y análisis histórico.",
     "etiquetas": ["Internacional", "Archivo", "Found footage", "Gratis"],
     "enlace": "https://archive.org/details/prelinger",
-    "orden": 20
+    "orden": 21
   },
   {
     "id": "dafilms",
@@ -307,7 +326,7 @@
     "etiquetas": ["Internacional", "Documental", "Festivales", "Pago"],
     "enlace": "https://dafilms.com/",
     "imagen": "/imagenes/donde-ver/dafilms.jpg",
-    "orden": 21
+    "orden": 22
   },
   {
     "id": "la-fuga",
@@ -322,6 +341,6 @@
     "etiquetas": ["Latinoamérica", "Crítica", "Textos", "Videoarte", "Gratis"],
     "enlace": "https://www.lafuga.cl/",
     "imagen": "/imagenes/donde-ver/la-fuga.jpg",
-    "orden": 22
+    "orden": 23
   }
 ]
