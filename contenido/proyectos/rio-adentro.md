@@ -3,7 +3,7 @@ titulo: Río adentro
 autor: Sara Cárdenas
 curso: taller-audiovisual-2
 periodo: 2026—02
-publicado: true
+publicado: false
 consentimiento: true
 bajada: Un ensayo sobre el agua que atraviesa la ciudad y las voces que todavía recuerdan su cauce abierto.
 tipo: Ensayo audiovisual

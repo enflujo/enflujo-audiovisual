@@ -13,7 +13,7 @@ export interface SesionCalculada {
   descripcion: string;
   festivo?: string;
   sinClase: boolean;
-  entrega?: Edicion['entregas'][number];
+  entregas: Edicion['entregas'];
   nota?: string;
 }
 
@@ -48,7 +48,9 @@ export function crearCalendario(edicion: Edicion): SesionCalculada[] {
     const finPausa = desdeIso(pausa.fin);
     if (finPausa < inicioPausa) throw new Error(`La pausa “${pausa.titulo}” termina antes de comenzar.`);
     for (let cursor = new Date(inicioPausa); cursor <= finPausa; cursor = new Date(cursor.getTime() + unDia)) {
-      semanasEnPausa.add(Math.floor((cursor.getTime() - inicio.getTime()) / (unDia * 7)) + 1);
+      if (edicion.diasClase.includes(cursor.getUTCDay())) {
+        semanasEnPausa.add(Math.floor((cursor.getTime() - inicio.getTime()) / (unDia * 7)) + 1);
+      }
     }
   }
   const semanasEnRango = semanasCalendario - semanasEnPausa.size;
@@ -86,13 +88,17 @@ export function crearCalendario(edicion: Edicion): SesionCalculada[] {
     const excepcion = excepciones.get(fecha);
     const nombreFestivo = festivos.get(fecha);
     const pausa = edicion.pausas.find((item) => fecha >= item.inicio && fecha <= item.fin);
-    const entregaPorFecha = edicion.entregas.find((item) => item.fecha === fecha);
-    const entregaFueraDeClase = Boolean(entregaPorFecha && !fechasClase.has(fecha));
+    const entregasPorFecha = edicion.entregas.filter((item) => item.fecha === fecha);
+    const entregaFueraDeClase = entregasPorFecha.length > 0 && !fechasClase.has(fecha);
     const sinClase =
       Boolean(pausa) || excepcion?.tipo === 'sin-clase' || Boolean(nombreFestivo && excepcion?.tipo !== 'clase');
     const numero = sinClase || entregaFueraDeClase ? undefined : indiceContenido + 1;
     const contenido = sinClase || entregaFueraDeClase ? undefined : edicion.sesiones[indiceContenido++];
-    const entrega = entregaPorFecha ?? (numero ? edicion.entregas.find((item) => item.sesion === numero) : undefined);
+    const entregasPorSesion = numero
+      ? edicion.entregas.filter((item) => item.sesion === numero && !entregasPorFecha.includes(item))
+      : [];
+    const entregas = [...entregasPorFecha, ...entregasPorSesion];
+    const primeraEntrega = entregas[0];
     const semanaCalendario = Math.floor((dia.getTime() - inicio.getTime()) / (unDia * 7)) + 1;
     const semana = pausa
       ? undefined
@@ -105,13 +111,13 @@ export function crearCalendario(edicion: Edicion): SesionCalculada[] {
       numero,
       titulo:
         contenido?.titulo ??
-        entrega?.titulo ??
+        primeraEntrega?.titulo ??
         pausa?.titulo ??
         (sinClase ? (nombreFestivo ?? 'Sin clase') : 'Sesión por definir'),
       descripcion: contenido?.descripcion ?? '',
       festivo: nombreFestivo,
       sinClase,
-      entrega,
+      entregas,
       nota: pausa?.nota ?? excepcion?.nota,
     };
   });

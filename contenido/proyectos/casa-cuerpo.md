@@ -3,7 +3,7 @@ titulo: Casa / cuerpo
 autor: Juliana Rojas
 curso: taller-audiovisual-2
 periodo: 2026—02
-publicado: true
+publicado: false
 consentimiento: true
 bajada: Una coreografía doméstica construida con gestos repetidos, reflejos y habitaciones fuera de campo.
 tipo: Videodanza

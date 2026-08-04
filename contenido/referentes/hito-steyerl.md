@@ -3,6 +3,7 @@ titulo: En defensa de la imagen pobre
 autor: Hito Steyerl
 bajada: Un texto para pensar qué pierden y qué ganan las imágenes cuando se copian, comprimen, subtitulan y circulan.
 tipo: Texto
+publicado: true
 fecha: 2009
 etiquetas: ensayo, circulación, archivo
 orden: 3

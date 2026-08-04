@@ -2,7 +2,9 @@
 import { getCollection } from 'astro:content';
 import PageHeader from '../../components/PageHeader.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-const references = (await getCollection('references')).sort((a, b) => a.data.orden - b.data.orden);
+const references = (await getCollection('references'))
+  .filter((item) => item.data.publicado)
+  .sort((a, b) => a.data.orden - b.data.orden);
 const categories = [...new Set(references.flatMap((item) => item.data.etiquetas))];
 ---
 <BaseLayout active="referentes" title="Referentes" description="Una estantería de películas, artistas, textos y conversaciones para volver a visitar.">

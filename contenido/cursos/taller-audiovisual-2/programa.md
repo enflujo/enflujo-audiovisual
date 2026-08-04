@@ -2,6 +2,7 @@
 titulo: Programa · Taller Audiovisual II
 bajada: En este curso se busca que ustedes fortalezcan las habilidades técnicas, narrativas y conceptuales del lenguaje audiovisual como medio de creación.
 tipo: Programa de curso
+publicado: true
 curso: taller-audiovisual-2
 codigo: CPER 2302
 periodo: 2026-1
@@ -30,9 +31,13 @@ edicion:
     - sesion: 8
       titulo: Entrega 2
       porcentaje: 20
+    - titulo: Evaluación de pares
+      porcentaje: 25
     - sesion: 16
       titulo: Entrega final
       porcentaje: 30
+    - titulo: Asistencia
+      porcentaje: 5
   sesiones:
     - titulo: Introducción
       descripcion: Presentación del curso y conformación de equipos.
@@ -112,14 +117,6 @@ El taller es de 8 semanas, con 2 horas presenciales a la semana y aproximadament
 Cada grupo va a encontrar sus propios métodos de creación en coherencia con el proyecto que se va a ir configurando a lo largo del ciclo.
 
 Todas las clases empiezan a las 2 en punto y revisamos un referente antes de comenzar la actividad de la clase. Es importante que lleguen puntuales, esto tiene dos motivos: participar de todas las actividades que propone el curso, un ejercicio de responsabilidad y respeto con los integrantes del equipo. Por fuera de la universidad, sobre todo en el medio audiovisual, es intolerable llegar tarde, vamos a practicar ese rigor desde la clase.
-
-## Evaluaciones
-
-- 20% Entrega 1: Simulacro del final.
-- 20% Entrega 2: imágenes y sonidos que alimentan el proyecto.
-- 25% Evaluación de pares.
-- 30% Final
-- 5% Asistencia
 
 ## Criterios de evaluación de la entrega final
 

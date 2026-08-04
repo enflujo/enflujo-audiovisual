@@ -2,6 +2,7 @@
 import { render, type CollectionEntry } from 'astro:content';
 import programasArchivados from '../../contenido/programas-archivados.json';
 import { crearCalendario } from '../lib/calendario';
+import { rutaEntrega } from '../lib/entregas';
 import { mdxComponents } from '../lib/mdx-components';
 import { route } from '../lib/routes';
 
@@ -64,21 +65,27 @@ const archivados = impresion
         <p class="sobrelinea">Calendario generado</p>
         <h2 id="titulo-cronograma">Cronograma</h2>
         <p>Las fechas parten del rango, los días de clase y los festivos colombianos. Las entregas se vinculan a una fecha o a un número de sesión.</p>
-        <dl><div><dt>Semanas</dt><dd>{edicion.semanas}</dd></div><div><dt>Sesiones</dt><dd>{calendario.filter((item) => item.numero !== undefined).length}</dd></div><div><dt>Evaluación fechada</dt><dd>{totalEvaluacion} %</dd></div></dl>
+        <dl><div><dt>Semanas</dt><dd>{edicion.semanas}</dd></div><div><dt>Sesiones</dt><dd>{calendario.filter((item) => item.numero !== undefined).length}</dd></div><div><dt>Evaluación</dt><dd>{totalEvaluacion} %</dd></div></dl>
       </header>
       <div class="programa-semanas">
         {[...semanas].map(([semana, sesiones]) => <section class:list={['programa-semana', { 'programa-semana--pausa': typeof semana === 'string' }] }>
           <h3><span>{typeof semana === 'number' ? 'Semana' : 'Pausa'}</span>{typeof semana === 'number' ? String(semana).padStart(2, '0') : '—'}</h3>
           <ol>
-            {sesiones.map((sesion) => <li class:list={{ entrega: sesion.entrega, festivo: sesion.sinClase }}>
+            {sesiones.map((sesion) => <li class:list={{ entrega: sesion.entregas.length > 0, festivo: sesion.sinClase }}>
               <div class="programa-sesion-fecha"><span>{sesion.numero ? String(sesion.numero).padStart(2, '0') : '—'}</span><time datetime={sesion.fecha}>{sesion.fechaLarga}</time></div>
               <div class="programa-sesion-contenido">
-                {sesion.entrega && <p class="programa-entrega"><span>Entrega</span>{sesion.entrega.porcentaje !== undefined && <strong>{sesion.entrega.porcentaje} %</strong>}</p>}
+                {sesion.entregas.map((entrega) => <p class="programa-entrega">
+                  <span>{entrega.guia
+                    ? <a href={route(rutaEntrega(entry.data.curso.id, entrega.guia.id))}>{entrega.titulo} ↗</a>
+                    : entrega.titulo}</span>
+                  {entrega.porcentaje !== undefined && <strong>{entrega.porcentaje} %</strong>}
+                </p>)}
                 {sesion.pausa && <p class="programa-festivo">Pausa académica</p>}
                 {sesion.festivo && <p class="programa-festivo">Festivo · {sesion.festivo}</p>}
-                <h4>{sesion.entrega?.titulo ?? sesion.titulo}</h4>
+                {(sesion.entregas.length === 0 || sesion.titulo !== sesion.entregas[0]?.titulo) && <h4>{sesion.titulo}</h4>}
                 <p>{sesion.descripcion}</p>
-                {(sesion.entrega?.nota || sesion.nota) && <small>{sesion.entrega?.nota ?? sesion.nota}</small>}
+                {sesion.entregas.filter((entrega) => entrega.nota).map((entrega) => <small>{entrega.nota}</small>)}
+                {sesion.nota && <small>{sesion.nota}</small>}
               </div>
             </li>)}
           </ol>

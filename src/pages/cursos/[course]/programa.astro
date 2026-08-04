@@ -7,7 +7,27 @@ import { mdxComponents } from '../../../lib/mdx-components';
 
 export async function getStaticPaths() {
   const programs = await getCollection('programs');
-  return programs.map((entry) => ({ params: { course: entry.data.curso.id }, props: { entry } }));
+  const publishedCourseIds = new Set(
+    (await getCollection('courses')).filter((course) => course.data.publicado).map((course) => course.id)
+  );
+  const publishedAssignmentIds = new Set(
+    (await getCollection('assignments')).filter((assignment) => assignment.data.publicado).map((assignment) => assignment.id)
+  );
+  const publishedPrograms = programs.filter(
+    (entry) => entry.data.publicado && publishedCourseIds.has(entry.data.curso.id)
+  );
+
+  for (const program of publishedPrograms) {
+    for (const assignment of program.data.edicion?.entregas ?? []) {
+      if (assignment.guia && !publishedAssignmentIds.has(assignment.guia.id)) {
+        throw new Error(
+          `La entrega “${assignment.titulo}” enlaza la guía no publicada “${assignment.guia.id}”. Publícala o retira la referencia guia.`
+        );
+      }
+    }
+  }
+
+  return publishedPrograms.map((entry) => ({ params: { course: entry.data.curso.id }, props: { entry } }));
 }
 
 interface Props { entry: CollectionEntry<'programs'> }

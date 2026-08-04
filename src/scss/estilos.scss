@@ -5,6 +5,10 @@ $acido: #d9f45f;
 $gris: #77776f;
 $linea: rgba(24, 24, 22, 0.24);
 $mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+$mono-xs: 0.65rem;
+$mono-sm: 0.68rem;
+$mono-md: 0.72rem;
+$mono-lg: 0.76rem;
 
 :root {
   color: $tinta;
@@ -34,7 +38,7 @@ body {
 
 ::selection {
   color: $tinta;
-  background: $acido;
+  background: rgba(217, 244, 95, 0.7);
 }
 
 a {
@@ -62,7 +66,7 @@ input:focus-visible {
 .sobrelinea {
   margin: 0;
   font-family: $mono;
-  font-size: 0.63rem;
+  font-size: $mono-md;
   font-weight: 400;
   line-height: 1.35;
   letter-spacing: 0.04em;
@@ -101,7 +105,7 @@ input:focus-visible {
   background: $azul;
   place-items: center;
   font-family: $mono;
-  font-size: 0.62rem;
+  font-size: $mono-md;
   font-weight: 400;
 }
 
@@ -110,7 +114,7 @@ input:focus-visible {
   gap: 1.25rem;
   align-items: center;
   font-family: $mono;
-  font-size: 0.59rem;
+  font-size: $mono-sm;
   letter-spacing: 0.025em;
   text-transform: uppercase;
 }
@@ -175,7 +179,7 @@ input:focus-visible {
   grid-column: 1 / span 3;
   grid-row: 1;
   font-family: $mono;
-  font-size: 0.63rem;
+  font-size: $mono-md;
   line-height: 1.45;
 }
 
@@ -189,10 +193,10 @@ input:focus-visible {
   grid-row: 2;
   align-self: center;
   margin: 0;
-  font-size: clamp(4.5rem, 9.1vw, 10rem);
+  font-size: clamp(3.4rem, 5.4vw, 6.5rem);
   font-weight: 440;
-  line-height: 0.79;
-  letter-spacing: -0.078em;
+  line-height: 1.02;
+  letter-spacing: -0.06em;
 }
 
 .portada h1 em {
@@ -242,7 +246,7 @@ input:focus-visible {
   padding: 0.65rem 0.75rem;
   background: $papel;
   font-family: $mono;
-  font-size: 0.56rem;
+  font-size: $mono-sm;
   line-height: 1.4;
 }
 
@@ -283,7 +287,7 @@ input:focus-visible {
   margin-top: 0.45rem;
   border-bottom: 1px solid currentcolor;
   font-family: $mono;
-  font-size: 0.6rem;
+  font-size: $mono-md;
   line-height: 1.6;
   text-transform: uppercase;
 }
@@ -297,7 +301,7 @@ input:focus-visible {
   border-bottom: 1px solid $tinta;
   align-items: center;
   font-family: $mono;
-  font-size: 0.58rem;
+  font-size: $mono-sm;
   letter-spacing: 0.03em;
   text-transform: uppercase;
 }
@@ -361,7 +365,7 @@ input:focus-visible {
 
 .movimientos span {
   font-family: $mono;
-  font-size: 0.59rem;
+  font-size: $mono-sm;
   text-transform: uppercase;
 }
 
@@ -454,7 +458,7 @@ input:focus-visible {
   padding-bottom: 0.2rem;
   border-bottom: 1px solid $tinta;
   font-family: $mono;
-  font-size: 0.59rem;
+  font-size: $mono-sm;
   text-transform: uppercase;
 }
 
@@ -485,7 +489,7 @@ input:focus-visible {
   padding-top: 0.45rem;
   justify-content: space-between;
   font-family: $mono;
-  font-size: 0.52rem;
+  font-size: $mono-xs;
   text-transform: uppercase;
 }
 
@@ -555,7 +559,7 @@ input:focus-visible {
 .archivo-lista span,
 .archivo-lista em {
   font-family: $mono;
-  font-size: 0.54rem;
+  font-size: $mono-xs;
   font-style: normal;
   text-transform: uppercase;
 }
@@ -572,7 +576,7 @@ input:focus-visible {
   padding-top: 2rem;
   border-bottom: 0;
   font-family: $mono;
-  font-size: 0.58rem;
+  font-size: $mono-sm;
   text-transform: uppercase;
 }
 
@@ -623,7 +627,7 @@ input:focus-visible {
   gap: 0.65rem;
   flex-direction: column;
   font-family: $mono;
-  font-size: 0.6rem;
+  font-size: $mono-md;
   text-transform: uppercase;
 }
 
@@ -634,7 +638,7 @@ input:focus-visible {
 .pie-nota {
   margin: 0;
   font-family: $mono;
-  font-size: 0.56rem;
+  font-size: $mono-sm;
   line-height: 1.5;
   text-transform: uppercase;
 }
@@ -656,7 +660,7 @@ input:focus-visible {
   align-self: start;
   color: $azul;
   font-family: $mono;
-  font-size: 0.68rem;
+  font-size: $mono-lg;
 }
 
 .pagina-cabecera > div {
@@ -721,7 +725,7 @@ input:focus-visible {
   grid-column: 1;
   color: var(--curso-color);
   font-family: $mono;
-  font-size: 0.64rem;
+  font-size: $mono-lg;
 }
 
 .indice-curso > div {
@@ -783,7 +787,7 @@ input:focus-visible {
   grid-row: 1;
   gap: 0.6rem;
   font-family: $mono;
-  font-size: 0.56rem;
+  font-size: $mono-sm;
   text-transform: uppercase;
 }
 
@@ -847,7 +851,7 @@ input:focus-visible {
 .curso-datos dd {
   margin: 0;
   font-family: $mono;
-  font-size: 0.53rem;
+  font-size: $mono-xs;
   line-height: 1.5;
   text-transform: uppercase;
 }
@@ -870,7 +874,7 @@ input:focus-visible {
   border-bottom: 1px solid $tinta;
   align-items: center;
   font-family: $mono;
-  font-size: 0.55rem;
+  font-size: $mono-sm;
   text-transform: uppercase;
 }
 
@@ -976,7 +980,7 @@ input:focus-visible {
   grid-column: 1;
   color: var(--curso-color);
   font-family: $mono;
-  font-size: 0.6rem;
+  font-size: $mono-md;
 }
 
 .recursos-curso-lista > a > div {
@@ -1039,7 +1043,7 @@ input:focus-visible {
   align-self: end;
   flex-direction: column;
   font-family: $mono;
-  font-size: 0.6rem;
+  font-size: $mono-md;
   text-transform: uppercase;
 }
 
@@ -1077,7 +1081,7 @@ input:focus-visible {
   grid-row: 1;
   gap: 1rem;
   font-family: $mono;
-  font-size: 0.58rem;
+  font-size: $mono-sm;
   text-transform: uppercase;
 }
 
@@ -1132,7 +1136,7 @@ input:focus-visible {
   padding: 0.58rem 0;
   border-top: 1px solid $linea;
   font-family: $mono;
-  font-size: 0.56rem;
+  font-size: $mono-sm;
   line-height: 1.35;
 }
 
@@ -1144,7 +1148,7 @@ input:focus-visible {
   display: inline-block;
   margin-top: 2.5rem;
   font-family: $mono;
-  font-size: 0.56rem;
+  font-size: $mono-sm;
   text-transform: uppercase;
 }
 
@@ -1184,7 +1188,7 @@ input:focus-visible {
 .prosa h3 {
   margin: 3.5rem 0 1rem;
   font-family: $mono;
-  font-size: 0.65rem;
+  font-size: $mono-lg;
   font-weight: 400;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -1229,7 +1233,7 @@ input:focus-visible {
   margin: 3rem 0;
   border-collapse: collapse;
   font-family: $mono;
-  font-size: 0.61rem;
+  font-size: $mono-md;
   line-height: 1.4;
 }
 
@@ -1272,7 +1276,7 @@ input:focus-visible {
   grid-column: 1;
   color: $azul;
   font-family: $mono;
-  font-size: 0.6rem;
+  font-size: $mono-md;
 }
 
 .tutorial-ficha .imagen,
@@ -1295,7 +1299,7 @@ input:focus-visible {
 
 .tutorial-lamina span,
 .tutorial-lamina i {
-  font-size: 0.55rem;
+  font-size: $mono-sm;
   font-style: normal;
   letter-spacing: 0.03em;
 }
@@ -1344,7 +1348,7 @@ input:focus-visible {
   display: inline-block;
   margin-top: 1.5rem;
   font-family: $mono;
-  font-size: 0.56rem;
+  font-size: $mono-sm;
   text-transform: uppercase;
 }
 
@@ -1367,7 +1371,7 @@ input:focus-visible {
   grid-column: 1 / span 4;
   flex-direction: column;
   font-family: $mono;
-  font-size: 0.56rem;
+  font-size: $mono-sm;
   text-transform: uppercase;
 }
 
@@ -1401,7 +1405,7 @@ input:focus-visible {
   border: 1px solid $tinta;
   cursor: pointer;
   font-family: $mono;
-  font-size: 0.53rem;
+  font-size: $mono-xs;
   text-transform: uppercase;
 }
 
@@ -1438,7 +1442,7 @@ input:focus-visible {
   grid-column: 1;
   color: $azul;
   font-family: $mono;
-  font-size: 0.6rem;
+  font-size: $mono-md;
 }
 
 .referentes-lista article > div {
@@ -1590,7 +1594,7 @@ input:focus-visible {
   z-index: 2;
   right: 1rem;
   bottom: 0.85rem;
-  font: 0.57rem/1 $mono;
+  font: #{$mono-sm}/ 1 $mono;
   letter-spacing: 0.025em;
   text-transform: uppercase;
 }
@@ -1607,7 +1611,7 @@ input:focus-visible {
 
 .donde-ver-lamina i,
 .donde-ver-lamina em {
-  font: 0.58rem/1 $mono;
+  font: #{$mono-sm}/ 1 $mono;
   font-style: normal;
   text-transform: uppercase;
 }
@@ -1651,7 +1655,7 @@ input:focus-visible {
 
 .donde-ver-info dt {
   margin-bottom: 0.35rem;
-  font: 0.52rem/1 $mono;
+  font: #{$mono-xs}/ 1 $mono;
   text-transform: uppercase;
 }
 
@@ -1673,7 +1677,7 @@ input:focus-visible {
 .donde-ver-info li {
   padding: 0.3rem 0.42rem;
   border: 1px solid $linea;
-  font: 0.48rem/1 $mono;
+  font: #{$mono-xs}/ 1 $mono;
   text-transform: uppercase;
 }
 
@@ -1812,7 +1816,7 @@ input:focus-visible {
 
 .galeria-item figcaption span {
   font-family: $mono;
-  font-size: 0.53rem;
+  font-size: $mono-xs;
   text-transform: uppercase;
 }
 
@@ -1930,7 +1934,7 @@ input:focus-visible {
     border: 0;
     cursor: pointer;
     font-family: $mono;
-    font-size: 0.58rem;
+    font-size: $mono-sm;
     text-transform: uppercase;
   }
 
@@ -1976,7 +1980,7 @@ input:focus-visible {
 
   .portada h1 {
     grid-column: 1 / span 9;
-    font-size: clamp(4.3rem, 12vw, 8rem);
+    font-size: clamp(3.2rem, 7.2vw, 5.5rem);
   }
 
   .portada-visual {
@@ -2191,7 +2195,7 @@ input:focus-visible {
 
   .portada h1 {
     order: 2;
-    font-size: clamp(4.2rem, 19vw, 6.5rem);
+    font-size: clamp(2.75rem, 12vw, 4.25rem);
   }
 
   .portada-visual {
@@ -2769,7 +2773,7 @@ input:focus-visible {
 
 .programa-edicion-marca span {
   font-family: $mono;
-  font-size: 0.62rem;
+  font-size: $mono-md;
 }
 
 .programa-edicion-portada .migas {
@@ -2809,7 +2813,7 @@ input:focus-visible {
 
 .programa-edicion-periodo span,
 .programa-edicion-periodo small {
-  font-size: 0.6rem;
+  font-size: $mono-md;
   line-height: 1.4;
   text-transform: uppercase;
 }
@@ -2830,7 +2834,7 @@ input:focus-visible {
   justify-content: space-between;
   align-items: center;
   font-family: $mono;
-  font-size: 0.6rem;
+  font-size: $mono-md;
   text-transform: uppercase;
 }
 
@@ -2851,7 +2855,7 @@ input:focus-visible {
 }
 .programa-ficha dt {
   margin-bottom: 2.5rem;
-  font: 500 0.6rem/1.2 $mono;
+  font: 500 #{$mono-md}/ 1.2 $mono;
   text-transform: uppercase;
 }
 .programa-ficha dd {
@@ -2862,7 +2866,7 @@ input:focus-visible {
 .programa-ficha a,
 .programa-ficha span {
   display: block;
-  font: 400 0.67rem/1.45 $mono;
+  font: 400 #{$mono-lg}/ 1.45 $mono;
   overflow-wrap: anywhere;
 }
 
@@ -2916,7 +2920,7 @@ input:focus-visible {
   padding-top: 0.75rem;
 }
 .programa-cronograma dt {
-  font: 0.58rem/1.2 $mono;
+  font: #{$mono-sm}/ 1.2 $mono;
   text-transform: uppercase;
 }
 .programa-cronograma dd {
@@ -2943,7 +2947,7 @@ input:focus-visible {
 }
 
 .programa-semana > h3 span {
-  font: 0.58rem/1.2 $mono;
+  font: #{$mono-sm}/ 1.2 $mono;
   letter-spacing: 0;
   text-transform: uppercase;
 }
@@ -2970,11 +2974,11 @@ input:focus-visible {
 }
 .programa-sesion-fecha span {
   color: $azul;
-  font: 0.65rem/1 $mono;
+  font: #{$mono-lg}/ 1 $mono;
 }
 .programa-sesion-fecha time {
   max-width: 9rem;
-  font: 0.61rem/1.35 $mono;
+  font: #{$mono-md}/ 1.35 $mono;
   text-transform: uppercase;
 }
 .programa-sesion-contenido {
@@ -2999,7 +3003,7 @@ input:focus-visible {
 .programa-sesion-contenido small {
   display: block;
   margin-top: 1.5rem;
-  font: 0.65rem/1.35 $mono;
+  font: #{$mono-lg}/ 1.35 $mono;
   text-transform: uppercase;
 }
 
@@ -3010,11 +3014,19 @@ input:focus-visible {
   display: flex;
   justify-content: space-between;
   margin: 0 0 2.5rem;
-  font: 0.6rem/1 $mono;
+  font: #{$mono-md}/ 1 $mono;
   text-transform: uppercase;
 }
 .programa-entrega strong {
   font-weight: 500;
+}
+.programa-entrega a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.programa-entrega + .programa-entrega {
+  margin-top: -1.5rem;
 }
 .programa-semana li.festivo {
   color: $papel;
@@ -3028,7 +3040,7 @@ input:focus-visible {
 }
 .programa-festivo {
   margin: 0 0 2.5rem;
-  font: 0.6rem/1 $mono;
+  font: #{$mono-md}/ 1 $mono;
   text-transform: uppercase;
 }
 
@@ -3052,7 +3064,7 @@ input:focus-visible {
   padding: 1rem 0;
   border-bottom: 1px solid $linea;
   align-items: center;
-  font: 0.65rem/1.2 $mono;
+  font: #{$mono-lg}/ 1.2 $mono;
   text-transform: uppercase;
 }
 .programa-archivo > div a i {

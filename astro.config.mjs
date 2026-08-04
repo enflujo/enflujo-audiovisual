@@ -1,6 +1,8 @@
 import mdx from '@astrojs/mdx';
+import { unified } from '@astrojs/markdown-remark';
 import sitemap from '@astrojs/sitemap';
 import { defineConfig } from 'astro/config';
+import remarkEntregas from './src/lib/remark-entregas.mjs';
 
 const [propietario = 'usuario', repositorio = 'sitio'] = process.env.GITHUB_REPOSITORY?.split('/') ?? [];
 const enGitHub = process.env.GITHUB_ACTIONS === 'true';
@@ -25,5 +27,6 @@ export default defineConfig({
   trailingSlash: 'always',
   publicDir: './estaticos',
   outDir: './publico',
+  markdown: { processor: unified({ remarkPlugins: [[remarkEntregas, { base }]] }) },
   integrations: [mdx(), sitemap()],
 });

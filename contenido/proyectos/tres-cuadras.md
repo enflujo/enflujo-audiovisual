@@ -3,7 +3,7 @@ titulo: Tres cuadras
 autor: Laura Peña
 curso: taller-audiovisual-1
 periodo: 2026—02
-publicado: true
+publicado: false
 consentimiento: true
 bajada: Un recorrido sonoro por la misma calle a las seis de la mañana, al mediodía y después de la lluvia.
 tipo: Cartografía sonora

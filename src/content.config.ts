@@ -3,6 +3,7 @@ import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 const imagen = z.string().optional();
+const publicado = z.boolean().default(false);
 const etiquetas = z
   .union([z.string(), z.array(z.string())])
   .default([])
@@ -35,17 +36,14 @@ const edicion = z.object({
   }),
   entregas: z
     .array(
-      z
-        .object({
-          sesion: z.number().int().positive().optional(),
-          fecha: z.string().optional(),
-          titulo: z.string(),
-          porcentaje: z.number().min(0).max(100).optional(),
-          nota: z.string().optional(),
-        })
-        .refine((entrega) => entrega.sesion !== undefined || entrega.fecha !== undefined, {
-          message: 'Cada entrega necesita una sesión o una fecha.',
-        })
+      z.object({
+        sesion: z.number().int().positive().optional(),
+        fecha: z.string().optional(),
+        titulo: z.string(),
+        porcentaje: z.number().min(0).max(100).optional(),
+        nota: z.string().optional(),
+        guia: reference('assignments').optional(),
+      })
     )
     .default([]),
   sesiones: z.array(z.object({ titulo: z.string(), descripcion: z.string() })),
@@ -84,6 +82,7 @@ const courses = defineCollection({
     color: z.string(),
     duracion: z.string(),
     periodo: z.string(),
+    publicado,
   }),
 });
 
@@ -98,7 +97,21 @@ const programs = defineCollection({
     periodo: z.string(),
     duracion: z.string(),
     imagen,
+    publicado,
     edicion: edicion.optional(),
+  }),
+});
+
+const assignments = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './contenido/entregas' }),
+  schema: z.object({
+    titulo: z.string(),
+    bajada: z.string(),
+    tipo: z.string().default('Guía de entrega'),
+    curso: reference('courses'),
+    orden: z.number().default(99),
+    imagen,
+    publicado,
   }),
 });
 
@@ -115,7 +128,7 @@ const materials = defineCollection({
     orden: z.number().default(99),
     imagen,
     etiquetas,
-    borrador: z.boolean().default(false),
+    publicado,
   }),
 });
 
@@ -131,6 +144,7 @@ const references = defineCollection({
     cursos: z.array(reference('courses')).default([]),
     orden: z.number().default(99),
     enlace: z.url(),
+    publicado,
   }),
 });
 
@@ -149,6 +163,7 @@ const viewing = defineCollection({
     imagen,
     ajusteImagen: z.enum(['cover', 'contain']).default('cover'),
     orden: z.number().default(99),
+    publicado,
   }),
 });
 
@@ -166,7 +181,7 @@ const projects = defineCollection({
     destacado: z.boolean().default(false),
     orden: z.number().default(99),
     imagen: z.string(),
-    publicado: z.boolean().default(false),
+    publicado,
     consentimiento: z.boolean().default(false),
     enlaceExterno: z.url().optional(),
     embed: z
@@ -189,7 +204,8 @@ const gallery = defineCollection({
     orden: z.number().default(99),
     imagen: z.string(),
     cursos: z.array(reference('courses')).default([]),
+    publicado,
   }),
 });
 
-export const collections = { courses, programs, materials, references, viewing, projects, gallery };
+export const collections = { courses, programs, assignments, materials, references, viewing, projects, gallery };

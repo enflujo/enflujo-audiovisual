@@ -4,6 +4,7 @@ bajada: Cómo presentar material en proceso y producir una conversación especí
 tipo: Recurso del curso
 clase: recurso
 compartido: false
+publicado: true
 cursos: [taller-audiovisual-2]
 duracion: 8 min
 orden: 2

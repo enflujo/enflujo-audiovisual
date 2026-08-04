@@ -4,6 +4,7 @@ bajada: Nombres, formatos y estructura de carpetas para que una revisión se con
 tipo: Flujo de trabajo
 clase: recurso
 compartido: false
+publicado: true
 cursos: [taller-audiovisual-1]
 duracion: 5 min
 orden: 2

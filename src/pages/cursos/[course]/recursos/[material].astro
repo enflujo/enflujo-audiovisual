@@ -5,7 +5,19 @@ import { mdxComponents } from '../../../../lib/mdx-components';
 
 export async function getStaticPaths() {
   const materials = await getCollection('materials');
-  return materials.flatMap((entry) => entry.data.compartido || entry.data.borrador ? [] : entry.data.cursos.map((course) => ({ params: { course: course.id, material: entry.id }, props: { entry, courseId: course.id } })));
+  const publishedCourseIds = new Set(
+    (await getCollection('courses')).filter((course) => course.data.publicado).map((course) => course.id)
+  );
+  return materials.flatMap((entry) =>
+    entry.data.compartido || !entry.data.publicado
+      ? []
+      : entry.data.cursos
+          .filter((course) => publishedCourseIds.has(course.id))
+          .map((course) => ({
+            params: { course: course.id, material: entry.id },
+            props: { entry, courseId: course.id },
+          }))
+  );
 }
 interface Props { entry: CollectionEntry<'materials'>; courseId: string }
 const { entry, courseId } = Astro.props;

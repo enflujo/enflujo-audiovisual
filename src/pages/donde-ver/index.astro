@@ -4,7 +4,9 @@ import PageHeader from '../../components/PageHeader.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { mediaUrl } from '../../lib/media';
 
-const sitios = (await getCollection('viewing')).sort((a, b) => a.data.orden - b.data.orden);
+const sitios = (await getCollection('viewing'))
+  .filter((item) => item.data.publicado)
+  .sort((a, b) => a.data.orden - b.data.orden);
 const filtros = ['Latinoamérica', 'Colombia', 'Animación', 'Documental', 'Videoarte', 'Archivo', 'Gratis'];
 ---
 

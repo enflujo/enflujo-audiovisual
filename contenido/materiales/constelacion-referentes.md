@@ -4,6 +4,7 @@ bajada: Un método para relacionar obras, textos, lugares y procedimientos sin c
 tipo: Herramienta de investigación
 clase: recurso
 compartido: false
+publicado: true
 cursos: [taller-audiovisual-2]
 duracion: 12 min
 orden: 1

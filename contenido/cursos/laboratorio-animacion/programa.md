@@ -2,6 +2,7 @@
 titulo: Programa · Laboratorio de Animación
 bajada: Este curso es una introducción al lenguaje de la animación como medio de expresión con el cual los estudiantes desarrollan un lenguaje propio.
 tipo: Programa de curso
+publicado: true
 curso: laboratorio-animacion
 codigo: CPER 1005
 periodo: 2026-1
@@ -41,6 +42,8 @@ edicion:
     - sesion: 15
       titulo: 'Entrega final – Premisa: ¡Libre!'
       porcentaje: 30
+    - titulo: Asistencia
+      porcentaje: 10
   sesiones:
     - titulo: Principios de la animación
       descripcion: Introducción al curso y lectura del programa. Principios de la animación, taller de dibujo.
@@ -116,15 +119,6 @@ El taller es de 16 semanas, con 2 horas presenciales a la semana y aproximadamen
 Los ejercicios que van a realizar son de mínimo 20 segundos y máximo 2 minutos de duración. Estos ejercicios los deben subir al Padlet del curso y los invito a revisar los trabajos de sus compañeros permanentemente para comentarlos y ofrecer referentes que ustedes conozcan, de animación u otros lenguajes.
 
 Al final del curso cada uno tiene una bitácora de ejercicios de animación que puede tomar como punto de partida para su trabajo final. El trabajo final debe ser de mínimo 30 segundos y máximo 3 minutos, de tema y técnica libre.
-
-## Evaluaciones
-
-- 15% Entrega 1: Análoga – Premisa: Tocar.
-- 15% Entrega 2 – Premisa: Respirar.
-- 15% Entrega 3 – Premisa: Ver.
-- 15% Entrega 4 – Premisa: Gritar.
-- 30% Final – Premisa: ¡Libre!
-- 10% Asistencia
 
 Las premisas que les propongo son unos puntos de partida para pensar la animación desde un lugar que les permita configurar una mirada autoral a la animación. A pesar de ser un curso introductorio, quiero que se acerquen a la animación con intenciones / pulsiones propias en las que su cuerpo “toca”, “respira”, “ve u observa” y “grita” por medio de las potencias que tiene la animación como medio expresivo. Van a aprender técnicas, pero son excusas para buscar sus propios modos de expresión y narración con el emocionante medio de la animación.
 

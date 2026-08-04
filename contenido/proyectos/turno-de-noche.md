@@ -3,7 +3,7 @@ titulo: Turno de noche
 autor: Miguel Torres
 curso: taller-audiovisual-1
 periodo: 2026—02
-publicado: true
+publicado: false
 consentimiento: true
 bajada: Retrato en tres planos de quienes preparan una panadería mientras el resto del barrio duerme.
 tipo: Retrato documental

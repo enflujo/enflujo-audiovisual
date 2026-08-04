@@ -1,6 +1,7 @@
 [
   {
     "id": "retina-latina",
+    "publicado": true,
     "titulo": "Retina Latina",
     "bajada": "Largometrajes y cortometrajes latinoamericanos de ficción, documental, animación y experimental, acompañados por ciclos y materiales pedagógicos.",
     "tipo": "Plataforma",
@@ -15,6 +16,7 @@
   },
   {
     "id": "rtvcplay",
+    "publicado": true,
     "titulo": "RTVCPlay · Cine colombiano",
     "bajada": "Cine colombiano, documentales, series, producciones regionales y materiales del archivo de la televisión pública.",
     "tipo": "Plataforma pública",
@@ -29,6 +31,7 @@
   },
   {
     "id": "moebius-animacion",
+    "publicado": true,
     "titulo": "Moebius Animación",
     "bajada": "Cortometrajes de animación latinoamericana clasificados por país y técnica, junto con textos, entrevistas e investigación.",
     "tipo": "Archivo y revista",
@@ -44,6 +47,7 @@
   },
   {
     "id": "curtadoc",
+    "publicado": true,
     "titulo": "CurtaDoc",
     "bajada": "Acervo de documentales cortos latinoamericanos, navegable por memoria, política, territorio, identidad, artes y medioambiente.",
     "tipo": "Archivo",
@@ -57,6 +61,7 @@
   },
   {
     "id": "filmoteca-unam",
+    "publicado": true,
     "titulo": "Filmoteca UNAM · Cine en línea",
     "bajada": "Cine mexicano silente, ficción histórica, documental, materiales universitarios y películas restauradas.",
     "tipo": "Filmoteca",
@@ -72,6 +77,7 @@
   },
   {
     "id": "cineteca-chile",
+    "publicado": true,
     "titulo": "Cineteca Online de Chile",
     "bajada": "Cine chileno patrimonial: películas silentes, documentales, noticieros, animación y obras experimentales.",
     "tipo": "Cineteca",
@@ -85,6 +91,7 @@
   },
   {
     "id": "ondamedia",
+    "publicado": true,
     "titulo": "OndaMedia",
     "bajada": "Catálogo de cine chileno contemporáneo y clásico, organizado por épocas y colecciones.",
     "tipo": "Plataforma",
@@ -98,6 +105,7 @@
   },
   {
     "id": "pammtv",
+    "publicado": true,
     "titulo": "PAMMTV",
     "bajada": "Galería de streaming del Pérez Art Museum Miami con videoarte de Latinoamérica, el Caribe, la diáspora africana y el sur de Florida.",
     "tipo": "Galería de streaming",
@@ -112,6 +120,7 @@
   },
   {
     "id": "porta-curtas",
+    "publicado": true,
     "titulo": "Porta Curtas",
     "bajada": "Extenso archivo de cortometrajes brasileños de ficción, documental, animación y experimentación.",
     "tipo": "Archivo",
@@ -127,6 +136,7 @@
   },
   {
     "id": "itau-cultural-play",
+    "publicado": true,
     "titulo": "Itaú Cultural Play",
     "bajada": "Cine brasileño clásico y contemporáneo, documentales, cine negro, indígena y regional, animación y selecciones de festivales.",
     "tipo": "Plataforma",
@@ -141,6 +151,7 @@
   },
   {
     "id": "bcc",
+    "publicado": true,
     "titulo": "Banco de Conteúdos Culturais",
     "bajada": "Archivo digital de la Cinemateca Brasileira con cine silente, noticieros, documentales, fotografías, carteles y revistas.",
     "tipo": "Archivo",
@@ -154,6 +165,7 @@
   },
   {
     "id": "videobrasil",
+    "publicado": true,
     "titulo": "Videobrasil",
     "bajada": "Archivo, publicaciones, exposiciones virtuales y ciclos de videoarte del Sur Global.",
     "tipo": "Archivo y programación",
@@ -167,6 +179,7 @@
   },
   {
     "id": "tela-brasil",
+    "publicado": true,
     "titulo": "Tela Brasil",
     "bajada": "Plataforma pública brasileña con películas, series, documentales, animaciones y registros artísticos.",
     "tipo": "Plataforma pública",
@@ -180,6 +193,7 @@
   },
   {
     "id": "nfb",
+    "publicado": true,
     "titulo": "National Film Board of Canada",
     "bajada": "Una referencia fundamental en documental, animación de autor, cine indígena y experimentación formal.",
     "tipo": "Archivo y productora",
@@ -195,6 +209,7 @@
   },
   {
     "id": "e-flux-film",
+    "publicado": true,
     "titulo": "e-flux Film",
     "bajada": "Programas curatoriales de ensayo audiovisual, cine político, videoarte y archivo, generalmente acompañados por textos.",
     "tipo": "Programación curatorial",
@@ -209,6 +224,7 @@
   },
   {
     "id": "le-cinema-club",
+    "publicado": true,
     "titulo": "Le Cinéma Club",
     "bajada": "Una película gratuita cada semana: cineastas jóvenes, cortometrajes, obras raras y trabajos tempranos de autores reconocidos.",
     "tipo": "Cineclub en línea",
@@ -222,6 +238,7 @@
   },
   {
     "id": "another-screen",
+    "publicado": true,
     "titulo": "Another Screen",
     "bajada": "Programación de cine realizado por mujeres y perspectivas feministas, acompañada de traducciones, entrevistas y textos críticos.",
     "tipo": "Programación y archivo",
@@ -236,6 +253,7 @@
   },
   {
     "id": "festival-scope",
+    "publicado": true,
     "titulo": "Festival Scope",
     "bajada": "Ventanas digitales de festivales y muestras de cine reciente, con presencia frecuente de cortometrajes y nuevos realizadores.",
     "tipo": "Plataforma de festivales",
@@ -250,6 +268,7 @@
   },
   {
     "id": "internet-archive",
+    "publicado": true,
     "titulo": "Internet Archive · Moving Image Archive",
     "bajada": "Cine de dominio público o autorizado, películas domésticas, educativas, industriales, experimentales y materiales difíciles de localizar.",
     "tipo": "Archivo",
@@ -263,6 +282,7 @@
   },
   {
     "id": "prelinger",
+    "publicado": true,
     "titulo": "Prelinger Archives",
     "bajada": "Películas industriales, publicitarias, educativas y amateur para analizar ideologías de la imagen y reutilizar materiales autorizados.",
     "tipo": "Archivo",
@@ -276,6 +296,7 @@
   },
   {
     "id": "dafilms",
+    "publicado": true,
     "titulo": "DAFilms",
     "bajada": "Documental creativo, cine híbrido, experimental y animación procedente de festivales internacionales.",
     "tipo": "Plataforma",
@@ -290,6 +311,7 @@
   },
   {
     "id": "la-fuga",
+    "publicado": true,
     "titulo": "La Fuga",
     "bajada": "Revista chilena de acceso abierto sobre cine latinoamericano, videoarte, política de las imágenes y teoría contemporánea.",
     "tipo": "Revista",

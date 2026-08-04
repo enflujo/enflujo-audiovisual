@@ -4,6 +4,7 @@ bajada: Una receta comprensible para entregar, proyectar y publicar sin producir
 tipo: Flujo de trabajo
 clase: tutorial
 compartido: true
+publicado: true
 cursos: [laboratorio-animacion, taller-audiovisual-1, taller-audiovisual-2]
 duracion: 6 min
 orden: 4

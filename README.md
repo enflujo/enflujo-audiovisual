@@ -26,6 +26,7 @@ Este comando valida tipos, cabeceras de contenido, referencias entre colecciones
 
 - `contenido/cursos.json`: nombre, código, color y descripción de los tres cursos.
 - `contenido/cursos/<curso>/programa.md`: único programa vigente de cada curso, incluidos sus datos semestrales y calendario.
+- `contenido/entregas/<curso>`: guías independientes para explicar las entregas y enlazarlas desde el programa.
 - `contenido/programas-archivados.json`: índice de los PDF que decidiste congelar como archivo.
 - `contenido/materiales`: tutoriales compartidos y recursos internos de los cursos.
 - `contenido/referentes`: fichas y enlaces de la biblioteca de referentes.
@@ -47,6 +48,7 @@ bajada: Una descripción breve para la tarjeta y la portada.
 tipo: Montaje
 clase: tutorial
 compartido: true
+publicado: false
 cursos: [laboratorio-animacion, taller-audiovisual-1, taller-audiovisual-2]
 duracion: 15 min
 orden: 3
@@ -56,6 +58,14 @@ imagen: /imagenes/primer-corte.jpg
 
 Para un recurso interno cambia `clase` a `recurso`, `compartido` a `false` y deja solamente los cursos que deben mostrarlo. El nombre del archivo se convierte en su dirección; por ejemplo, `primer-corte.md` crea `tutoriales/primer-corte/`.
 
+Todo contenido editable —cursos, programas, materiales, referentes, sitios de **Dónde ver**, proyectos y registros de galería— usa la bandera `publicado`. Crea y revisa borradores con:
+
+```yaml
+publicado: false
+```
+
+Cuando el contenido esté listo, cambia únicamente esa línea a `publicado: true`. Si la bandera falta, el sitio lo considera borrador. Los borradores se validan durante la compilación, pero no aparecen en listados ni generan una URL pública.
+
 Existe un solo programa web vigente por curso. Los proyectos no aparecen públicamente hasta tener estas dos banderas:
 
 ```yaml
@@ -63,7 +73,7 @@ publicado: true
 consentimiento: true
 ```
 
-El sitio omite cualquier proyecto que no cumpla ambas condiciones.
+El sitio omite cualquier proyecto que no cumpla ambas condiciones. `consentimiento` no reemplaza a `publicado`: confirma el permiso de mostrar el trabajo, mientras `publicado` controla el momento editorial de salida.
 
 ## Programa vigente
 
@@ -90,6 +100,8 @@ entregas:
   - fecha: '2026-02-15'
     titulo: Entrega fuera del horario de clase
     porcentaje: 20
+  - titulo: Participación y asistencia
+    porcentaje: 5
 
 pausas:
   - inicio: '2026-03-16'
@@ -97,9 +109,32 @@ pausas:
     titulo: Semana de receso
 ```
 
-El sitio calcula las fechas de las sesiones dentro del rango, comprueba que realmente corresponda a 8 o 16 semanas y vincula cada entrega al número de sesión o a una fecha concreta. Si una entrega cambia de fecha porque se mueve el calendario, no hay que modificarla por separado. Una entrega fechada puede caer fuera del horario de clase y no crea una sesión adicional.
+El sitio genera automáticamente la sección **Entregas** del programa a partir de esta lista, incluidos sus porcentajes y notas; no debe repetirse en el cuerpo Markdown. También calcula las fechas de las sesiones dentro del rango y vincula al cronograma las entregas que tengan `sesion` o `fecha`. Los rubros generales, como participación o asistencia, pueden omitir ambas. Una entrega fechada puede caer fuera del horario de clase y no crea una sesión adicional.
 
-Las pausas académicas se muestran en el cronograma, pero no consumen una de las semanas de contenido. Esto permite registrar el receso o la Semana Santa sin desplazar manualmente la numeración de las sesiones.
+Cada entrega puede enlazar una guía Markdown mediante `guia`:
+
+```yaml
+- sesion: 2
+  titulo: 'Entrega 1: Autorretrato en video'
+  porcentaje: 10
+  guia: taller-audiovisual-1/autorretrato-en-video
+```
+
+La referencia corresponde a un archivo dentro de `contenido/entregas`; en este ejemplo, `contenido/entregas/taller-audiovisual-1/autorretrato-en-video.md`. Cuando la guía tiene `publicado: true`, genera la página `cursos/taller-audiovisual-1/entregas/autorretrato-en-video/`. El programa usa ese mismo enlace en la sección **Entregas** y en todas las apariciones de la entrega dentro del cronograma. Una guía puede permanecer como borrador mientras se escribe, pero debe añadirse a `guia` solamente al publicarla; la compilación rechaza referencias que producirían enlaces rotos.
+
+`pausas` es un campo genérico para cualquier semana sin clases. La semana de receso y la Semana Santa se registran del mismo modo; solo cambia el `titulo`:
+
+```yaml
+pausas:
+  - inicio: '2026-03-16'
+    fin: '2026-03-21'
+    titulo: Semana de receso
+  - inicio: '2026-03-30'
+    fin: '2026-04-04'
+    titulo: Semana Santa
+```
+
+Las pausas académicas se muestran en el cronograma como jornadas sin clase y no consumen una de las semanas de contenido. El rango entre `inicio` y `fin` debe incluir las semanas de pausa para que todas las sesiones conserven su numeración.
 
 Los festivos nacionales colombianos se detectan automáticamente. Cuando coinciden con un día de clase, aparecen como una jornada sin clase y el contenido siguiente avanza a la próxima fecha disponible. Si esto deja sesiones por fuera del rango, la compilación se detiene y pide ampliar la fecha final o añadir una reposición.
 

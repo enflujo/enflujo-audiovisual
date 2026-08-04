@@ -5,16 +5,20 @@ import { route } from '../../lib/routes';
 
 export async function getStaticPaths() {
   const courses = await getCollection('courses');
-  return courses.map((course) => ({ params: { course: course.id }, props: { course } }));
+  return courses
+    .filter((course) => course.data.publicado)
+    .map((course) => ({ params: { course: course.id }, props: { course } }));
 }
 
 interface Props { course: CollectionEntry<'courses'> }
 const { course } = Astro.props;
 const programs = await getCollection('programs');
 const materials = await getCollection('materials');
-const program = programs.find((item) => item.data.curso.id === course.id);
+const program = programs.find((item) => item.data.publicado && item.data.curso.id === course.id);
 const resources = materials
-  .filter((item) => !item.data.borrador && !item.data.compartido && item.data.cursos.some((ref) => ref.id === course.id))
+  .filter(
+    (item) => item.data.publicado && !item.data.compartido && item.data.cursos.some((ref) => ref.id === course.id)
+  )
   .sort((a, b) => a.data.orden - b.data.orden);
 ---
 <BaseLayout active="cursos" title={course.data.titulo} description={course.data.descripcion}>

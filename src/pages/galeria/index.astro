@@ -3,7 +3,9 @@ import { getCollection } from 'astro:content';
 import PageHeader from '../../components/PageHeader.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { mediaUrl } from '../../lib/media';
-const gallery = (await getCollection('gallery')).sort((a, b) => a.data.orden - b.data.orden);
+const gallery = (await getCollection('gallery'))
+  .filter((item) => item.data.publicado)
+  .sort((a, b) => a.data.orden - b.data.orden);
 ---
 <BaseLayout title="Cuaderno visual" description="Pruebas, recorridos y notas visuales de los cursos.">
   <main class="pagina-listado galeria-pagina">

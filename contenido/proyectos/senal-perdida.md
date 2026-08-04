@@ -3,7 +3,7 @@ titulo: Señal perdida
 autor: Tomás Díaz
 curso: laboratorio-animacion
 periodo: 2026—02
-publicado: true
+publicado: false
 consentimiento: true
 bajada: Archivo familiar, ruido digital y mensajes de voz se encuentran en una pieza sobre lo que una imagen no logra conservar.
 tipo: Video experimental

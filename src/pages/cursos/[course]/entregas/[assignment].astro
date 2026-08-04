@@ -1,0 +1,42 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import ArticleLayout from '../../../../layouts/ArticleLayout.astro';
+import { slugEntrega } from '../../../../lib/entregas';
+import { mdxComponents } from '../../../../lib/mdx-components';
+
+export async function getStaticPaths() {
+  const courses = await getCollection('courses');
+  const publishedCourses = new Map(courses.filter((course) => course.data.publicado).map((course) => [course.id, course]));
+  const assignments = await getCollection('assignments');
+
+  return assignments.flatMap((entry) => {
+    const course = publishedCourses.get(entry.data.curso.id);
+    if (!entry.data.publicado || !course) return [];
+    return [{
+      params: { course: course.id, assignment: slugEntrega(entry.id) },
+      props: { entry, course },
+    }];
+  });
+}
+
+interface Props {
+  entry: CollectionEntry<'assignments'>;
+  course: CollectionEntry<'courses'>;
+}
+
+const { entry, course } = Astro.props;
+const { Content, headings } = await render(entry);
+---
+
+<ArticleLayout
+  title={entry.data.titulo}
+  description={entry.data.bajada}
+  type={entry.data.tipo}
+  meta={course.data.tituloCorto}
+  image={entry.data.imagen}
+  backHref={`/cursos/${course.id}/programa/#entregas`}
+  headings={headings}
+  active="cursos"
+>
+  <Content components={mdxComponents} />
+</ArticleLayout>

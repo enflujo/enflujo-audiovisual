@@ -4,6 +4,7 @@ bajada: Un formato semanal para registrar encuadres, sonidos, duraciones y pregu
 tipo: Recurso del curso
 clase: recurso
 compartido: false
+publicado: true
 cursos: [taller-audiovisual-1]
 duracion: Plantilla
 orden: 1

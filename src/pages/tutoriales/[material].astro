@@ -5,7 +5,9 @@ import { mdxComponents } from '../../lib/mdx-components';
 
 export async function getStaticPaths() {
   const materials = await getCollection('materials');
-  return materials.filter((entry) => entry.data.compartido && !entry.data.borrador).map((entry) => ({ params: { material: entry.id }, props: { entry } }));
+  return materials
+    .filter((entry) => entry.data.publicado && entry.data.compartido)
+    .map((entry) => ({ params: { material: entry.id }, props: { entry } }));
 }
 interface Props { entry: CollectionEntry<'materials'> }
 const { entry } = Astro.props;

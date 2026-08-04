@@ -4,11 +4,16 @@ import ProgramEdition from '../../../../components/ProgramEdition.astro';
 import PrintLayout from '../../../../layouts/PrintLayout.astro';
 
 export async function getStaticPaths() {
-  const programs = await getCollection('programs', ({ data }) => Boolean(data.edicion));
-  return programs.map((entry) => ({
-    params: { course: entry.data.curso.id },
-    props: { entry },
-  }));
+  const programs = await getCollection('programs', ({ data }) => data.publicado && Boolean(data.edicion));
+  const publishedCourseIds = new Set(
+    (await getCollection('courses')).filter((course) => course.data.publicado).map((course) => course.id)
+  );
+  return programs
+    .filter((entry) => publishedCourseIds.has(entry.data.curso.id))
+    .map((entry) => ({
+      params: { course: entry.data.curso.id },
+      props: { entry },
+    }));
 }
 
 interface Props { entry: CollectionEntry<'programs'> }
