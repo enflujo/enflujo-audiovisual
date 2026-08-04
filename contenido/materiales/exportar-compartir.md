@@ -8,10 +8,10 @@ publicado: true
 cursos: [laboratorio-animacion, taller-audiovisual-1, taller-audiovisual-2]
 duracion: 6 min
 orden: 4
-imagen: https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=1400&q=85
+imagen: https://www.newsshooter.com/wp-content/uploads/2016/05/image-600x375.png
 ---
 
-Exportar es traducir el proyecto a un archivo que otra pantalla pueda reproducir. Conserva siempre un máster de buena calidad y crea copias más pequeñas para cada destino.
+Exportar es traducir el proyecto a un archivo que otra pantalla pueda reproducir. Conserva siempre una copia matriz _(en la jerga se dice "máster" que viene de un lenguaje colonial que podemos evitar - master /slave son términos técnicos que aún se usan -, les digo como se dice para que lo puedan referenciar en su labor profesional)_ de buena calidad y crea copias más pequeñas para cada destino.
 
 ## Revisa la secuencia
 

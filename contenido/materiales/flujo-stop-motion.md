@@ -4,7 +4,7 @@ bajada: 'Cámara, soporte, luz y captura: una configuración estable que cabe so
 tipo: Recurso del laboratorio
 clase: recurso
 compartido: false
-publicado: true
+publicado: false
 cursos: [laboratorio-animacion]
 duracion: 10 min
 orden: 1

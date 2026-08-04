@@ -4,7 +4,7 @@ bajada: Cómo obtener una pista útil, reconocer el ruido del lugar y evitar los
 tipo: Sonido
 clase: tutorial
 compartido: true
-publicado: true
+publicado: false
 cursos: [taller-audiovisual-1, taller-audiovisual-2]
 duracion: 12 min
 orden: 2

@@ -4,7 +4,7 @@ bajada: Un método simple para mirar todo, seleccionar sin ansiedad y encontrar 
 tipo: Montaje
 clase: tutorial
 compartido: true
-publicado: true
+publicado: false
 cursos: [laboratorio-animacion, taller-audiovisual-1, taller-audiovisual-2]
 duracion: 15 min
 orden: 3

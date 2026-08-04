@@ -4,7 +4,7 @@ bajada: Una plantilla para planear ritmo, pausas, aceleraciones y transformacion
 tipo: Herramienta de planeación
 clase: recurso
 compartido: false
-publicado: true
+publicado: false
 cursos: [laboratorio-animacion]
 duracion: Plantilla
 orden: 2
