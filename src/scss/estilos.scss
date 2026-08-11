@@ -51,6 +51,25 @@ img {
   max-width: 100%;
 }
 
+// Videos responsivos reutilizables en cualquier página o contenido Markdown/MDX.
+:is(iframe, video).video169,
+:is(iframe, video).video43 {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  border: 0;
+  background: $tinta;
+}
+
+:is(iframe, video).video169 {
+  aspect-ratio: 16 / 9;
+}
+
+:is(iframe, video).video43 {
+  aspect-ratio: 4 / 3;
+}
+
 button,
 input {
   font: inherit;
