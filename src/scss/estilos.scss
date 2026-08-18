@@ -1205,12 +1205,30 @@ input:focus-visible {
 }
 
 .prosa h3 {
-  margin: 3.5rem 0 1rem;
-  font-family: $mono;
-  font-size: $mono-lg;
-  font-weight: 400;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  margin: 4rem 0 1rem;
+  font-family: 'Manrope Variable', sans-serif;
+  font-size: clamp(1.7rem, 2.3vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+  text-transform: none;
+}
+
+.prosa h4,
+.prosa h5 {
+  margin: 2.5rem 0 0.9rem;
+  font-family: 'Manrope Variable', sans-serif;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+.prosa h4 {
+  font-size: clamp(1.2rem, 1.55vw, 1.6rem);
+}
+
+.prosa h5 {
+  font-size: clamp(1.05rem, 1.25vw, 1.3rem);
 }
 
 .prosa a {
