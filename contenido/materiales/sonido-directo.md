@@ -5,7 +5,7 @@ tipo: Sonido
 clase: tutorial
 compartido: true
 publicado: false
-cursos: [taller-audiovisual-1, taller-audiovisual-2]
+cursos: [taller-audiovisual-1, narrativa-audiovisual-2]
 duracion: 12 min
 orden: 2
 imagen: https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=1400&q=85

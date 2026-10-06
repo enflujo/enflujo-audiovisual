@@ -5,7 +5,7 @@ tipo: Flujo de trabajo
 clase: tutorial
 compartido: true
 publicado: true
-cursos: [laboratorio-animacion, taller-audiovisual-1, taller-audiovisual-2]
+cursos: [laboratorio-animacion, taller-audiovisual-1, narrativa-audiovisual-2]
 duracion: 6 min
 orden: 4
 imagen: https://www.newsshooter.com/wp-content/uploads/2016/05/image-600x375.png

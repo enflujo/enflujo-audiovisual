@@ -1,7 +1,7 @@
 ---
 titulo: Río adentro
 autor: Sara Cárdenas
-curso: taller-audiovisual-2
+curso: narrativa-audiovisual-2
 periodo: 2026—02
 publicado: false
 consentimiento: true

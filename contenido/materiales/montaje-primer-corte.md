@@ -5,7 +5,7 @@ tipo: Montaje
 clase: tutorial
 compartido: true
 publicado: false
-cursos: [laboratorio-animacion, taller-audiovisual-1, taller-audiovisual-2]
+cursos: [laboratorio-animacion, taller-audiovisual-1, narrativa-audiovisual-2]
 duracion: 15 min
 orden: 3
 imagen: https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=1400&q=85

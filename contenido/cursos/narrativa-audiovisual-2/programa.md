@@ -1,17 +1,17 @@
 ---
-titulo: Programa · Taller Audiovisual II
+titulo: Programa · Narrativa Audiovisual II (8 semanas)
 bajada: En este curso se busca que ustedes fortalezcan las habilidades técnicas, narrativas y conceptuales del lenguaje audiovisual como medio de creación.
 tipo: Programa de curso
 publicado: true
-curso: taller-audiovisual-2
+curso: narrativa-audiovisual-2
 codigo: CPER 2302
-periodo: 2026-1
+periodo: 2026-4
 duracion: 8 semanas
 edicion:
   nombreAnterior: Narrativa Audiovisual II
-  periodo: 2026-1
-  inicio: '2026-01-20'
-  fin: '2026-03-12'
+  periodo: 2026-4
+  inicio: '2026-10-06'
+  fin: '2026-11-28'
   semanas: 8
   diasClase: [2, 4]
   encabezado:
@@ -19,9 +19,9 @@ edicion:
       nombre: Juan Camilo González
       correo: j.gonzalezj@uniandes.edu.co
     monitores:
-      - nombre: Lina Gabriela Parra
-        correo: lg.parra@uniandes.edu.co
-    horario: martes y jueves 2 a 3:50pm
+      - nombre: David Santiago Quintero Aponte
+        correo: d.quinteroa@uniandes.edu.co
+    horario: martes y jueves 12 a 1:50pm
     salon: TX-601
     atencion: Cita previa por correo electrónico.
   entregas:

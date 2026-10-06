@@ -1,6 +1,6 @@
 # Archivo de clase
 
-Sitio editorial estático para **Laboratorio de animación**, **Taller Audiovisual I** y **Taller Audiovisual II**. Cada curso conserva su programa y recursos internos; tutoriales, referentes, registros y proyectos forman un archivo común.
+Sitio editorial estático para **Laboratorio de animación**, **Taller Audiovisual I** y **Narrativa Audiovisual II**. Cada curso conserva su programa y recursos internos; tutoriales, referentes, registros y proyectos forman un archivo común.
 
 La arquitectura usa Astro y colecciones de contenido validadas. El texto vive en Markdown/MDX, el sitio se publica gratis en GitHub Pages y las imágenes pueden comenzar dentro del repositorio para trasladarse después a Cloudflare R2 sin reescribir los componentes.
 
@@ -49,7 +49,7 @@ tipo: Montaje
 clase: tutorial
 compartido: true
 publicado: false
-cursos: [laboratorio-animacion, taller-audiovisual-1, taller-audiovisual-2]
+cursos: [laboratorio-animacion, taller-audiovisual-1, narrativa-audiovisual-2]
 duracion: 15 min
 orden: 3
 imagen: /imagenes/primer-corte.jpg
@@ -79,7 +79,7 @@ El sitio omite cualquier proyecto que no cumpla ambas condiciones. `consentimien
 
 El archivo `programa.md` de cada curso es la única fuente del programa que se lee en el sitio y del PDF que se descarga. No existe una segunda página web por semestre.
 
-`contenido/cursos/taller-audiovisual-2/programa.md` funciona como ejemplo completo. Su cabecera contiene tres grupos de datos:
+`contenido/cursos/narrativa-audiovisual-2/programa.md` funciona como ejemplo completo. Su cabecera contiene tres grupos de datos:
 
 - Identificación: curso, código, periodo y nombre anterior.
 - Información variable: docente, monitorías, horario, salón y atención.
@@ -173,7 +173,7 @@ Archivar es una decisión manual. El sitio nunca convierte automáticamente el p
 
 1. Ejecuta `yarn release` para generar el sitio y el PDF.
 2. Revisa `output/pdf/<curso>/<periodo>.pdf` y confirma que esa es la versión definitiva.
-3. Ejecuta `yarn archivar <curso> <periodo>`. Por ejemplo: `yarn archivar taller-audiovisual-2 2026-1`.
+3. Ejecuta `yarn archivar <curso> <periodo>`. Por ejemplo: `yarn archivar narrativa-audiovisual-2 2026-1`.
 4. Revisa los cambios de Git y haz commit únicamente cuando quieras congelar esa versión.
 
 El comando se niega a sobrescribir un PDF o a registrar dos veces el mismo periodo. Al aprobarlo, copia el documento definitivo a `estaticos/programas/<curso>/`, que sí queda versionado, y añade su enlace a `contenido/programas-archivados.json`. El histórico público muestra solamente esos PDF: no crea páginas web antiguas.

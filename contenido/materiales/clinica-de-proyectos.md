@@ -5,7 +5,7 @@ tipo: Recurso del curso
 clase: recurso
 compartido: false
 publicado: false
-cursos: [taller-audiovisual-2]
+cursos: [narrativa-audiovisual-2]
 duracion: 8 min
 orden: 2
 ---
