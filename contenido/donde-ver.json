@@ -342,5 +342,19 @@
     "enlace": "https://www.lafuga.cl/",
     "imagen": "/imagenes/donde-ver/la-fuga.jpg",
     "orden": 23
+  },
+  {
+    "id": "cine-video-experimental-colombia",
+    "publicado": true,
+    "titulo": "Cine y video experimental colombiano · Biblioteca Nacional",
+    "bajada": "Colección digital de cine y video experimental colombiano con obras históricas, activaciones del archivo y materiales de investigación audiovisual.",
+    "tipo": "Archivo digital",
+    "region": "Colombia",
+    "acceso": "Gratis; acceso abierto desde la web de la Biblioteca Nacional.",
+    "accesoTipo": "gratuito",
+    "utilidad": "Explorar la historia del video experimental y la experimentación audiovisual en Colombia.",
+    "etiquetas": ["Colombia", "Experimental", "Cine", "Videoarte", "Archivo", "Gratis"],
+    "enlace": "https://www.bibliotecanacional.gov.co/es-co/colecciones/audiovisual/cine_y_video_experimental/cine_video/cine_experimental.htm",
+    "orden": 1
   }
 ]

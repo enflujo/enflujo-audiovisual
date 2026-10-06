@@ -9,24 +9,60 @@ publicado: true
 
 ## En qué consiste
 
-Construye un ensayo audiovisual alrededor de una pregunta concreta. La pieza debe pensar mediante relaciones entre imágenes y sonidos; no se trata de ilustrar un texto previamente resuelto.
+En la primera entrega hicieron un autorretrato. Este proyecto está directamente relacionado con esa entrega pero van a tomar lo aprendido hasta ahora para comenzar a formar una voz propia como autores y autoras audiovisuales.
 
-Puedes trabajar con archivo propio o encontrado, registros nuevos, voz, citas, textos en pantalla y silencios. Cada recurso debe participar en el argumento de la pieza.
+El trabajo lo realizan de manera individual.
 
-## Pregunta y posición
+En el primer autorretrato la pregunta central fue ¿Cómo me muestro? en este, la pregunta que los debe guiar es ¿cómo se ve el mundo desde donde yo estoy?
 
-Formula una pregunta que puedas explorar con materiales audiovisuales. Evita temas demasiado amplios. Define también desde dónde hablas, qué sabes del asunto y qué límites tiene tu mirada.
+Esto tiene mucha relación con lo que vienen desarrollando en su bitácora, ven el mundo desde una posición, pero ahora vamos a llevar esto a la realización.
 
-## Trabajo con materiales
+En clase vamos a hacer un ejercicio probando esto, luego, van a hacer el mismo trabajo en un espacio que ustedes elijan.
 
-- Registra la procedencia de los archivos y las citas.
-- Observa qué cambia cuando dos imágenes se ponen en relación.
-- Decide cuándo la voz aporta algo y cuándo conviene dejar actuar al montaje.
-- No uses música, texto o archivo únicamente como decoración.
+## Ejercicio en clase
 
-## Antes de entregar
+Un mismo recorrido
 
-- La pregunta central puede reconocerse aunque no aparezca escrita literalmente.
-- Las fuentes y autorías están identificadas.
-- La relación entre imagen, palabra y sonido evita repeticiones innecesarias.
-- El archivo final fue revisado con audífonos y en una pantalla distinta a la de edición.
+Deben hacer un "autorretrato" sin filmarse: muestren cómo ven el mundo a partir del recorrido entre la biblioteca y el salón.
+
+### Reglas
+
+- Solo celular.
+- Solo el recorrido biblioteca - salón.
+- Máximo 8 planos.
+- Al menos un plano de 10 segundos o más.
+- Sonido grabado durante el recorrido.
+- Sin música agregada.
+- Sin material de internet.
+- No pueden aparecer en imagen.
+- El recorrido no tiene que conservar su orden real en el montaje.
+
+### Premisa
+
+Completa la frase: “Cuando recorro este lugar, suelo notar…”
+
+### Primer recorrido
+
+**Máximo hasta las 3pm**
+
+Recorre de la biblioteca al salón y registra únicamente aquello que tenga relación con tu premisa.
+
+Mira y escucha lo que grabaste y su relación con la premisa.
+
+### Segundo recorrido
+
+**Máximo hasta las 3:30**
+
+Vuelva al recorrido y graba únicamente lo que ahora sabes que le hace falta.
+
+### Montaje
+
+**Máximo hasta las 4:15**
+
+Construya una pieza de 60 a 90 segundos con un máximo de 8 planos. Exportar en h264 y subir a bloque neon.
+
+### Ver en grupo
+
+**4:15 - 4:50**
+
+Después de cada pieza respondemos: ¿qué parece notar esta persona y qué decisiones nos hacen sentirlo?
