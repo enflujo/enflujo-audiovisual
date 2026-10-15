@@ -204,7 +204,7 @@ Usa `.md` para páginas principalmente escritas. Cambia la extensión a `.mdx` c
 
 Los videos cargan su reproductor solamente cuando alguien decide reproducirlos. Así las páginas largas siguen siendo ligeras aunque contengan varios embebidos.
 
-El taller de cámaras incluye una quinta sección, **Reconstruye un plano**, con ocho fragmentos, créditos y notas por película guardadas en el navegador. La selección y las pistas se editan en `estaticos/herramientas/taller-camaras/galeria.js`; su presentación está en `galeria.css`. Las notas se pueden descargar como texto.
+El taller de cámaras incluye una quinta sección, **Reconstruye un plano**, con fragmentos, créditos y notas por película guardadas en el navegador. La selección y las pistas se editan en `estaticos/herramientas/taller-camaras/galeria.js`; su presentación está en `galeria.css`. Las notas se pueden descargar como texto.
 
 Esta galería usa copias MP4 locales preparadas para la web, con carga de video bajo demanda y carteles JPEG. Para regenerarlas desde los originales (requiere FFmpeg):
 

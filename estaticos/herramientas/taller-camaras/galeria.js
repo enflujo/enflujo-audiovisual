@@ -1,5 +1,15 @@
 const films = [
   {
+    id: 'tres-colores-azul',
+    title: 'Tres colores: Azul',
+    director: 'Krzysztof Kieślowski',
+    year: 1993,
+    country: 'Francia / Polonia / Suiza',
+    source: 'https://www.criterionchannel.com/videos/three-colors-blue',
+    observation:
+      'Observa el reflejo del doctor en el ojo. ¿Dónde pondrías la cámara, la luz y a la otra persona para que el reflejo se vea y quede en foco?',
+  },
+  {
     id: 'amazona',
     title: 'Amazona',
     director: 'Clare Weiskopf y Nicolás van Hemelryck',

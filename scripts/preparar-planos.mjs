@@ -20,6 +20,7 @@ const clips = [
   ['paz encina.mov', 'ejercicios-de-memoria'],
   ['playtime.mov', 'playtime'],
   ['zidane.mov', 'zidane'],
+  ['tres colores - azul escena doctor en ojo.mov', 'tres-colores-azul'],
 ];
 function ffmpeg(args) {
   const result = spawnSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', ...args], { stdio: 'inherit' });
