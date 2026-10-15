@@ -1513,6 +1513,16 @@ input:focus-visible {
   font-size: 1.2rem;
 }
 
+.referentes-lista article > .referente-video {
+  grid-column: 2 / span 10;
+  margin-top: 1rem;
+}
+
+.referente-video .mdx-embed {
+  width: 100%;
+  margin: 0;
+}
+
 .sin-resultados {
   padding: 4rem 0;
   font-family: 'Newsreader Variable', serif;
@@ -2193,6 +2203,10 @@ input:focus-visible {
     grid-column: 9 / span 3;
   }
 
+  .referentes-lista article > .referente-video {
+    grid-column: 2 / -1;
+  }
+
   .proyecto-ficha,
   .proyecto-ancho {
     grid-column: 1 / -1;
@@ -2555,6 +2569,10 @@ input:focus-visible {
   .referentes-lista article > a {
     grid-column: 3;
     grid-row: 1;
+  }
+
+  .referentes-lista article > .referente-video {
+    grid-column: 2 / -1;
   }
 
   .galeria-reticula {

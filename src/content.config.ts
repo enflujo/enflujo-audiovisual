@@ -122,6 +122,7 @@ const materials = defineCollection({
     bajada: z.string(),
     tipo: z.string(),
     clase: z.enum(['tutorial', 'recurso']),
+    herramienta: z.enum(['taller-camaras']).optional(),
     compartido: z.boolean(),
     cursos: z.array(reference('courses')).default([]),
     duracion: z.string(),
@@ -145,6 +146,12 @@ const references = defineCollection({
     orden: z.number().default(99),
     enlace: z.url(),
     publicado,
+    embed: z
+      .object({
+        proveedor: z.enum(['youtube', 'vimeo']),
+        id: z.string(),
+      })
+      .optional(),
   }),
 });
 

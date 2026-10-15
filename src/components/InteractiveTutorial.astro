@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { route } from '../lib/routes';
+interface Props { title: string; description: string; type: string; herramienta: 'taller-camaras' }
+const { title, description, type, herramienta } = Astro.props;
+const appUrl = route(`/herramientas/${herramienta}/index.html`);
+---
+<BaseLayout title={title} description={description} active="tutoriales">
+  <main class="tutorial-interactivo">
+    <div class="taller-navegacion"><a href={route('/tutoriales/')}>← Tutoriales</a><a href={appUrl} target="_blank" rel="noopener">Abrir el taller aparte ↗</a></div>
+    <header><p class="sobrelinea">{type}</p><h1>{title}</h1><p class="bajada">{description}</p></header>
+    <iframe data-taller-camaras src={`${appUrl}?clase=1`} title="Taller interactivo: conoce tu cámara" allow="fullscreen" height="1800"></iframe>
+    <noscript><p><a href={appUrl}>Abrir el taller</a>. El simulador necesita JavaScript y WebGL.</p></noscript>
+  </main>
+</BaseLayout>
+<script>
+  const frame = document.querySelector<HTMLIFrameElement>('[data-taller-camaras]');
+  const measure = () => frame?.contentWindow?.postMessage({ type: 'enflujo:taller-measure' }, window.location.origin);
+  frame?.addEventListener('load', measure);
+  window.addEventListener('message', (event: MessageEvent) => {
+    if (!frame || event.source !== frame.contentWindow || event.origin !== window.location.origin) return;
+    if (event.data?.type !== 'enflujo:taller-height' || !Number.isFinite(event.data.height)) return;
+    frame.style.height = `${Math.max(600, Math.min(12000, event.data.height))}px`;
+  });
+  measure();
+</script>
+<style>
+  .tutorial-interactivo{max-width:1480px;margin:auto;padding:30px 4vw 65px}
+  .taller-navegacion{display:flex;justify-content:space-between;gap:20px;font-size:.75rem;margin-bottom:35px}
+  a{color:inherit;text-underline-offset:4px}
+  header{margin-bottom:30px;max-width:850px}
+  h1{font-family:'Newsreader Variable',Georgia,serif;font-size:clamp(2.8rem,6vw,5rem);font-weight:400;letter-spacing:-.045em;line-height:1;margin:14px 0}
+  .bajada{font-size:1rem;line-height:1.6;max-width:650px;color:#626359}
+  iframe{display:block;width:100%;border:0;min-height:600px}
+  @media(max-width:760px){.tutorial-interactivo{padding:20px 14px 40px}.taller-navegacion{font-size:.65rem;margin-bottom:25px}.bajada{font-size:.85rem}}
+</style>

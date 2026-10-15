@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f1e9">
+  <title>Mirar de cerca · Taller de cámaras</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="../taller-camaras-clase.js"></script>
+  <link rel="stylesheet" href="../taller-camaras-clase.css">
+</head>
+<body>
+  <header class="masthead"><a class="brand" href="../../tutoriales/"><span class="brand-icon" aria-hidden="true">◉</span> enflujo <span>/ taller de cámaras</span></a><span class="edition">UN LABORATORIO PARA MIRAR</span></header>
+  <main>
+    <section class="intro"><div><p class="eyebrow">MENOS RECETAS. MÁS CACHARREO.</p><h1>¿Qué imagen<br>puedes hacer?</h1></div><p>Mueve algo. Mira qué cambia. <br>Después, pruébalo con tu cámara.</p></section>
+    <nav class="challenges" aria-label="Invitaciones para explorar">
+      <button class="challenge active" data-challenge="0" aria-pressed="true"><span>01</span> Esconde el fondo <i aria-hidden="true">↗</i></button>
+      <button class="challenge" data-challenge="1" aria-pressed="false"><span>02</span> Muestra el espacio <i aria-hidden="true">↗</i></button>
+      <button class="challenge" data-challenge="2" aria-pressed="false"><span>03</span> Cambia la perspectiva <i aria-hidden="true">↗</i></button>
+    </nav>
+    <section class="lab" aria-label="Laboratorio de cámara">
+      <div class="image-side">
+        <div class="view-heading"><span><span class="live-dot"></span> TU ENCUADRE</span><button id="reset" class="text-button">Volver al inicio ↺</button></div>
+        <div id="viewport" class="viewport"><canvas id="camera-view" aria-label="Escena tridimensional. Toca un objeto para enfocarlo. También puedes usar el control Enfoque." tabindex="0"></canvas><div id="loading" class="loading">Preparando el estudio…</div><div class="frame-corner tl"></div><div class="frame-corner tr"></div><div class="frame-corner bl"></div><div class="frame-corner br"></div><span id="focus-marker" class="focus-marker" aria-hidden="true"></span><div class="view-caption">TOCA UN OBJETO PARA ENFOCAR</div><div class="camera-settings" id="camera-settings">50 mm · f/2.8 · 2.8 m</div></div>
+        <div class="image-footer"><span id="observation" aria-live="polite">Un mismo objeto. Muchas imágenes posibles.</span><button id="capture" class="text-button">Guardar esta mirada <span aria-hidden="true">＋</span></button></div>
+        <section class="spatial" id="spatial" aria-labelledby="map-title"><div class="map-heading"><h3 id="map-title">La misma escena, desde arriba</h3><span id="map-angle"></span></div><div class="map-wrap"><svg id="map" viewBox="0 0 760 300" role="img" aria-label="Vista superior de la escena a escala"></svg></div><div class="map-legend"><span><i class="legend-field"></i>Encuadre horizontal</span><span><i class="legend-focus"></i>Plano de enfoque</span><span><i class="legend-dof"></i>Nitidez aceptable</span><span><i class="legend-point"></i>Punto que tocaste</span></div><p id="optics-note"></p><p class="fine-print">Objetos a escala. Lo atenuado queda fuera del encuadre horizontal. El foco puede estar en la superficie, antes del centro del objeto. Sensor de 36 × 24 mm.</p></section>
+      </div>
+      <aside class="controls">
+        <p class="eyebrow" id="challenge-number">EXPLORACIÓN 01</p><h2 id="challenge-title">Haz que el fondo desaparezca.</h2><p id="challenge-copy" class="challenge-copy">La jarra se queda. El mundo de atrás se disuelve. ¿Cómo lo harías?</p>
+        <div class="control"><div class="control-label"><label for="aperture">Apertura</label><output id="aperture-out" for="aperture">f/2.8</output></div><input id="aperture" type="range" min="0" max="8" step="1" value="2"><div class="range-ends"><span>Más abierta</span><span>Más cerrada</span></div></div>
+        <div class="control"><div class="control-label"><label for="focal">Distancia focal</label><output id="focal-out" for="focal">50 mm</output></div><input id="focal" type="range" min="24" max="100" step="1" value="50"><div class="range-ends"><span>24 mm · angular</span><span>100 mm · tele</span></div></div>
+        <div class="control"><div class="control-label"><label for="distance">Cámara ↔ jarra</label><output id="distance-out" for="distance">2.8 m</output></div><input id="distance" type="range" min="1.2" max="7" step="0.1" value="2.8"><div class="range-ends"><span>Acércate</span><span>Aléjate</span></div></div>
+        <div class="control"><div class="control-label"><label for="separation">Jarra ↔ fondo</label><output id="separation-out" for="separation">2.0 m</output></div><input id="separation" type="range" min="0.6" max="6" step="0.1" value="2"><div class="range-ends"><span>Juntos</span><span>Separados</span></div></div>
+        <details class="focus-control"><summary>Enfoque <span id="focus-out">En la jarra</span></summary><label for="focus" class="small-label">Distancia de enfoque</label><input id="focus" type="range" min="0.3" max="15" step="0.05" value="2.8"><button id="focus-subject" class="text-button">Volver a enfocar la jarra ↗</button></details>
+        <details class="hint" id="hint"><summary>Una pista <span aria-hidden="true">＋</span></summary><p id="hint-copy">Abre el diafragma. Después prueba acercarte. ¿Con cuál cambia más el fondo?</p></details>
+        <p class="simulation-note">Estudio virtual · desenfoque óptico aproximado.<br>El brillo se mantiene para comparar el foco.</p>
+      </aside>
+    </section>
+    <section class="real-camera"><div class="real-heading"><span class="eyebrow">AHORA, FUERA DE LA PANTALLA</span><h2>¿Tu cámara puede hacerlo?</h2><p>Busca un objeto y un fondo. Intenta repetir lo que descubriste.</p></div><details><summary>No puedo cambiar la apertura <span>↗</span></summary><p>Acércate al objeto y deja el fondo lejos. Si tienes varias lentes, prueba otra. ¿Cuál separa mejor el objeto del fondo?</p><p class="fine-print">En un celular, prueba primero sin modo retrato: su desenfoque puede ser un efecto de software.</p></details><details><summary>La imagen queda muy oscura <span>↗</span></summary><p>Al cerrar el diafragma entra menos luz. Busca más luz o sube el ISO. Observa qué cambia en tu imagen real.</p></details></section>
+    <section class="saved-section"><div class="saved-heading"><div><p class="eyebrow">PARA VOLVER A MIRAR</p><h2>Tus hallazgos <span id="saved-count">0 / 2</span></h2></div><p>Guarda dos miradas y compara.</p></div><div id="saved-grid" class="saved-grid"><p class="empty-state">Algo cambió y te llamó la atención.<br>Guárdalo con «Guardar esta mirada».</p></div><div id="reflection-wrap" hidden><label for="reflection">¿Qué tuviste que cambiar?</label><textarea id="reflection" rows="2" placeholder="Una idea basta. También puedes contarlo en voz alta."></textarea><div class="notes-footer"><span id="save-status" role="status">Se guarda en este navegador.</span><button id="export" class="text-button">Descargar hallazgos ↓</button></div></div></section>
+  </main>
+  <footer><span>enflujo / aprender a mirar</span><span>La mejor prueba sucede con tu cámara.</span><a href="boceto-original.html">Ver el boceto anterior ↗</a></footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
+

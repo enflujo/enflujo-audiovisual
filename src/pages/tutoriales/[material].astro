@@ -1,6 +1,7 @@
 ---
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import InteractiveTutorial from '../../components/InteractiveTutorial.astro';
 import { mdxComponents } from '../../lib/mdx-components';
 
 export async function getStaticPaths() {
@@ -13,6 +14,6 @@ interface Props { entry: CollectionEntry<'materials'> }
 const { entry } = Astro.props;
 const { Content, headings } = await render(entry);
 ---
-<ArticleLayout title={entry.data.titulo} description={entry.data.bajada} type={entry.data.tipo} meta={entry.data.duracion} image={entry.data.imagen} backHref="/tutoriales/" headings={headings} active="tutoriales">
+{entry.data.herramienta ? <InteractiveTutorial title={entry.data.titulo} description={entry.data.bajada} type={entry.data.tipo} herramienta={entry.data.herramienta} /> : <ArticleLayout title={entry.data.titulo} description={entry.data.bajada} type={entry.data.tipo} meta={entry.data.duracion} image={entry.data.imagen} backHref="/tutoriales/" headings={headings} active="tutoriales">
   <Content components={mdxComponents} />
-</ArticleLayout>
+</ArticleLayout>}

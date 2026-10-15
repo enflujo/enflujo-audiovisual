@@ -1,6 +1,8 @@
 ---
 import { getCollection } from 'astro:content';
 import PageHeader from '../../components/PageHeader.astro';
+import Vimeo from '../../components/mdx/Vimeo.astro';
+import YouTube from '../../components/mdx/YouTube.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 const references = (await getCollection('references'))
   .filter((item) => item.data.publicado)
@@ -22,6 +24,11 @@ const categories = [...new Set(references.flatMap((item) => item.data.etiquetas)
         <span>{String(index + 1).padStart(2, '0')}</span>
         <div><p class="sobrelinea">{item.data.tipo} · {item.data.fecha}</p><h2>{item.data.titulo}</h2><p>{item.data.autor}</p></div>
         <p>{item.data.bajada}</p><a href={item.data.enlace} target="_blank" rel="noreferrer" aria-label={`Abrir ${item.data.titulo}`}>↗</a>
+        {item.data.embed && <div class="referente-video">
+          {item.data.embed.proveedor === 'vimeo'
+            ? <Vimeo id={item.data.embed.id} title={item.data.titulo} />
+            : <YouTube id={item.data.embed.id} title={item.data.titulo} />}
+        </div>}
       </article>)}
       <p class="sin-resultados" hidden>No encontramos coincidencias. Prueba otra palabra o categoría.</p>
     </section>

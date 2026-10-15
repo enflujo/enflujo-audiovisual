@@ -242,6 +242,20 @@ La configuración detecta el nombre del repositorio y genera correctamente las r
 
 ## Comandos
 
+### Taller de cámaras en Tutoriales
+
+**Tutoriales → Conoce tu cámara** (`/tutoriales/conoce-tu-camara/`) abre el simulador dentro del sitio, con el diagrama visible y un enlace para abrirlo aparte. Su ficha está en `contenido/materiales/conoce-tu-camara.md`; `herramienta: taller-camaras` selecciona la presentación interactiva.
+
+La copia distribuida vive en `estaticos/herramientas/taller-camaras`, incluido Three.js y su licencia. No necesita el servidor del prototipo para funcionar en GitHub Pages. Para incorporar futuras mejoras desde el proyecto vecino:
+
+```bash
+node scripts/sincronizar-taller-camaras.mjs
+```
+
+También se puede pasar una ruta de origen como argumento. La sincronización copia únicamente archivos de la aplicación y adapta la navegación para este sitio. Los archivos `taller-camaras-clase.js` y `.css` integran el taller sin encabezados duplicados y ajustan la altura del marco. Los hallazgos se guardan en el navegador y origen donde se usa la aplicación; los del servidor independiente no se trasladan automáticamente.
+
+### Desarrollo y publicación
+
 - `yarn dev`: servidor local con recarga automática.
 - `yarn build`: valida el contenido y genera el sitio.
 - `yarn pdf`: genera los PDF a partir del último build.

@@ -19,7 +19,7 @@ const tutorials = (await getCollection('materials'))
             ? <ContentImage src={item.data.imagen} alt={item.data.titulo} label={item.data.tipo} />
             : <div class="tutorial-lamina" aria-hidden="true"><span>Archivo de clase</span><strong>{String(index + 1).padStart(2, '0')}</strong><i>{item.data.tipo}</i></div>}
           <div class="tutorial-texto">
-            <p class="sobrelinea">{item.data.tipo} · {item.data.duracion}</p><h2>{item.data.titulo}</h2><p>{item.data.bajada}</p><span class="leer">Abrir guía ↗</span>
+            <p class="sobrelinea">{item.data.tipo} · {item.data.duracion}</p><h2>{item.data.titulo}</h2><p>{item.data.bajada}</p><span class="leer">{item.data.herramienta ? 'Abrir taller ↗' : 'Abrir guía ↗'}</span>
           </div>
         </a>
       </article>)}
