@@ -204,6 +204,16 @@ Usa `.md` para páginas principalmente escritas. Cambia la extensión a `.mdx` c
 
 Los videos cargan su reproductor solamente cuando alguien decide reproducirlos. Así las páginas largas siguen siendo ligeras aunque contengan varios embebidos.
 
+El taller de cámaras incluye una quinta sección, **Reconstruye un plano**, con ocho fragmentos, créditos y notas por película guardadas en el navegador. La selección y las pistas se editan en `estaticos/herramientas/taller-camaras/galeria.js`; su presentación está en `galeria.css`. Las notas se pueden descargar como texto.
+
+Esta galería usa copias MP4 locales preparadas para la web, con carga de video bajo demanda y carteles JPEG. Para regenerarlas desde los originales (requiere FFmpeg):
+
+```powershell
+node scripts/preparar-planos.mjs "C:\ruta\a\planos"
+```
+
+El comando escribe únicamente las copias en `estaticos/herramientas/taller-camaras/planos` y conserva los originales. La sincronización del simulador mantiene los enlaces a la galería propia del sitio.
+
 ## Imágenes ahora y en R2 después
 
 Mientras el archivo sea pequeño, guarda imágenes comprimidas en `estaticos/imagenes` y escribe rutas como `/imagenes/fotograma.jpg`. Evita subir videos al repositorio: usa YouTube, Vimeo u otro reproductor embebido.
