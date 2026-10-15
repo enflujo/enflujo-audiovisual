@@ -78,7 +78,8 @@ function update(changed) {
   $('challenge-copy').textContent = c.copy;
   $('hint-copy').textContent = c.hint;
   document.querySelectorAll('[data-challenge]').forEach((b) => {
-    const active = +b.dataset.challenge === state.challenge && document.getElementById('shot-gallery')?.hidden !== false;
+    const active =
+      +b.dataset.challenge === state.challenge && document.getElementById('shot-gallery')?.hidden !== false;
     b.classList.toggle('active', active);
     b.setAttribute('aria-pressed', String(active));
   });
