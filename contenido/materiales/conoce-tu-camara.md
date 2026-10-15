@@ -8,6 +8,7 @@ compartido: true
 publicado: true
 cursos: [laboratorio-animacion, taller-audiovisual-1, narrativa-audiovisual-2]
 duracion: A tu ritmo
+imagen: /imagenes/kiarostami.jpg
 orden: 2
 etiquetas: [cámara, enfoque, profundidad de campo, óptica]
 ---
