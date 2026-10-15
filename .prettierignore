@@ -4,3 +4,6 @@ node_modules
 output
 publico
 tmp
+
+# Bibliotecas de terceros: conservar el formato distribuido por sus autores.
+estaticos/herramientas/taller-camaras/vendor/

@@ -1,1034 +1,1166 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Taller: Conocer tu cámara como herramienta narrativa</title>
-  <style>
-    :root{
-      --text:#202122;
-      --muted:#666;
-      --border:#ddd;
-      --bg:#fff;
-      --soft:#f6f7f8;
-      --accent:#111;
-      --good:#0b6b2d;
-      --warn:#8a4b00;
-    }
-    body{
-      margin:0;
-      padding:16px;
-      font-family: Verdana, Geneva, Tahoma, sans-serif;
-      font-size:14px;
-      line-height:1.5;
-      color:var(--text);
-      background:var(--bg);
-    }
-    main{ max-width: 1000px; margin:0 auto; }
-    h1{ font-size: 22px; margin: 0 0 10px; }
-    h2{ font-size: 18px; margin: 18px 0 10px; }
-    h3{ font-size: 15px; margin: 14px 0 8px; }
-    p{ margin: 0 0 12px; }
-    .small{ font-size:12px; color:var(--muted); }
-    .topbar{
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      background: rgba(255,255,255,0.95);
-      backdrop-filter: blur(6px);
-      border-bottom: 1px solid var(--border);
-      padding: 10px 0;
-      margin-bottom: 12px;
-    }
-    .topbar-inner{
-      display:flex;
-      gap:10px;
-      align-items:center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-    }
-    .status{
-      font-size:12px;
-      color:var(--muted);
-    }
-    .btns{
-      display:flex;
-      gap:10px;
-      flex-wrap: wrap;
-    }
-    button{
-      border:1px solid var(--border);
-      background: var(--soft);
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-family: inherit;
-      cursor: pointer;
-    }
-    button.primary{
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
-    button.danger{
-      background: #fff;
-      border-color: #c23;
-      color: #c23;
-    }
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Taller: Conocer tu cámara como herramienta narrativa</title>
+    <style>
+      :root {
+        --text: #202122;
+        --muted: #666;
+        --border: #ddd;
+        --bg: #fff;
+        --soft: #f6f7f8;
+        --accent: #111;
+        --good: #0b6b2d;
+        --warn: #8a4b00;
+      }
+      body {
+        margin: 0;
+        padding: 16px;
+        font-family: Verdana, Geneva, Tahoma, sans-serif;
+        font-size: 14px;
+        line-height: 1.5;
+        color: var(--text);
+        background: var(--bg);
+      }
+      main {
+        max-width: 1000px;
+        margin: 0 auto;
+      }
+      h1 {
+        font-size: 22px;
+        margin: 0 0 10px;
+      }
+      h2 {
+        font-size: 18px;
+        margin: 18px 0 10px;
+      }
+      h3 {
+        font-size: 15px;
+        margin: 14px 0 8px;
+      }
+      p {
+        margin: 0 0 12px;
+      }
+      .small {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(6px);
+        border-bottom: 1px solid var(--border);
+        padding: 10px 0;
+        margin-bottom: 12px;
+      }
+      .topbar-inner {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+      .status {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .btns {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      button {
+        border: 1px solid var(--border);
+        background: var(--soft);
+        padding: 10px 12px;
+        border-radius: 10px;
+        font-family: inherit;
+        cursor: pointer;
+      }
+      button.primary {
+        background: var(--accent);
+        color: #fff;
+        border-color: var(--accent);
+      }
+      button.danger {
+        background: #fff;
+        border-color: #c23;
+        color: #c23;
+      }
 
-    .card{
-      border:1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      background: #fff;
-      margin: 12px 0;
-    }
-    .intro{
-      background: var(--soft);
-    }
-    .grid{
-      display:grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
-    @media (min-width: 860px){
-      .grid.two{ grid-template-columns: 1fr 1fr; }
-      .grid.three{ grid-template-columns: 1fr 1fr 1fr; }
-    }
+      .card {
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 14px;
+        background: #fff;
+        margin: 12px 0;
+      }
+      .intro {
+        background: var(--soft);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      @media (min-width: 860px) {
+        .grid.two {
+          grid-template-columns: 1fr 1fr;
+        }
+        .grid.three {
+          grid-template-columns: 1fr 1fr 1fr;
+        }
+      }
 
-    label{ font-weight: 600; display:block; margin-bottom: 6px; }
-    input[type="text"], textarea, select{
-      width:100%;
-      box-sizing: border-box;
-      padding: 10px;
-      border:1px solid var(--border);
-      border-radius: 10px;
-      font-family: inherit;
-      background: #fff;
-    }
-    textarea{ min-height: 80px; }
-    .checks{
-      display:flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    .checks label{
-      font-weight: 400;
-      display:flex;
-      align-items:center;
-      gap:8px;
-      margin:0;
-      white-space: nowrap;
-    }
-    table{
-      width:100%;
-      border-collapse: collapse;
-      margin: 10px 0 6px;
-      font-size: 13px;
-    }
-    th, td{
-      border:1px solid var(--border);
-      padding: 10px;
-      vertical-align: top;
-    }
-    th{
-      background: var(--soft);
-      text-align:left;
-    }
-    .pill{
-      display:inline-block;
-      padding: 2px 8px;
-      border:1px solid var(--border);
-      border-radius: 999px;
-      background: var(--soft);
-      font-size: 12px;
-      color: var(--muted);
-      margin-left: 8px;
-    }
+      label {
+        font-weight: 600;
+        display: block;
+        margin-bottom: 6px;
+      }
+      input[type='text'],
+      textarea,
+      select {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 10px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        font-family: inherit;
+        background: #fff;
+      }
+      textarea {
+        min-height: 80px;
+      }
+      .checks {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .checks label {
+        font-weight: 400;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0;
+        white-space: nowrap;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 10px 0 6px;
+        font-size: 13px;
+      }
+      th,
+      td {
+        border: 1px solid var(--border);
+        padding: 10px;
+        vertical-align: top;
+      }
+      th {
+        background: var(--soft);
+        text-align: left;
+      }
+      .pill {
+        display: inline-block;
+        padding: 2px 8px;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        background: var(--soft);
+        font-size: 12px;
+        color: var(--muted);
+        margin-left: 8px;
+      }
 
-    details{
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-      background: #fff;
-      margin: 12px 0;
-    }
-    summary{
-      cursor: pointer;
-      font-weight: 700;
-    }
-    .iframe-wrap{
-      margin-top: 10px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow:hidden;
-      background: var(--soft);
-    }
-    iframe{
-      display:block;
-      width:100%;
-      height: 360px;
-      border:0;
-    }
+      details {
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 10px 12px;
+        background: #fff;
+        margin: 12px 0;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 700;
+      }
+      .iframe-wrap {
+        margin-top: 10px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        overflow: hidden;
+        background: var(--soft);
+      }
+      iframe {
+        display: block;
+        width: 100%;
+        height: 360px;
+        border: 0;
+      }
 
-    /* Simulador DOF */
-    .sim{
-      display:grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
-    @media (min-width: 860px){
-      .sim{ grid-template-columns: 1.2fr 0.8fr; }
-    }
-    .sim-controls{
-      border:1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      background: #fff;
-    }
-    .sim-row{
-      margin-bottom: 10px;
-    }
-    .sim-row .range-wrap{
-      display:flex;
-      gap:10px;
-      align-items:center;
-    }
-    input[type="range"]{ width: 100%; }
-    .readout{
-      min-width: 120px;
-      text-align: right;
-      font-size: 12px;
-      color: var(--muted);
-    }
-    .sim-view{
-      border:1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      background: #fff;
-    }
-    .scene{
-      width: 100%;
-      height: 220px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: linear-gradient(to bottom, #ffffff, #f2f3f5);
-      position: relative;
-      overflow: hidden;
-    }
-    .legend{
-      display:flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 10px;
-      font-size: 12px;
-      color: var(--muted);
-    }
-    .dot{
-      width: 10px;
-      height: 10px;
-      border-radius: 999px;
-      display:inline-block;
-      margin-right: 6px;
-      vertical-align: middle;
-      border: 1px solid var(--border);
-      background: #fff;
-    }
-    .dot.subject{ background: #111; border-color:#111; }
-    .dot.fg{ background: #999; }
-    .dot.bg{ background: #bbb; }
+      /* Simulador DOF */
+      .sim {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      @media (min-width: 860px) {
+        .sim {
+          grid-template-columns: 1.2fr 0.8fr;
+        }
+      }
+      .sim-controls {
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 12px;
+        background: #fff;
+      }
+      .sim-row {
+        margin-bottom: 10px;
+      }
+      .sim-row .range-wrap {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      input[type='range'] {
+        width: 100%;
+      }
+      .readout {
+        min-width: 120px;
+        text-align: right;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .sim-view {
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 12px;
+        background: #fff;
+      }
+      .scene {
+        width: 100%;
+        height: 220px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: linear-gradient(to bottom, #ffffff, #f2f3f5);
+        position: relative;
+        overflow: hidden;
+      }
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 10px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 999px;
+        display: inline-block;
+        margin-right: 6px;
+        vertical-align: middle;
+        border: 1px solid var(--border);
+        background: #fff;
+      }
+      .dot.subject {
+        background: #111;
+        border-color: #111;
+      }
+      .dot.fg {
+        background: #999;
+      }
+      .dot.bg {
+        background: #bbb;
+      }
 
-    .obj{
-      position:absolute;
-      bottom: 26px;
-      width: 56px;
-      height: 56px;
-      border-radius: 14px;
-      border: 1px solid #cfcfcf;
-      background: #fff;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      font-size: 12px;
-      color: #333;
-      transition: filter 120ms linear, transform 120ms linear, opacity 120ms linear;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.06);
-    }
-    .obj.subject{
-      width: 72px;
-      height: 72px;
-      border-radius: 18px;
-      border-color: #111;
-      color: #111;
-      font-weight: 700;
-    }
-    .obj.fg{ left: 10%; }
-    .obj.subject{ left: 42%; }
-    .obj.bg{ left: 74%; }
+      .obj {
+        position: absolute;
+        bottom: 26px;
+        width: 56px;
+        height: 56px;
+        border-radius: 14px;
+        border: 1px solid #cfcfcf;
+        background: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        color: #333;
+        transition:
+          filter 120ms linear,
+          transform 120ms linear,
+          opacity 120ms linear;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+      }
+      .obj.subject {
+        width: 72px;
+        height: 72px;
+        border-radius: 18px;
+        border-color: #111;
+        color: #111;
+        font-weight: 700;
+      }
+      .obj.fg {
+        left: 10%;
+      }
+      .obj.subject {
+        left: 42%;
+      }
+      .obj.bg {
+        left: 74%;
+      }
 
-    .meter{
-      margin-top: 10px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px;
-      background: var(--soft);
-    }
-    .meter-title{
-      display:flex;
-      align-items:center;
-      justify-content: space-between;
-      gap:10px;
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-    .bar{
-      height: 10px;
-      border-radius: 999px;
-      background: #e9eaec;
-      overflow:hidden;
-      border: 1px solid var(--border);
-    }
-    .bar > div{
-      height: 100%;
-      width: 50%;
-      background: #111;
-    }
-    .hint{
-      margin-top: 10px;
-      padding: 10px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: #fff;
-    }
-    .hint.good{ border-left: 6px solid var(--good); }
-    .hint.warn{ border-left: 6px solid var(--warn); }
-    .hint p{ margin: 0; }
-    .kbd{
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono","Courier New", monospace;
-      font-size: 12px;
-      background: var(--soft);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 2px 6px;
-      display: inline-block;
-    }
-  </style>
-</head>
+      .meter {
+        margin-top: 10px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 10px;
+        background: var(--soft);
+      }
+      .meter-title {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        font-size: 12px;
+        color: var(--muted);
+        margin-bottom: 6px;
+      }
+      .bar {
+        height: 10px;
+        border-radius: 999px;
+        background: #e9eaec;
+        overflow: hidden;
+        border: 1px solid var(--border);
+      }
+      .bar > div {
+        height: 100%;
+        width: 50%;
+        background: #111;
+      }
+      .hint {
+        margin-top: 10px;
+        padding: 10px;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        background: #fff;
+      }
+      .hint.good {
+        border-left: 6px solid var(--good);
+      }
+      .hint.warn {
+        border-left: 6px solid var(--warn);
+      }
+      .hint p {
+        margin: 0;
+      }
+      .kbd {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+        font-size: 12px;
+        background: var(--soft);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 2px 6px;
+        display: inline-block;
+      }
+    </style>
+  </head>
 
-<body>
-  <main>
-    <div class="topbar">
-      <div class="topbar-inner">
-        <div>
-          <div class="status" id="saveStatus">Sin cambios</div>
-          <div class="small">Se guarda automáticamente en este dispositivo. Al final exporta el archivo o imprime a PDF.</div>
-        </div>
-        <div class="btns">
-          <button type="button" id="exportBtn" class="primary">Exportar (JSON)</button>
-          <button type="button" id="printBtn">Imprimir / Guardar PDF</button>
-          <button type="button" id="resetBtn" class="danger">Borrar y empezar de nuevo</button>
-        </div>
-      </div>
-    </div>
-
-    <h1>Taller: Conocer tu cámara como herramienta narrativa</h1>
-
-    <section class="card intro">
-      <p><strong>Propósito del ejercicio</strong></p>
-      <p>
-        Antes de grabar proyectos, cada grupo debe identificar qué puede y qué no puede hacer con las cámaras y lentes disponibles.
-        No es memorizar especificaciones: es comprobar posibilidades expresivas reales.
-      </p>
-      <p class="small">
-        Entregable: una ficha por cámara, 4 clips (10–15s) y una tabla de resultados. Al final, exporta JSON o imprime a PDF.
-      </p>
-    </section>
-
-    <section class="card">
-      <h2>Identificación</h2>
-      <div class="grid two">
-        <div>
-          <label for="grupo">Grupo (obligatorio)</label>
-          <input id="grupo" name="grupo" type="text" placeholder="Ej: Grupo 3" required />
-        </div>
-        <div>
-          <label for="integrantes">Integrantes</label>
-          <input id="integrantes" name="integrantes" type="text" placeholder="Nombres" />
-        </div>
-      </div>
-
-      <div class="grid two" style="margin-top:10px;">
-        <div>
-          <label for="camara">Cámara (obligatorio)</label>
-          <input id="camara" name="camara" type="text" placeholder="Marca / modelo o celular" required />
-        </div>
-        <div>
-          <label for="fecha">Fecha</label>
-          <input id="fecha" name="fecha" type="text" placeholder="Ej: 2026-01-27" />
-        </div>
-      </div>
-    </section>
-
-    <section class="card">
-      <h2>Fase 1: Exploración técnica guiada <span class="pill">20–30 min</span></h2>
-      <p class="small">
-        Si un dato no aparece, escribe “No disponible” o “No se encuentra”. La meta es saber qué controles reales tienes.
-      </p>
-
-      <div class="grid two">
-        <div>
-          <h3>Resolución y formato</h3>
-          <label for="resoluciones">Resoluciones disponibles</label>
-          <textarea id="resoluciones" name="resoluciones" placeholder="Ej: 1920x1080, 3840x2160"></textarea>
-
-          <label for="aspecto">Relación de aspecto</label>
-          <input id="aspecto" name="aspecto" type="text" placeholder="Ej: 16:9" />
-        </div>
-
-        <div>
-          <h3>Archivo y compresión</h3>
-          <label for="archivo">Formato de archivo</label>
-          <input id="archivo" name="archivo" type="text" placeholder="Ej: MP4, MOV" />
-
-          <label for="codec">Codec</label>
-          <input id="codec" name="codec" type="text" placeholder="Ej: H.264, H.265, ProRes" />
-
-          <div style="margin-top:12px;">
-            <label>FPS disponibles</label>
-            <div class="checks">
-              <label><input type="checkbox" name="fps" value="23.976">23.976</label>
-              <label><input type="checkbox" name="fps" value="24">24</label>
-              <label><input type="checkbox" name="fps" value="25">25</label>
-              <label><input type="checkbox" name="fps" value="29.97">29.97</label>
-              <label><input type="checkbox" name="fps" value="30">30</label>
-              <label><input type="checkbox" name="fps" value="50">50</label>
-              <label><input type="checkbox" name="fps" value="60">60</label>
+  <body>
+    <main>
+      <div class="topbar">
+        <div class="topbar-inner">
+          <div>
+            <div class="status" id="saveStatus">Sin cambios</div>
+            <div class="small">
+              Se guarda automáticamente en este dispositivo. Al final exporta el archivo o imprime a PDF.
             </div>
           </div>
-
-          <div style="margin-top:12px;">
-            <label>Profundidad de color (si lo indica)</label>
-            <div class="checks">
-              <label><input type="radio" name="bitdepth" value="8bit">8 bit</label>
-              <label><input type="radio" name="bitdepth" value="10bit">10 bit</label>
-              <label><input type="radio" name="bitdepth" value="12bit">12 bit</label>
-              <label><input type="radio" name="bitdepth" value="no_indica">No lo indica</label>
-            </div>
+          <div class="btns">
+            <button type="button" id="exportBtn" class="primary">Exportar (JSON)</button>
+            <button type="button" id="printBtn">Imprimir / Guardar PDF</button>
+            <button type="button" id="resetBtn" class="danger">Borrar y empezar de nuevo</button>
           </div>
         </div>
       </div>
 
-      <h3>Control manual</h3>
-      <table>
-        <thead>
-          <tr>
-            <th>Parámetro</th>
-            <th>¿Se puede controlar?</th>
-            <th>Notas (dónde, límites, etc.)</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>ISO</td>
-            <td>
-              <select name="ctrl_iso">
-                <option value="">Seleccionar</option>
-                <option value="si">Sí</option>
-                <option value="no">No</option>
-              </select>
-            </td>
-            <td><input type="text" name="ctrl_iso_notas" placeholder="Ej: modo Pro, solo en foto, etc."></td>
-          </tr>
-          <tr>
-            <td>Diafragma</td>
-            <td>
-              <select name="ctrl_apertura">
-                <option value="">Seleccionar</option>
-                <option value="si">Sí</option>
-                <option value="no">No</option>
-              </select>
-            </td>
-            <td><input type="text" name="ctrl_apertura_notas" placeholder="Ej: solo con lente intercambiable"></td>
-          </tr>
-          <tr>
-            <td>Velocidad de obturación</td>
-            <td>
-              <select name="ctrl_velocidad">
-                <option value="">Seleccionar</option>
-                <option value="si">Sí</option>
-                <option value="no">No</option>
-              </select>
-            </td>
-            <td><input type="text" name="ctrl_velocidad_notas" placeholder="Ej: 1/50, 1/100..."></td>
-          </tr>
-          <tr>
-            <td>Enfoque manual</td>
-            <td>
-              <select name="ctrl_foco">
-                <option value="">Seleccionar</option>
-                <option value="si">Sí</option>
-                <option value="no">No</option>
-              </select>
-            </td>
-            <td><input type="text" name="ctrl_foco_notas" placeholder="Ej: toque en pantalla, focus peaking, etc."></td>
-          </tr>
-          <tr>
-            <td>Balance de blancos</td>
-            <td>
-              <select name="ctrl_wb">
-                <option value="">Seleccionar</option>
-                <option value="si">Sí</option>
-                <option value="no">No</option>
-              </select>
-            </td>
-            <td><input type="text" name="ctrl_wb_notas" placeholder="Ej: Kelvin, presets..."></td>
-          </tr>
-          <tr>
-            <td>Compensación de exposición</td>
-            <td>
-              <select name="ctrl_expcomp">
-                <option value="">Seleccionar</option>
-                <option value="si">Sí</option>
-                <option value="no">No</option>
-              </select>
-            </td>
-            <td><input type="text" name="ctrl_expcomp_notas" placeholder="Ej: -2 a +2"></td>
-          </tr>
-        </tbody>
-      </table>
+      <h1>Taller: Conocer tu cámara como herramienta narrativa</h1>
 
-      <h3>Ópticas disponibles</h3>
-      <p class="small">Una por línea. Si es celular, indica si tiene lentes múltiples (1x/2x/0.5x) o si es solo digital.</p>
-      <textarea id="lentes" name="lentes" placeholder="Ej:
-24mm f/2.8 (fijo)
-50mm f/1.8 (fijo)
-18-55mm f/3.5-5.6 (zoom)"></textarea>
-    </section>
-
-    <details>
-      <summary>Guía rápida: profundidad de campo y cómo producirla</summary>
-      <div class="card" style="border:none; margin: 10px 0 0; padding: 0;">
-        <h3>Para lograr mucha profundidad de campo (mucho en foco)</h3>
-        <ul>
-          <li>Cierra el diafragma (número f alto: f/8, f/11, f/16 si está disponible).</li>
-          <li>Aléjate un poco del sujeto.</li>
-          <li>Usa lente corto si tienes (18–24mm).</li>
-        </ul>
-
-        <h3>Para lograr poca profundidad de campo (fondo desenfocado)</h3>
-        <ul>
-          <li>Abre el diafragma (número f bajo: f/1.8, f/2.8, f/4).</li>
-          <li>Acércate al sujeto.</li>
-          <li>Usa lente largo si tienes (35mm, 50mm, 85mm).</li>
-          <li>Separa al sujeto del fondo.</li>
-        </ul>
-
-        <p class="small">
-          Si tu cámara no permite controlar diafragma (algunos celulares), compensa con distancia y separación sujeto-fondo.
+      <section class="card intro">
+        <p><strong>Propósito del ejercicio</strong></p>
+        <p>
+          Antes de grabar proyectos, cada grupo debe identificar qué puede y qué no puede hacer con las cámaras y lentes
+          disponibles. No es memorizar especificaciones: es comprobar posibilidades expresivas reales.
         </p>
-      </div>
-    </details>
+        <p class="small">
+          Entregable: una ficha por cámara, 4 clips (10–15s) y una tabla de resultados. Al final, exporta JSON o imprime
+          a PDF.
+        </p>
+      </section>
 
-    <section class="card">
-      <h2>Simulador simple: profundidad de campo</h2>
-      <p class="small">
-        Este simulador no calcula óptica real. Sirve para entender el efecto relativo de tres variables:
-        apertura (f), distancia al sujeto y distancia focal. Ajusta y observa cómo cambia el desenfoque de primer plano y fondo.
-      </p>
-
-      <div class="sim">
-        <div class="sim-controls">
-          <div class="sim-row">
-            <label for="sim_f">Apertura (número f)</label>
-            <div class="range-wrap">
-              <input id="sim_f" type="range" min="1.4" max="16" step="0.1" value="2.8" />
-              <div class="readout" id="sim_f_out">f/2.8</div>
-            </div>
-            <div class="small">Número bajo: más abierto el diafragma, más desenfoque. Número alto: más cerrado el diafragma, más foco.</div>
+      <section class="card">
+        <h2>Identificación</h2>
+        <div class="grid two">
+          <div>
+            <label for="grupo">Grupo (obligatorio)</label>
+            <input id="grupo" name="grupo" type="text" placeholder="Ej: Grupo 3" required />
           </div>
-
-          <div class="sim-row">
-            <label for="sim_dist">Distancia cámara-sujeto (m)</label>
-            <div class="range-wrap">
-              <input id="sim_dist" type="range" min="0.3" max="5" step="0.1" value="1.2" />
-              <div class="readout" id="sim_dist_out">1.2 m</div>
-            </div>
-            <div class="small">Más cerca: más desenfoque. Más lejos: más foco.</div>
-          </div>
-
-          <div class="sim-row">
-            <label for="sim_focal">Distancia focal (mm)</label>
-            <div class="range-wrap">
-              <input id="sim_focal" type="range" min="18" max="85" step="1" value="50" />
-              <div class="readout" id="sim_focal_out">50 mm</div>
-            </div>
-            <div class="small">Más larga = fondo se ve más comprimido y puede verse más desenfocado si no te alejas.
-  Más corta = más espacio visible y sensación de mayor foco general.</div>
-          </div>
-
-          <div class="sim-row">
-            <label for="sim_bgsep">Separación sujeto-fondo (m)</label>
-            <div class="range-wrap">
-              <input id="sim_bgsep" type="range" min="0.3" max="10" step="0.1" value="3" />
-              <div class="readout" id="sim_bgsep_out">3.0 m</div>
-            </div>
-            <div class="small">Más separación: el fondo se desenfoca más fácil.</div>
-          </div>
-
-          <div class="meter">
-            <div class="meter-title">
-              <div>Desenfoque estimado del fondo</div>
-              <div id="sim_blur_label">Medio</div>
-            </div>
-            <div class="bar"><div id="sim_blur_bar"></div></div>
-            <div class="small" style="margin-top:8px;">
-              Úsalo como orientación práctica: no reemplaza pruebas con tu cámara.
-            </div>
-          </div>
-
-          <div id="sim_hint" class="hint warn">
-            <p><strong>Consejo</strong></p>
-            <p id="sim_hint_text">Abre el diafragma, acércate y separa el sujeto del fondo para obtener desenfoque más marcado.</p>
+          <div>
+            <label for="integrantes">Integrantes</label>
+            <input id="integrantes" name="integrantes" type="text" placeholder="Nombres" />
           </div>
         </div>
 
-        <div class="sim-view">
-          <div class="small">Vista conceptual (sujeto en el centro). Los elementos “fuera de foco” se ven más borrosos.</div>
-          <div class="scene" id="scene">
-            <div class="obj fg" id="obj_fg">Primer plano</div>
-            <div class="obj subject" id="obj_subject">Sujeto</div>
-            <div class="obj bg" id="obj_bg">Fondo</div>
+        <div class="grid two" style="margin-top: 10px">
+          <div>
+            <label for="camara">Cámara (obligatorio)</label>
+            <input id="camara" name="camara" type="text" placeholder="Marca / modelo o celular" required />
           </div>
-
-          <div class="legend">
-            <div><span class="dot fg"></span> Primer plano</div>
-            <div><span class="dot subject"></span> Sujeto</div>
-            <div><span class="dot bg"></span> Fondo</div>
-          </div>
-
-          <div class="small" style="margin-top:10px;">
-            Para comparar en cámara real, intenta mantener encuadre parecido:
-            si cambias focal, ajusta tu distancia para conservar el tamaño del sujeto en cuadro.
+          <div>
+            <label for="fecha">Fecha</label>
+            <input id="fecha" name="fecha" type="text" placeholder="Ej: 2026-01-27" />
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="card">
-      <h2>Fase 2: Cacharreo visual estructurado <span class="pill">40–60 min</span></h2>
-      <p class="small">
-        Graben 4 clips de 10–15 segundos. Mantengan el mismo sujeto y un fondo comparable.
-        Nombren archivos con un patrón claro (ver al final).
-      </p>
+      <section class="card">
+        <h2>Fase 1: Exploración técnica guiada <span class="pill">20–30 min</span></h2>
+        <p class="small">
+          Si un dato no aparece, escribe “No disponible” o “No se encuentra”. La meta es saber qué controles reales
+          tienes.
+        </p>
 
-      <details>
-        <summary>Reglas de control para que la comparación sea válida</summary>
-        <ul>
-          <li>Mantener el mismo sujeto y un fondo comparable.</li>
-          <li>Evitar cambiar de lugar o de hora entre clips.</li>
-          <li>Si cambias de focal, ajusta distancia para mantener tamaño del sujeto en cuadro.</li>
-          <li>Antes de grabar, define el punto de enfoque y no lo cambies durante el clip.</li>
-        </ul>
-      </details>
+        <div class="grid two">
+          <div>
+            <h3>Resolución y formato</h3>
+            <label for="resoluciones">Resoluciones disponibles</label>
+            <textarea id="resoluciones" name="resoluciones" placeholder="Ej: 1920x1080, 3840x2160"></textarea>
 
-      <div class="card" style="background: var(--soft);">
-        <h3>Los 4 clips obligatorios</h3>
+            <label for="aspecto">Relación de aspecto</label>
+            <input id="aspecto" name="aspecto" type="text" placeholder="Ej: 16:9" />
+          </div>
+
+          <div>
+            <h3>Archivo y compresión</h3>
+            <label for="archivo">Formato de archivo</label>
+            <input id="archivo" name="archivo" type="text" placeholder="Ej: MP4, MOV" />
+
+            <label for="codec">Codec</label>
+            <input id="codec" name="codec" type="text" placeholder="Ej: H.264, H.265, ProRes" />
+
+            <div style="margin-top: 12px">
+              <label>FPS disponibles</label>
+              <div class="checks">
+                <label><input type="checkbox" name="fps" value="23.976" />23.976</label>
+                <label><input type="checkbox" name="fps" value="24" />24</label>
+                <label><input type="checkbox" name="fps" value="25" />25</label>
+                <label><input type="checkbox" name="fps" value="29.97" />29.97</label>
+                <label><input type="checkbox" name="fps" value="30" />30</label>
+                <label><input type="checkbox" name="fps" value="50" />50</label>
+                <label><input type="checkbox" name="fps" value="60" />60</label>
+              </div>
+            </div>
+
+            <div style="margin-top: 12px">
+              <label>Profundidad de color (si lo indica)</label>
+              <div class="checks">
+                <label><input type="radio" name="bitdepth" value="8bit" />8 bit</label>
+                <label><input type="radio" name="bitdepth" value="10bit" />10 bit</label>
+                <label><input type="radio" name="bitdepth" value="12bit" />12 bit</label>
+                <label><input type="radio" name="bitdepth" value="no_indica" />No lo indica</label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h3>Control manual</h3>
         <table>
           <thead>
             <tr>
-              <th>Clip</th>
-              <th>Valor de plano</th>
-              <th>Profundidad de campo</th>
-              <th>Cómo lograrlo</th>
+              <th>Parámetro</th>
+              <th>¿Se puede controlar?</th>
+              <th>Notas (dónde, límites, etc.)</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>1</td>
-              <td>Plano cercano</td>
-              <td>Mucha profundidad de campo (mucho en foco)</td>
-              <td>Diafragma cerrado, más distancia, focal corta si está disponible.</td>
+              <td>ISO</td>
+              <td>
+                <select name="ctrl_iso">
+                  <option value="">Seleccionar</option>
+                  <option value="si">Sí</option>
+                  <option value="no">No</option>
+                </select>
+              </td>
+              <td><input type="text" name="ctrl_iso_notas" placeholder="Ej: modo Pro, solo en foto, etc." /></td>
             </tr>
             <tr>
-              <td>2</td>
-              <td>Plano cercano</td>
-              <td>Poca profundidad de campo (fondo desenfocado)</td>
-              <td>Diafragma abierto, más cerca, focal larga si está disponible, separar del fondo.</td>
+              <td>Diafragma</td>
+              <td>
+                <select name="ctrl_apertura">
+                  <option value="">Seleccionar</option>
+                  <option value="si">Sí</option>
+                  <option value="no">No</option>
+                </select>
+              </td>
+              <td><input type="text" name="ctrl_apertura_notas" placeholder="Ej: solo con lente intercambiable" /></td>
             </tr>
             <tr>
-              <td>3</td>
-              <td>Plano general</td>
-              <td>Mucha profundidad de campo (espacio legible)</td>
-              <td>Diafragma cerrado, focal corta si está disponible, foco estable.</td>
+              <td>Velocidad de obturación</td>
+              <td>
+                <select name="ctrl_velocidad">
+                  <option value="">Seleccionar</option>
+                  <option value="si">Sí</option>
+                  <option value="no">No</option>
+                </select>
+              </td>
+              <td><input type="text" name="ctrl_velocidad_notas" placeholder="Ej: 1/50, 1/100..." /></td>
             </tr>
             <tr>
-              <td>4</td>
-              <td>Plano general</td>
-              <td>Poca profundidad de campo (sujeto separado del fondo)</td>
-              <td>Diafragma abierto, focal larga si está disponible, sujeto lejos del fondo.</td>
+              <td>Enfoque manual</td>
+              <td>
+                <select name="ctrl_foco">
+                  <option value="">Seleccionar</option>
+                  <option value="si">Sí</option>
+                  <option value="no">No</option>
+                </select>
+              </td>
+              <td>
+                <input type="text" name="ctrl_foco_notas" placeholder="Ej: toque en pantalla, focus peaking, etc." />
+              </td>
+            </tr>
+            <tr>
+              <td>Balance de blancos</td>
+              <td>
+                <select name="ctrl_wb">
+                  <option value="">Seleccionar</option>
+                  <option value="si">Sí</option>
+                  <option value="no">No</option>
+                </select>
+              </td>
+              <td><input type="text" name="ctrl_wb_notas" placeholder="Ej: Kelvin, presets..." /></td>
+            </tr>
+            <tr>
+              <td>Compensación de exposición</td>
+              <td>
+                <select name="ctrl_expcomp">
+                  <option value="">Seleccionar</option>
+                  <option value="si">Sí</option>
+                  <option value="no">No</option>
+                </select>
+              </td>
+              <td><input type="text" name="ctrl_expcomp_notas" placeholder="Ej: -2 a +2" /></td>
             </tr>
           </tbody>
         </table>
+
+        <h3>Ópticas disponibles</h3>
         <p class="small">
-          Si no puedes controlar diafragma: compensa con distancia, focal disponible y separación sujeto-fondo.
+          Una por línea. Si es celular, indica si tiene lentes múltiples (1x/2x/0.5x) o si es solo digital.
         </p>
-      </div>
+        <textarea
+          id="lentes"
+          name="lentes"
+          placeholder="Ej:
+24mm f/2.8 (fijo)
+50mm f/1.8 (fijo)
+18-55mm f/3.5-5.6 (zoom)"
+        ></textarea>
+      </section>
 
-      <div class="grid">
-        <div class="card">
-          <h3>Clip 1: plano cercano + mucha profundidad de campo</h3>
-          <div class="checks">
-            <label><input type="checkbox" name="clip1_listo">Clip listo</label>
+      <details>
+        <summary>Guía rápida: profundidad de campo y cómo producirla</summary>
+        <div class="card" style="border: none; margin: 10px 0 0; padding: 0">
+          <h3>Para lograr mucha profundidad de campo (mucho en foco)</h3>
+          <ul>
+            <li>Cierra el diafragma (número f alto: f/8, f/11, f/16 si está disponible).</li>
+            <li>Aléjate un poco del sujeto.</li>
+            <li>Usa lente corto si tienes (18–24mm).</li>
+          </ul>
+
+          <h3>Para lograr poca profundidad de campo (fondo desenfocado)</h3>
+          <ul>
+            <li>Abre el diafragma (número f bajo: f/1.8, f/2.8, f/4).</li>
+            <li>Acércate al sujeto.</li>
+            <li>Usa lente largo si tienes (35mm, 50mm, 85mm).</li>
+            <li>Separa al sujeto del fondo.</li>
+          </ul>
+
+          <p class="small">
+            Si tu cámara no permite controlar diafragma (algunos celulares), compensa con distancia y separación
+            sujeto-fondo.
+          </p>
+        </div>
+      </details>
+
+      <section class="card">
+        <h2>Simulador simple: profundidad de campo</h2>
+        <p class="small">
+          Este simulador no calcula óptica real. Sirve para entender el efecto relativo de tres variables: apertura (f),
+          distancia al sujeto y distancia focal. Ajusta y observa cómo cambia el desenfoque de primer plano y fondo.
+        </p>
+
+        <div class="sim">
+          <div class="sim-controls">
+            <div class="sim-row">
+              <label for="sim_f">Apertura (número f)</label>
+              <div class="range-wrap">
+                <input id="sim_f" type="range" min="1.4" max="16" step="0.1" value="2.8" />
+                <div class="readout" id="sim_f_out">f/2.8</div>
+              </div>
+              <div class="small">
+                Número bajo: más abierto el diafragma, más desenfoque. Número alto: más cerrado el diafragma, más foco.
+              </div>
+            </div>
+
+            <div class="sim-row">
+              <label for="sim_dist">Distancia cámara-sujeto (m)</label>
+              <div class="range-wrap">
+                <input id="sim_dist" type="range" min="0.3" max="5" step="0.1" value="1.2" />
+                <div class="readout" id="sim_dist_out">1.2 m</div>
+              </div>
+              <div class="small">Más cerca: más desenfoque. Más lejos: más foco.</div>
+            </div>
+
+            <div class="sim-row">
+              <label for="sim_focal">Distancia focal (mm)</label>
+              <div class="range-wrap">
+                <input id="sim_focal" type="range" min="18" max="85" step="1" value="50" />
+                <div class="readout" id="sim_focal_out">50 mm</div>
+              </div>
+              <div class="small">
+                Más larga = fondo se ve más comprimido y puede verse más desenfocado si no te alejas. Más corta = más
+                espacio visible y sensación de mayor foco general.
+              </div>
+            </div>
+
+            <div class="sim-row">
+              <label for="sim_bgsep">Separación sujeto-fondo (m)</label>
+              <div class="range-wrap">
+                <input id="sim_bgsep" type="range" min="0.3" max="10" step="0.1" value="3" />
+                <div class="readout" id="sim_bgsep_out">3.0 m</div>
+              </div>
+              <div class="small">Más separación: el fondo se desenfoca más fácil.</div>
+            </div>
+
+            <div class="meter">
+              <div class="meter-title">
+                <div>Desenfoque estimado del fondo</div>
+                <div id="sim_blur_label">Medio</div>
+              </div>
+              <div class="bar"><div id="sim_blur_bar"></div></div>
+              <div class="small" style="margin-top: 8px">
+                Úsalo como orientación práctica: no reemplaza pruebas con tu cámara.
+              </div>
+            </div>
+
+            <div id="sim_hint" class="hint warn">
+              <p><strong>Consejo</strong></p>
+              <p id="sim_hint_text">
+                Abre el diafragma, acércate y separa el sujeto del fondo para obtener desenfoque más marcado.
+              </p>
+            </div>
           </div>
-          <label>Cómo lo logramos (configuración y decisiones)</label>
-          <textarea name="clip1_config"></textarea>
-          <label>Qué se ve (resultado observable)</label>
-          <textarea name="clip1_veo"></textarea>
-          <label>Qué transmite (efecto narrativo)</label>
-          <textarea name="clip1_transmite"></textarea>
-        </div>
 
-        <div class="card">
-          <h3>Clip 2: plano cercano + poca profundidad de campo</h3>
-          <div class="checks">
-            <label><input type="checkbox" name="clip2_listo">Clip listo</label>
+          <div class="sim-view">
+            <div class="small">
+              Vista conceptual (sujeto en el centro). Los elementos “fuera de foco” se ven más borrosos.
+            </div>
+            <div class="scene" id="scene">
+              <div class="obj fg" id="obj_fg">Primer plano</div>
+              <div class="obj subject" id="obj_subject">Sujeto</div>
+              <div class="obj bg" id="obj_bg">Fondo</div>
+            </div>
+
+            <div class="legend">
+              <div><span class="dot fg"></span> Primer plano</div>
+              <div><span class="dot subject"></span> Sujeto</div>
+              <div><span class="dot bg"></span> Fondo</div>
+            </div>
+
+            <div class="small" style="margin-top: 10px">
+              Para comparar en cámara real, intenta mantener encuadre parecido: si cambias focal, ajusta tu distancia
+              para conservar el tamaño del sujeto en cuadro.
+            </div>
           </div>
-          <label>Cómo lo logramos (configuración y decisiones)</label>
-          <textarea name="clip2_config"></textarea>
-          <label>Qué se ve (resultado observable)</label>
-          <textarea name="clip2_veo"></textarea>
-          <label>Qué transmite (efecto narrativo)</label>
-          <textarea name="clip2_transmite"></textarea>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Fase 2: Cacharreo visual estructurado <span class="pill">40–60 min</span></h2>
+        <p class="small">
+          Graben 4 clips de 10–15 segundos. Mantengan el mismo sujeto y un fondo comparable. Nombren archivos con un
+          patrón claro (ver al final).
+        </p>
+
+        <details>
+          <summary>Reglas de control para que la comparación sea válida</summary>
+          <ul>
+            <li>Mantener el mismo sujeto y un fondo comparable.</li>
+            <li>Evitar cambiar de lugar o de hora entre clips.</li>
+            <li>Si cambias de focal, ajusta distancia para mantener tamaño del sujeto en cuadro.</li>
+            <li>Antes de grabar, define el punto de enfoque y no lo cambies durante el clip.</li>
+          </ul>
+        </details>
+
+        <div class="card" style="background: var(--soft)">
+          <h3>Los 4 clips obligatorios</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Clip</th>
+                <th>Valor de plano</th>
+                <th>Profundidad de campo</th>
+                <th>Cómo lograrlo</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td>Plano cercano</td>
+                <td>Mucha profundidad de campo (mucho en foco)</td>
+                <td>Diafragma cerrado, más distancia, focal corta si está disponible.</td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td>Plano cercano</td>
+                <td>Poca profundidad de campo (fondo desenfocado)</td>
+                <td>Diafragma abierto, más cerca, focal larga si está disponible, separar del fondo.</td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td>Plano general</td>
+                <td>Mucha profundidad de campo (espacio legible)</td>
+                <td>Diafragma cerrado, focal corta si está disponible, foco estable.</td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td>Plano general</td>
+                <td>Poca profundidad de campo (sujeto separado del fondo)</td>
+                <td>Diafragma abierto, focal larga si está disponible, sujeto lejos del fondo.</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="small">
+            Si no puedes controlar diafragma: compensa con distancia, focal disponible y separación sujeto-fondo.
+          </p>
         </div>
 
-        <div class="card">
-          <h3>Clip 3: plano general + mucha profundidad de campo</h3>
-          <div class="checks">
-            <label><input type="checkbox" name="clip3_listo">Clip listo</label>
+        <div class="grid">
+          <div class="card">
+            <h3>Clip 1: plano cercano + mucha profundidad de campo</h3>
+            <div class="checks">
+              <label><input type="checkbox" name="clip1_listo" />Clip listo</label>
+            </div>
+            <label>Cómo lo logramos (configuración y decisiones)</label>
+            <textarea name="clip1_config"></textarea>
+            <label>Qué se ve (resultado observable)</label>
+            <textarea name="clip1_veo"></textarea>
+            <label>Qué transmite (efecto narrativo)</label>
+            <textarea name="clip1_transmite"></textarea>
           </div>
-          <label>Cómo lo logramos (configuración y decisiones)</label>
-          <textarea name="clip3_config"></textarea>
-          <label>Qué se ve (resultado observable)</label>
-          <textarea name="clip3_veo"></textarea>
-          <label>Qué transmite (efecto narrativo)</label>
-          <textarea name="clip3_transmite"></textarea>
-        </div>
 
-        <div class="card">
-          <h3>Clip 4: plano general + poca profundidad de campo</h3>
-          <div class="checks">
-            <label><input type="checkbox" name="clip4_listo">Clip listo</label>
+          <div class="card">
+            <h3>Clip 2: plano cercano + poca profundidad de campo</h3>
+            <div class="checks">
+              <label><input type="checkbox" name="clip2_listo" />Clip listo</label>
+            </div>
+            <label>Cómo lo logramos (configuración y decisiones)</label>
+            <textarea name="clip2_config"></textarea>
+            <label>Qué se ve (resultado observable)</label>
+            <textarea name="clip2_veo"></textarea>
+            <label>Qué transmite (efecto narrativo)</label>
+            <textarea name="clip2_transmite"></textarea>
           </div>
-          <label>Cómo lo logramos (configuración y decisiones)</label>
-          <textarea name="clip4_config"></textarea>
-          <label>Qué se ve (resultado observable)</label>
-          <textarea name="clip4_veo"></textarea>
-          <label>Qué transmite (efecto narrativo)</label>
-          <textarea name="clip4_transmite"></textarea>
+
+          <div class="card">
+            <h3>Clip 3: plano general + mucha profundidad de campo</h3>
+            <div class="checks">
+              <label><input type="checkbox" name="clip3_listo" />Clip listo</label>
+            </div>
+            <label>Cómo lo logramos (configuración y decisiones)</label>
+            <textarea name="clip3_config"></textarea>
+            <label>Qué se ve (resultado observable)</label>
+            <textarea name="clip3_veo"></textarea>
+            <label>Qué transmite (efecto narrativo)</label>
+            <textarea name="clip3_transmite"></textarea>
+          </div>
+
+          <div class="card">
+            <h3>Clip 4: plano general + poca profundidad de campo</h3>
+            <div class="checks">
+              <label><input type="checkbox" name="clip4_listo" />Clip listo</label>
+            </div>
+            <label>Cómo lo logramos (configuración y decisiones)</label>
+            <textarea name="clip4_config"></textarea>
+            <label>Qué se ve (resultado observable)</label>
+            <textarea name="clip4_veo"></textarea>
+            <label>Qué transmite (efecto narrativo)</label>
+            <textarea name="clip4_transmite"></textarea>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="card">
-      <h2>Fase 3: Sistematización y comparación <span class="pill">20–30 min</span></h2>
-      <p class="small">
-        Completen este cierre para traducir decisiones técnicas a consecuencias visuales y narrativas.
-      </p>
+      <section class="card">
+        <h2>Fase 3: Sistematización y comparación <span class="pill">20–30 min</span></h2>
+        <p class="small">
+          Completen este cierre para traducir decisiones técnicas a consecuencias visuales y narrativas.
+        </p>
 
-      <label>¿Qué imágenes no puede producir bien esta cámara (en su contexto real de rodaje)?</label>
-      <textarea name="cierre_no_puede"></textarea>
+        <label>¿Qué imágenes no puede producir bien esta cámara (en su contexto real de rodaje)?</label>
+        <textarea name="cierre_no_puede"></textarea>
 
-      <label>¿Qué configuración fue la más confiable para repetir resultados?</label>
-      <textarea name="cierre_confiable"></textarea>
+        <label>¿Qué configuración fue la más confiable para repetir resultados?</label>
+        <textarea name="cierre_confiable"></textarea>
 
-      <label>¿Qué configuración favorece la intención narrativa del proyecto?</label>
-      <textarea name="cierre_intencion"></textarea>
+        <label>¿Qué configuración favorece la intención narrativa del proyecto?</label>
+        <textarea name="cierre_intencion"></textarea>
 
-      <label>Si tuvieran que escoger una sola cámara para todo el proyecto, ¿cuál sería y por qué?</label>
-      <textarea name="cierre_eleccion"></textarea>
-    </section>
+        <label>Si tuvieran que escoger una sola cámara para todo el proyecto, ¿cuál sería y por qué?</label>
+        <textarea name="cierre_eleccion"></textarea>
+      </section>
 
-    <details>
-      <summary>Referencias visuales (videos)</summary>
-      <div class="card" style="border:none; margin:10px 0 0; padding:0;">
-        <h3>Diafragma y profundidad de campo</h3>
-        <div class="iframe-wrap">
-          <iframe
-            src="https://www.youtube.com/embed/X7r-bTB9dpU?rel=0"
-            title="Apertura del diafragma y profundidad de campo"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allowfullscreen></iframe>
+      <details>
+        <summary>Referencias visuales (videos)</summary>
+        <div class="card" style="border: none; margin: 10px 0 0; padding: 0">
+          <h3>Diafragma y profundidad de campo</h3>
+          <div class="iframe-wrap">
+            <iframe
+              src="https://www.youtube.com/embed/X7r-bTB9dpU?rel=0"
+              title="Apertura del diafragma y profundidad de campo"
+              allow="
+                accelerometer;
+                autoplay;
+                clipboard-write;
+                encrypted-media;
+                gyroscope;
+                picture-in-picture;
+                web-share;
+              "
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+            ></iframe>
+          </div>
+
+          <h3>Valores de plano</h3>
+          <div class="iframe-wrap">
+            <iframe
+              src="https://www.youtube.com/embed/yVstOXa_zqE?rel=0"
+              title="Dirección de fotografía - valores de plano"
+              allow="
+                accelerometer;
+                autoplay;
+                clipboard-write;
+                encrypted-media;
+                gyroscope;
+                picture-in-picture;
+                web-share;
+              "
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+            ></iframe>
+          </div>
         </div>
+      </details>
 
-        <h3>Valores de plano</h3>
-        <div class="iframe-wrap">
-          <iframe
-            src="https://www.youtube.com/embed/yVstOXa_zqE?rel=0"
-            title="Dirección de fotografía - valores de plano"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allowfullscreen></iframe>
-        </div>
-      </div>
-    </details>
+      <section class="card">
+        <h2>Anexo: nomenclatura recomendada para archivos</h2>
+        <ul>
+          <li><span class="kbd">CamA_Clip01_Cercano_MuchaFoco.mp4</span></li>
+          <li><span class="kbd">CamA_Clip02_Cercano_PocaFoco.mp4</span></li>
+          <li><span class="kbd">CamA_Clip03_General_MuchaFoco.mp4</span></li>
+          <li><span class="kbd">CamA_Clip04_General_PocaFoco.mp4</span></li>
+        </ul>
+        <p class="small">
+          Si hay varios lentes: incluyan focal (ej.: <span class="kbd">CamA_50mm_Clip02_Cercano_PocaFoco</span>).
+        </p>
+      </section>
+    </main>
 
-    <section class="card">
-      <h2>Anexo: nomenclatura recomendada para archivos</h2>
-      <ul>
-        <li><span class="kbd">CamA_Clip01_Cercano_MuchaFoco.mp4</span></li>
-        <li><span class="kbd">CamA_Clip02_Cercano_PocaFoco.mp4</span></li>
-        <li><span class="kbd">CamA_Clip03_General_MuchaFoco.mp4</span></li>
-        <li><span class="kbd">CamA_Clip04_General_PocaFoco.mp4</span></li>
-      </ul>
-      <p class="small">
-        Si hay varios lentes: incluyan focal (ej.: <span class="kbd">CamA_50mm_Clip02_Cercano_PocaFoco</span>).
-      </p>
-    </section>
-  </main>
-
-  <script>
-    // Guardado local (para que la info quede en ellos)
-    function getDeviceId() {
-      const key = "cam_ficha_device_id";
-      let id = localStorage.getItem(key);
-      if (!id) {
-        id = (crypto.randomUUID && crypto.randomUUID()) || String(Date.now()) + "-" + Math.random().toString(16).slice(2);
-        localStorage.setItem(key, id);
+    <script>
+      // Guardado local (para que la info quede en ellos)
+      function getDeviceId() {
+        const key = 'cam_ficha_device_id';
+        let id = localStorage.getItem(key);
+        if (!id) {
+          id =
+            (crypto.randomUUID && crypto.randomUUID()) ||
+            String(Date.now()) + '-' + Math.random().toString(16).slice(2);
+          localStorage.setItem(key, id);
+        }
+        return id;
       }
-      return id;
-    }
-    function getStorageKey() {
-      const id = getDeviceId();
-      return `cam_ficha_v2_${id}`;
-    }
+      function getStorageKey() {
+        const id = getDeviceId();
+        return `cam_ficha_v2_${id}`;
+      }
 
-    const saveStatus = document.getElementById("saveStatus");
-    const exportBtn = document.getElementById("exportBtn");
-    const resetBtn = document.getElementById("resetBtn");
-    const printBtn = document.getElementById("printBtn");
+      const saveStatus = document.getElementById('saveStatus');
+      const exportBtn = document.getElementById('exportBtn');
+      const resetBtn = document.getElementById('resetBtn');
+      const printBtn = document.getElementById('printBtn');
 
-    function setStatus(msg) { saveStatus.textContent = msg; }
+      function setStatus(msg) {
+        saveStatus.textContent = msg;
+      }
 
-    function serializeForm() {
-      const data = {};
-      document.querySelectorAll("input[id], textarea[id]").forEach(el => { data[el.id] = el.value; });
-      document.querySelectorAll("select[name]").forEach(el => { data[el.name] = el.value; });
-      document.querySelectorAll("textarea[name]").forEach(el => { data[el.name] = el.value; });
+      function serializeForm() {
+        const data = {};
+        document.querySelectorAll('input[id], textarea[id]').forEach((el) => {
+          data[el.id] = el.value;
+        });
+        document.querySelectorAll('select[name]').forEach((el) => {
+          data[el.name] = el.value;
+        });
+        document.querySelectorAll('textarea[name]').forEach((el) => {
+          data[el.name] = el.value;
+        });
 
-      data.fps = Array.from(document.querySelectorAll('input[type="checkbox"][name="fps"]:checked'))
-        .map(el => el.value);
+        data.fps = Array.from(document.querySelectorAll('input[type="checkbox"][name="fps"]:checked')).map(
+          (el) => el.value
+        );
 
-      const bit = document.querySelector('input[type="radio"][name="bitdepth"]:checked');
-      data.bitdepth = bit ? bit.value : "";
+        const bit = document.querySelector('input[type="radio"][name="bitdepth"]:checked');
+        data.bitdepth = bit ? bit.value : '';
 
-      ["clip1_listo","clip2_listo","clip3_listo","clip4_listo"].forEach(name => {
-        const el = document.querySelector(`input[type="checkbox"][name="${name}"]`);
-        data[name] = el ? el.checked : false;
-      });
+        ['clip1_listo', 'clip2_listo', 'clip3_listo', 'clip4_listo'].forEach((name) => {
+          const el = document.querySelector(`input[type="checkbox"][name="${name}"]`);
+          data[name] = el ? el.checked : false;
+        });
 
-      data._meta = { version: "v2", updatedAt: new Date().toISOString() };
-      return data;
-    }
+        data._meta = { version: 'v2', updatedAt: new Date().toISOString() };
+        return data;
+      }
 
-    function hydrateForm(data) {
-      if (!data) return;
+      function hydrateForm(data) {
+        if (!data) return;
 
-      document.querySelectorAll("input[id], textarea[id]").forEach(el => {
-        if (data[el.id] !== undefined) el.value = data[el.id];
-      });
+        document.querySelectorAll('input[id], textarea[id]').forEach((el) => {
+          if (data[el.id] !== undefined) el.value = data[el.id];
+        });
 
-      document.querySelectorAll("select[name]").forEach(el => {
-        if (data[el.name] !== undefined) el.value = data[el.name];
-      });
+        document.querySelectorAll('select[name]').forEach((el) => {
+          if (data[el.name] !== undefined) el.value = data[el.name];
+        });
 
-      document.querySelectorAll("textarea[name]").forEach(el => {
-        if (data[el.name] !== undefined) el.value = data[el.name];
-      });
+        document.querySelectorAll('textarea[name]').forEach((el) => {
+          if (data[el.name] !== undefined) el.value = data[el.name];
+        });
 
-      if (Array.isArray(data.fps)) {
-        document.querySelectorAll('input[type="checkbox"][name="fps"]').forEach(el => {
-          el.checked = data.fps.includes(el.value);
+        if (Array.isArray(data.fps)) {
+          document.querySelectorAll('input[type="checkbox"][name="fps"]').forEach((el) => {
+            el.checked = data.fps.includes(el.value);
+          });
+        }
+
+        if (data.bitdepth) {
+          const r = document.querySelector(
+            `input[type="radio"][name="bitdepth"][value="${CSS.escape(data.bitdepth)}"]`
+          );
+          if (r) r.checked = true;
+        }
+
+        ['clip1_listo', 'clip2_listo', 'clip3_listo', 'clip4_listo'].forEach((name) => {
+          const el = document.querySelector(`input[type="checkbox"][name="${name}"]`);
+          if (el && data[name] !== undefined) el.checked = !!data[name];
         });
       }
 
-      if (data.bitdepth) {
-        const r = document.querySelector(`input[type="radio"][name="bitdepth"][value="${CSS.escape(data.bitdepth)}"]`);
-        if (r) r.checked = true;
+      function save() {
+        const key = getStorageKey();
+        const data = serializeForm();
+        localStorage.setItem(key, JSON.stringify(data));
+        setStatus('Guardado');
       }
 
-      ["clip1_listo","clip2_listo","clip3_listo","clip4_listo"].forEach(name => {
-        const el = document.querySelector(`input[type="checkbox"][name="${name}"]`);
-        if (el && data[name] !== undefined) el.checked = !!data[name];
+      let saveTimer = null;
+      function scheduleSave() {
+        setStatus('Guardando...');
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(save, 250);
+      }
+
+      function load() {
+        const key = getStorageKey();
+        const raw = localStorage.getItem(key);
+        if (!raw) return;
+        try {
+          hydrateForm(JSON.parse(raw));
+          setStatus('Cargado desde este dispositivo');
+        } catch (e) {
+          console.warn('No se pudo cargar', e);
+        }
+      }
+
+      function download(filename, content, mime) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      }
+
+      exportBtn.addEventListener('click', () => {
+        const data = serializeForm();
+
+        const grupo = (data.grupo || 'grupo').trim().replace(/\s+/g, '_');
+        const camara = (data.camara || 'camara').trim().replace(/\s+/g, '_');
+        const ts = new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-');
+
+        download(`ficha_${grupo}_${camara}_${ts}.json`, JSON.stringify(data, null, 2), 'application/json');
+        setStatus('Exportado (archivo descargado)');
       });
-    }
 
-    function save() {
-      const key = getStorageKey();
-      const data = serializeForm();
-      localStorage.setItem(key, JSON.stringify(data));
-      setStatus("Guardado");
-    }
+      printBtn.addEventListener('click', () => {
+        window.print();
+      });
 
-    let saveTimer = null;
-    function scheduleSave() {
-      setStatus("Guardando...");
-      clearTimeout(saveTimer);
-      saveTimer = setTimeout(save, 250);
-    }
+      resetBtn.addEventListener('click', () => {
+        const key = getStorageKey();
+        localStorage.removeItem(key);
+        window.location.reload();
+      });
 
-    function load() {
-      const key = getStorageKey();
-      const raw = localStorage.getItem(key);
-      if (!raw) return;
-      try {
-        hydrateForm(JSON.parse(raw));
-        setStatus("Cargado desde este dispositivo");
-      } catch (e) {
-        console.warn("No se pudo cargar", e);
-      }
-    }
+      document.addEventListener('input', (e) => {
+        const t = e.target;
+        const tag = t.tagName.toLowerCase();
+        if (tag === 'input' || tag === 'textarea' || tag === 'select') scheduleSave();
+      });
+      document.addEventListener('change', (e) => {
+        const t = e.target;
+        const tag = t.tagName.toLowerCase();
+        if (tag === 'input' || tag === 'textarea' || tag === 'select') scheduleSave();
+      });
 
-    function download(filename, content, mime) {
-      const blob = new Blob([content], { type: mime });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
-    }
+      // Simulador: mapea controles a "desenfoque relativo" (heurístico, no óptica real)
+      document.addEventListener('DOMContentLoaded', () => {
+        const simF = document.getElementById('sim_f');
+        const simDist = document.getElementById('sim_dist');
+        const simFocal = document.getElementById('sim_focal');
+        const simBgsep = document.getElementById('sim_bgsep');
 
-    exportBtn.addEventListener("click", () => {
-      const data = serializeForm();
+        const outF = document.getElementById('sim_f_out');
+        const outDist = document.getElementById('sim_dist_out');
+        const outFocal = document.getElementById('sim_focal_out');
+        const outBgsep = document.getElementById('sim_bgsep_out');
 
-      const grupo = (data.grupo || "grupo").trim().replace(/\s+/g, "_");
-      const camara = (data.camara || "camara").trim().replace(/\s+/g, "_");
-      const ts = new Date().toISOString().slice(0,19).replace(/[:T]/g, "-");
+        const objFg = document.getElementById('obj_fg');
+        const objSub = document.getElementById('obj_subject');
+        const objBg = document.getElementById('obj_bg');
 
-      download(`ficha_${grupo}_${camara}_${ts}.json`, JSON.stringify(data, null, 2), "application/json");
-      setStatus("Exportado (archivo descargado)");
-    });
+        const blurBar = document.getElementById('sim_blur_bar');
+        const blurLabel = document.getElementById('sim_blur_label');
+        const hintBox = document.getElementById('sim_hint');
+        const hintText = document.getElementById('sim_hint_text');
 
-    printBtn.addEventListener("click", () => { window.print(); });
+        // Si algo falta, lo verás en consola
+        const required = {
+          simF,
+          simDist,
+          simFocal,
+          simBgsep,
+          outF,
+          outDist,
+          outFocal,
+          outBgsep,
+          objFg,
+          objSub,
+          objBg,
+          blurBar,
+          blurLabel,
+          hintBox,
+          hintText,
+        };
+        const missing = Object.entries(required)
+          .filter(([, v]) => !v)
+          .map(([k]) => k);
+        if (missing.length) {
+          console.error('Faltan elementos del simulador (IDs no encontrados):', missing);
+          return;
+        }
 
-    resetBtn.addEventListener("click", () => {
-      const key = getStorageKey();
-      localStorage.removeItem(key);
-      window.location.reload();
-    });
+        function clamp01(x) {
+          return Math.max(0, Math.min(1, x));
+        }
 
-    document.addEventListener("input", (e) => {
-      const t = e.target;
-      const tag = t.tagName.toLowerCase();
-      if (tag === "input" || tag === "textarea" || tag === "select") scheduleSave();
-    });
-    document.addEventListener("change", (e) => {
-      const t = e.target;
-      const tag = t.tagName.toLowerCase();
-      if (tag === "input" || tag === "textarea" || tag === "select") scheduleSave();
-    });
+        function computeScore() {
+          const f = parseFloat(simF.value); // 1.4..16
+          const dist = parseFloat(simDist.value); // 0.3..5
+          const focal = parseFloat(simFocal.value); // 18..85
+          const bgsep = parseFloat(simBgsep.value); // 0.3..10
 
-    // Simulador: mapea controles a "desenfoque relativo" (heurístico, no óptica real)
-    document.addEventListener("DOMContentLoaded", () => {
-    const simF = document.getElementById("sim_f");
-    const simDist = document.getElementById("sim_dist");
-    const simFocal = document.getElementById("sim_focal");
-    const simBgsep = document.getElementById("sim_bgsep");
+          const fFactor = clamp01((16 - f) / (16 - 1.4));
+          const distFactor = clamp01((5 - dist) / (5 - 0.3));
+          const focalFactor = clamp01((focal - 18) / (85 - 18));
+          const bgFactor = clamp01((bgsep - 0.3) / (10 - 0.3));
 
-    const outF = document.getElementById("sim_f_out");
-    const outDist = document.getElementById("sim_dist_out");
-    const outFocal = document.getElementById("sim_focal_out");
-    const outBgsep = document.getElementById("sim_bgsep_out");
+          return clamp01(0.35 * fFactor + 0.25 * distFactor + 0.25 * focalFactor + 0.15 * bgFactor);
+        }
 
-    const objFg = document.getElementById("obj_fg");
-    const objSub = document.getElementById("obj_subject");
-    const objBg = document.getElementById("obj_bg");
+        function applySim() {
+          const f = parseFloat(simF.value);
+          const dist = parseFloat(simDist.value);
+          const focal = parseFloat(simFocal.value);
+          const bgsep = parseFloat(simBgsep.value);
 
-    const blurBar = document.getElementById("sim_blur_bar");
-    const blurLabel = document.getElementById("sim_blur_label");
-    const hintBox = document.getElementById("sim_hint");
-    const hintText = document.getElementById("sim_hint_text");
+          outF.textContent = `f/${f.toFixed(1)}`;
+          outDist.textContent = `${dist.toFixed(1)} m`;
+          outFocal.textContent = `${Math.round(focal)} mm`;
+          outBgsep.textContent = `${bgsep.toFixed(1)} m`;
 
-    // Si algo falta, lo verás en consola
-    const required = { simF, simDist, simFocal, simBgsep, outF, outDist, outFocal, outBgsep, objFg, objSub, objBg, blurBar, blurLabel, hintBox, hintText };
-    const missing = Object.entries(required).filter(([, v]) => !v).map(([k]) => k);
-    if (missing.length) {
-      console.error("Faltan elementos del simulador (IDs no encontrados):", missing);
-      return;
-    }
+          const score = computeScore();
 
-    function clamp01(x){ return Math.max(0, Math.min(1, x)); }
+          // AUMENTO DE EFECTO para que sea obvio
+          const bgBlur = 1 + score * 18; // antes ~10
+          const fgBlur = 0.5 + score * 10;
 
-    function computeScore() {
-      const f = parseFloat(simF.value);         // 1.4..16
-      const dist = parseFloat(simDist.value);   // 0.3..5
-      const focal = parseFloat(simFocal.value); // 18..85
-      const bgsep = parseFloat(simBgsep.value); // 0.3..10
+          objSub.style.filter = 'blur(0px)';
+          objFg.style.filter = `blur(${fgBlur.toFixed(1)}px)`;
+          objBg.style.filter = `blur(${bgBlur.toFixed(1)}px)`;
 
-      const fFactor = clamp01((16 - f) / (16 - 1.4));
-      const distFactor = clamp01((5 - dist) / (5 - 0.3));
-      const focalFactor = clamp01((focal - 18) / (85 - 18));
-      const bgFactor = clamp01((bgsep - 0.3) / (10 - 0.3));
+          // Barra
+          blurBar.style.width = `${Math.round(score * 100)}%`;
 
-      return clamp01(0.35*fFactor + 0.25*distFactor + 0.25*focalFactor + 0.15*bgFactor);
-    }
+          // Etiqueta y consejo
+          let label = 'Bajo';
+          if (score >= 0.66) label = 'Alto';
+          else if (score >= 0.33) label = 'Medio';
+          blurLabel.textContent = label;
 
-    function applySim() {
-      const f = parseFloat(simF.value);
-      const dist = parseFloat(simDist.value);
-      const focal = parseFloat(simFocal.value);
-      const bgsep = parseFloat(simBgsep.value);
+          hintBox.classList.toggle('good', score >= 0.66);
+          hintBox.classList.toggle('warn', score < 0.66);
 
-      outF.textContent = `f/${f.toFixed(1)}`;
-      outDist.textContent = `${dist.toFixed(1)} m`;
-      outFocal.textContent = `${Math.round(focal)} mm`;
-      outBgsep.textContent = `${bgsep.toFixed(1)} m`;
+          if (score >= 0.66) {
+            hintText.textContent =
+              'Desenfoque alto. Asegura el punto de foco y separa al sujeto del fondo para enfatizar el efecto.';
+          } else if (score >= 0.33) {
+            hintText.textContent = 'Desenfoque medio. Para intensificar: baja el número f, acércate o usa más focal.';
+          } else {
+            hintText.textContent =
+              'Poco desenfoque. Para lograrlo: baja el número f, acércate, aumenta focal y separa el sujeto del fondo.';
+          }
 
-      const score = computeScore();
+          // Debug opcional
+          // console.log("score", score);
+        }
 
-      // AUMENTO DE EFECTO para que sea obvio
-      const bgBlur = 1 + score * 18; // antes ~10
-      const fgBlur = 0.5 + score * 10;
+        // Listeners en vivo
+        [simF, simDist, simFocal, simBgsep].forEach((el) => {
+          el.addEventListener('input', applySim);
+          el.addEventListener('change', applySim);
+        });
 
-      objSub.style.filter = "blur(0px)";
-      objFg.style.filter = `blur(${fgBlur.toFixed(1)}px)`;
-      objBg.style.filter = `blur(${bgBlur.toFixed(1)}px)`;
-
-      // Barra
-      blurBar.style.width = `${Math.round(score * 100)}%`;
-
-      // Etiqueta y consejo
-      let label = "Bajo";
-      if (score >= 0.66) label = "Alto";
-      else if (score >= 0.33) label = "Medio";
-      blurLabel.textContent = label;
-
-      hintBox.classList.toggle("good", score >= 0.66);
-      hintBox.classList.toggle("warn", score < 0.66);
-
-      if (score >= 0.66) {
-        hintText.textContent = "Desenfoque alto. Asegura el punto de foco y separa al sujeto del fondo para enfatizar el efecto.";
-      } else if (score >= 0.33) {
-        hintText.textContent = "Desenfoque medio. Para intensificar: baja el número f, acércate o usa más focal.";
-      } else {
-        hintText.textContent = "Poco desenfoque. Para lograrlo: baja el número f, acércate, aumenta focal y separa el sujeto del fondo.";
-      }
-
-      // Debug opcional
-      // console.log("score", score);
-    }
-
-    // Listeners en vivo
-    [simF, simDist, simFocal, simBgsep].forEach(el => {
-      el.addEventListener("input", applySim);
-      el.addEventListener("change", applySim);
-    });
-
-    applySim();
-  });
-  </script>
-</body>
+        applySim();
+      });
+    </script>
+  </body>
 </html>

@@ -1,6 +1,23 @@
-.en-clase .masthead,.en-clase .intro,.en-clase body>footer{display:none}
-.en-clase main{max-width:none;padding:0}
-.en-clase .viewport{width:min(calc(100% - 40px),780px)}
-.en-clase .controls{position:static}
-.en-clase .saved-section{padding-bottom:20px}
-@media(max-width:760px){.en-clase .viewport{width:calc(100% - 20px)}}
+.en-clase .masthead,
+.en-clase .intro,
+.en-clase body > footer {
+  display: none;
+}
+.en-clase main {
+  max-width: none;
+  padding: 0;
+}
+.en-clase .viewport {
+  width: min(calc(100% - 40px), 780px);
+}
+.en-clase .controls {
+  position: static;
+}
+.en-clase .saved-section {
+  padding-bottom: 20px;
+}
+@media (max-width: 760px) {
+  .en-clase .viewport {
+    width: calc(100% - 20px);
+  }
+}
