@@ -6,42 +6,61 @@ clase: tutorial
 compartido: true
 publicado: true
 cursos: [laboratorio-animacion, taller-audiovisual-1, narrativa-audiovisual-2]
-duracion: 14 min
+duracion: 90 min
 orden: 10
 imagen: https://tharaiticketu.wordpress.com/wp-content/uploads/2016/04/film-vs-red-image-size-camparison.jpg
 ---
 
-Hoy vamos a tomar una decisión importante: en qué formato van a finalizar su entrega. Es una decisión que se debe tomar desde el principio y tiene que ver con los detalles técnicos que revisamos cuando identificamos las posibilidades de sus cámaras.
+Hoy vamos a tomar una decisión importante: qué archivos necesitamos para entregar nuestra pieza y dónde se van a reproducir. Esto nos ayuda a elegir cómo capturar, editar y exportar el material.
 
-Un error común es dejar esta decisión para el final, pero en ese punto ya es demasiado tarde. Si capturamos en un formato que no coincide con el de salida, vamos a tener que transformar nuestro material y eso puede significar cierta degradación. Más crítico aún: si al iniciar nuestro proyecto de edición no tenemos en cuenta el formato en el que queremos finalizar, siempre vamos a tener una sorpresa en el resultado final.
+Conviene conocer el destino de la pieza antes de grabar y editar. La captura, la línea de tiempo y los archivos de entrega pueden usar formatos distintos. Lo importante es planear las conversiones para evitar pérdidas innecesarias, incompatibilidades o trabajo adicional.
 
-Todo profesional debe conocer muy bien los siguientes conceptos técnicos. Al principio puede ser abrumador, pero con la práctica estos conceptos se van a volver familiares y parte de su vocabulario.
+En este tutorial vamos a separar las decisiones que a menudo se agrupan bajo la palabra «formato». No hace falta memorizar todos los nombres: lo importante es entender qué describe cada uno y cómo elegir según el destino de la pieza.
 
-## Captura y salida
+## Captura, edición y entrega
 
-### Captura(s)
+**Un corto, varias versiones:** imagina que terminas una película de tres minutos. Este es el recorrido de sus archivos:
 
-Pueden ser múltiples formatos si usamos distintas configuraciones en la misma cámara o si usamos diferentes cámaras cuyos formatos no coinciden.
+| Captura →                           | Edición →                                        | Entregas                                                                                     |
+| ----------------------------------- | ------------------------------------------------ | -------------------------------------------------------------------------------------------- |
+| Tomas originales de cámara y sonido | Una línea de tiempo donde montas imagen y sonido | Una copia matriz de alta calidad, una copia liviana de revisión y una copia para publicación |
 
-### Salida
+### Captura
 
-En una pieza monocanal conviene definir una base para la línea de tiempo: tamaño, fotogramas por segundo y espacio de color. Sin embargo, del mismo proyecto suelen salir varios archivos: un máster de alta calidad, una copia para la web, otra para revisión y, si es necesario, un DCP. Cada entrega puede usar un contenedor y un códec distintos sin que tengamos que cambiar la estructura creativa del proyecto.
+Es la forma en que registramos el material original. Un proyecto puede reunir archivos con distintas características si usamos varias cámaras, cambiamos sus configuraciones o combinamos video con animación.
+
+### Edición
+
+Al crear la línea de tiempo definimos una base para trabajar:
+
+| Ajuste                           | Qué describe                                        | Ejemplo                                                     |
+| -------------------------------- | --------------------------------------------------- | ----------------------------------------------------------- |
+| **Resolución**                   | Ancho × alto de la imagen, en píxeles               | 1920 × 1080                                                 |
+| **Relación de aspecto**          | Proporción entre ancho y alto                       | 16:9 horizontal; 9:16 vertical; 1:1 cuadrada                |
+| **Fotogramas por segundo —fps—** | Cuántas imágenes forman cada segundo                | A 24 fps, un segundo contiene 24 fotogramas                 |
+| **Espacio de color**             | La referencia para interpretar los valores de color | Rec.709, habitual en video de rango dinámico estándar —SDR— |
+
+Mezclar cadencias puede requerir repetir, eliminar o generar fotogramas. El material de cámara y la salida también pueden necesitar una conversión de color. Por eso conviene planear cómo se adaptará el material.
+
+### Entrega
+
+Una **copia matriz** es una versión final de alta calidad que sirve como referencia y como origen para otras copias. En programas de edición y especificaciones de entrega también encontrarás el término «máster» para referirse a ella. Del mismo proyecto pueden salir esa copia matriz, una copia liviana para revisión, otra para la web y, si es necesario, un paquete para cine digital o DCP. Cada entrega puede usar un contenedor y un códec distintos. Algunas también requieren adaptar el encuadre o el color al destino.
 
 <Callout tipo="decisión inicial">
-  Antes de editar, escribe en una línea dónde se va a reproducir la pieza, cuál será su resolución, cuántos fotogramas
-  por segundo tendrá, en qué espacio de color vas a trabajar y qué archivos debes entregar.
+  Antes de editar, anota dónde se va a reproducir la pieza, la resolución y relación de aspecto de tu línea de tiempo,
+  sus fotogramas por segundo, el espacio de color de trabajo y los archivos que debes entregar. Si una sala o plataforma
+  recibe el proyecto, consulta sus especificaciones antes de definir las exportaciones.
 </Callout>
 
 ## Contenedores
 
-Nuestros videos se capturan y se exportan en contenedores. Dentro de ese contenedor existen el video, el audio, los metadatos y, potencialmente, otros archivos como subtítulos y fuentes de audio alternativas.
+Muchos archivos de video se guardan en **contenedores**, que reúnen pistas de imagen y audio, metadatos —información sobre el archivo— y, cuando el formato lo permite, subtítulos o pistas de audio alternativas. También existen otros flujos de trabajo, como las secuencias de imágenes usadas en animación.
 
-Ejemplos comunes:
-
-- **.mp4:** universal, compatible con la web y los dispositivos.
-- **.mov:** muy usado en producción y edición, sobre todo en Apple.
-- **.mkv:** flexible, admite casi cualquier códec y puede ser útil para archivo.
-- **.avi:** antiguo y poco eficiente, pero aún usado en algunas capturas.
+| Contenedor | Dónde lo encontrarás                      | Qué recordar                                                 |
+| ---------- | ----------------------------------------- | ------------------------------------------------------------ |
+| **.mp4**   | Web y dispositivos                        | Su compatibilidad también depende de los códecs que contiene |
+| **.mov**   | Producción y edición                      | Puede contener códecs muy distintos                          |
+| **.mkv**   | Archivos con varias pistas y preservación | Es flexible y admite muchos códecs                           |
 
 El contenedor es como la “caja” o la “maleta” donde guardamos nuestras cosas. La caja no determina por sí sola la calidad de la imagen, pero sí afecta la compatibilidad y las funciones disponibles: subtítulos, varias pistas de audio, metadatos o códigos de tiempo.
 
@@ -49,82 +68,147 @@ El contenedor es como la “caja” o la “maleta” donde guardamos nuestras c
 
 El códec es la tecnología que permite codificar y decodificar el video o el audio. Muchos códecs comprimen la información: algunos lo hacen **con pérdida**, descartando datos para reducir el tamaño, y otros **sin pérdida**, conservando los valores originales aunque el archivo pese menos que uno sin comprimir.
 
-Ejemplos comunes:
-
-- **H.264 / AVC:** muy extendido y compatible; en sus usos habituales comprime con pérdida y balancea calidad y tamaño para la web y las copias de distribución. El códec no convierte los negros en gris. Si una exportación se ve lavada, hay que revisar los niveles de video —limitados o completos—, la gamma, el espacio de color y la interpretación de metadatos.
-- **H.265 / HEVC:** puede lograr una calidad similar a H.264 con menor tasa de datos, especialmente en resoluciones altas, pero exige más procesamiento y no tiene la misma compatibilidad en todos los equipos.
-- **ProRes:** familia de códecs intracuadro con compresión y alta calidad, desarrollada por Apple y muy usada en postproducción. Produce archivos grandes, pero fáciles de editar. Algunos festivales lo reciben como máster, aunque siempre hay que revisar sus especificaciones.
-- **DNxHR:** desarrollado por Avid, similar a ProRes y pensado para edición.
-- **VP9 / AV1:** códecs abiertos orientados a distribución web y _streaming_; AV1 suele comprimir con mayor eficiencia, pero puede ser más lento de codificar.
+| Códec            | Uso habitual                                      | Qué implica                                                                                                |
+| ---------------- | ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| **H.264 / AVC**  | Web y copias de distribución                      | Muy extendido; balancea calidad y tamaño con compresión habitualmente con pérdida                          |
+| **H.265 / HEVC** | Distribución, especialmente en resoluciones altas | Puede lograr calidad similar con menos datos que H.264; exige más procesamiento y comprobar compatibilidad |
+| **ProRes**       | Edición y copia matriz                            | Familia de Apple; codifica cada fotograma por separado, facilita la edición y produce archivos grandes     |
+| **DNxHR**        | Edición y copia matriz                            | Familia de Avid, con distintas variantes de calidad y profundidad                                          |
+| **VP9 / AV1**    | Web y _streaming_                                 | Códecs abiertos; AV1 suele comprimir con mayor eficiencia, pero puede ser más lento de codificar           |
 
 El códec es “el idioma” o “la forma en que está escrita la película dentro de la caja”. Dos cajas pueden verse iguales —por ejemplo, dos archivos .mp4—, pero una puede estar en H.264 y otra en H.265, y no todos los programas entienden todos los idiomas.
 
+**Sin pérdida** y **visualmente sin pérdida** no significan lo mismo. Un códec sin pérdida, como FFV1, permite recuperar exactamente los valores de imagen que recibió al codificar. Uno con pérdida puede producir una imagen que se vea prácticamente igual, pero sin conservar todos esos valores. ProRes ofrece variantes de muy alta calidad, pero su imagen no debe confundirse con una codificación matemáticamente sin pérdida.
+
 ## Relación entre contenedor y códec
 
-Un contenedor puede aceptar varios códecs:
+**Mira dentro de la caja:** estos tres archivos podrían contener exactamente el mismo montaje, codificado de formas distintas.
 
-- Un .mp4 puede contener H.264, H.265 o audio AAC, MP3, entre otros.
-- Un .mov puede contener ProRes o DNxHR, pero también H.264.
+| Archivo —contenedor—   | Pista de video —códec— | Pista de audio —códec— |
+| ---------------------- | ---------------------- | ---------------------- |
+| `corto_revision.mp4`   | H.264                  | AAC                    |
+| `corto_otra_copia.mp4` | H.265                  | AAC                    |
+| `corto_matriz.mov`     | ProRes 422 HQ          | PCM sin compresión     |
 
-Lo que define el flujo de trabajo es:
+Los dos primeros comparten extensión, pero un equipo podría reproducir uno y no el otro. Los nombres son ejemplos; no garantizan la calidad ni el contenido del archivo.
 
-1. ¿Dónde lo vas a reproducir? —compatibilidad—.
-2. ¿Lo vas a editar o solo a reproducir? —fluidez frente a compresión—.
-3. ¿Qué peso y calidad necesitas? —archivo, _streaming_, proyección, web o redes sociales—.
-
-### Guía rápida
-
-| Necesidad              | Contenedor | Códec                | Por qué                                          |
-| ---------------------- | ---------- | -------------------- | ------------------------------------------------ |
-| Editar un cortometraje | .mov       | ProRes 422           | Rápido de manipular; archivos grandes.           |
-| Subir a redes          | .mp4       | H.264                | Muy compatible y relativamente liviano.          |
-| Preservar              | .mkv       | FFV1 v3, sin pérdida | Comprime sin descartar información de la imagen. |
+Por eso, al pedir o entregar un archivo, indicar solo «MP4» o «MOV» no describe toda su codificación. Necesitamos conocer también los códecs de video y audio y los ajustes requeridos por quien lo recibe.
 
 ## Profundidad de color
 
 Es la cantidad de niveles disponibles para representar cada componente de la imagen.
 
-- **8 bits:** 256 tonos por canal; RGB ofrece 16,7 millones de colores. Es el estándar en la mayoría de los videos para la web.
-- **10 bits:** 1024 tonos por canal, más de mil millones de colores. Funciona mejor para gradaciones suaves como cielos y pieles.
-- **12 bits o más:** común en intercambio de cine digital, algunos flujos RAW y procesos de finalización. Muchas entregas HDR usan 10 bits.
+| Profundidad | Niveles posibles por componente | Dónde es habitual                                                  |
+| ----------- | ------------------------------- | ------------------------------------------------------------------ |
+| **8 bits**  | 256                             | Video SDR para la web                                              |
+| **10 bits** | 1024                            | Procesamiento de color y muchas entregas HDR —alto rango dinámico— |
+| **12 bits** | 4096                            | Cine digital y algunos flujos de captura y finalización            |
 
-Es como tener más o menos crayones en una caja de colores. Con 8 bits tienes suficientes para un dibujo común; con 10 o 12 bits puedes pintar degradados suaves sin que aparezcan bandas o cortes.
+En RGB, las combinaciones de tres canales de 8 bits permiten representar unos 16,7 millones de colores; con 10 bits, más de mil millones.
+
+<Figure
+  ancho="texto"
+  src="/imagenes/tutoriales/niveles-color.svg"
+  alt="Dos barras del mismo tamaño: una con ocho escalones de gris y otra con treinta y dos. Más niveles producen saltos menores entre tonos."
+  caption="Esquema ampliado: 8 y 32 niveles para hacer visibles los pasos. No es una comparación literal entre video de 8 y 10 bits."
+/>
+
+Es como tener más pasos entre dos tonos. Con 10 o 12 bits podemos representar transiciones más finas y reducir el riesgo de bandas visibles en un degradado. Esto no garantiza que desaparezcan: también influyen el material de origen, el procesamiento, la compresión y la pantalla.
 
 Cuando hablamos de 10 bits, 12 bits, etc., nos referimos a cuántos niveles puede tener cada componente —por ejemplo R, G y B, o luminancia y crominancia en una señal Y′CbCr—. La profundidad de bits no indica por sí sola el rango dinámico ni el espacio de color, aunque una mayor profundidad permite representar gradaciones con más precisión.
 
-El ojo humano suele ser más sensible al detalle de luminancia que al detalle de color. Por esta razón, muchos formatos reducen la resolución de crominancia para ahorrar datos. Esto se llama **submuestreo de color** y no significa reducir el brillo ni el contraste. H.264 suele distribuirse en 4:2:0, pero el estándar también admite otras profundidades y formas de muestreo según el perfil utilizado.
-
 ## Submuestreo de color
 
-Las cifras describen cuántas muestras de crominancia se conservan en relación con las muestras de luminancia. No indican si el archivo está comprimido ni cuántos bits tiene.
+**Los píxeles de la imagen final y las muestras guardadas en el archivo no son lo mismo.** Para entender el submuestreo, vamos a seguir una imagen pequeña desde la información que guardamos hasta la que vemos en pantalla.
 
-### 4:4:4 · sin submuestreo de color
+### Una imagen, dos tipos de información
 
-- Cada posición de luminancia conserva muestras correspondientes de crominancia.
-- Calidad máxima, ideal para VFX y _chroma key_.
-- Suele necesitar más datos que 4:2:2 o 4:2:0 bajo condiciones equivalentes, aunque puede estar comprimido.
-- Ejemplo: ProRes 4444 XQ.
+Muchos videos separan la señal en **luminancia —Y′—**, relacionada con el detalle claro y oscuro, y **crominancia —Cb y Cr—**, dos componentes que juntos describen el color. Al reproducir, esa información se combina para obtener el color RGB de cada píxel.
 
-### 4:2:2 · reducción moderada
+Piensa en un dibujo detallado que después coloreamos. Podemos conservar las líneas finas y usar un pincel más grueso para el color. La imagen sigue teniendo el mismo tamaño, pero los bordes de color serán menos precisos. Esta es una analogía: en el video se guardan valores numéricos.
 
-- Conserva toda la resolución vertical de color, pero la reduce a la mitad en el eje horizontal.
-- Buena para _broadcast_ y edición profesional.
-- Mantiene suficiente detalle en bordes y degradados.
-- Ejemplos: ProRes 422 HQ y DNxHR HQX.
+El ojo humano suele distinguir mejor el detalle claro y oscuro que el detalle de color. El **submuestreo de color** aprovecha esto: conserva las muestras de luminancia y reduce la cantidad de muestras de crominancia para ahorrar datos.
 
-### 4:2:0 · reducción fuerte
+### Sigue la misma imagen de izquierda a derecha
 
-- Reduce la resolución de color a la mitad tanto en el eje horizontal como en el vertical: un bloque de 2 × 2 muestras de luminancia comparte un par de muestras de crominancia.
-- Calidad perceptualmente buena para consumo doméstico, _streaming_, Blu-ray y cámaras DSLR.
-- Produce más artefactos en _chroma key_, corrección de color agresiva o proyecciones grandes.
-- Ejemplo: entregas habituales en H.264 o H.265.
+En este ejemplo, la imagen tiene **8 × 8 píxeles**. Una línea oscura cruza dos zonas de color. Cada fila muestra una forma de guardar y reconstruir esa misma imagen:
+
+1. **Luminancia:** la cuadrícula de detalle claro y oscuro conserva sus 8 × 8 muestras en los tres casos.
+2. **Color guardado:** las cuadrículas de color se hacen más pequeñas. Siguen describiendo toda la imagen; no son un recorte.
+3. **Reconstrucción:** el reproductor vuelve a calcular un color para cada uno de los 8 × 8 píxeles. Cuando faltan muestras, estima valores a partir de las disponibles.
+
+<Figure
+  ancho="texto"
+  src="/imagenes/tutoriales/muestras-color.svg"
+  alt="Tres filas comparan la misma imagen en 4:4:4, 4:2:2 y 4:2:0. La luminancia siempre tiene ocho por ocho muestras. Cada componente de color pasa de ocho por ocho a cuatro por ocho y luego cuatro por cuatro. La reconstrucción mantiene ocho por ocho píxeles: la línea oscura sigue nítida y el borde de color se suaviza."
+  caption=""
+/>
+
+**Mira la línea oscura y después el borde entre colores.** La línea conserva su detalle porque la luminancia no se redujo. El borde de color pierde precisión. Por eso el submuestreo puede complicar la separación de un cabello de un fondo verde, aunque el archivo siga teniendo todos sus píxeles.
+
+### ¿Qué significan 4:4:4, 4:2:2 y 4:2:0?
+
+Son formas de indicar cuántas muestras de crominancia se conservan en relación con las de luminancia. No indican cuántos bits tiene el archivo ni describen por sí solas toda su compresión o calidad.
+
+| Muestreo  | Luminancia en nuestro ejemplo | Cada componente de color                 | Uso y ejemplo                                                                   |
+| --------- | ----------------------------- | ---------------------------------------- | ------------------------------------------------------------------------------- |
+| **4:4:4** | 8 × 8                         | 8 × 8: resolución completa               | Efectos visuales y separación de fondos de color —_chroma key_—. ProRes 4444 XQ |
+| **4:2:2** | 8 × 8                         | 4 × 8: mitad horizontal                  | Televisión y edición profesional. ProRes 422 HQ y DNxHR HQX                     |
+| **4:2:0** | 8 × 8                         | 4 × 4: mitad horizontal y mitad vertical | Web y muchas cámaras. Entregas habituales en H.264 o H.265                      |
+
+El **0 de 4:2:0 no significa que falte un componente de color**: se conservan tanto Cb como Cr, con menor resolución. Estas dimensiones ilustran el caso habitual de video progresivo, donde cada fotograma es una imagen completa.
+
+### De la cuadrícula a un video real
+
+Un video de **1920 × 1080 en 4:2:0** guarda una cuadrícula de luminancia de 1920 × 1080 y dos cuadrículas de crominancia de 960 × 540, una de Cb y otra de Cr. Al reproducirlo, la imagen sigue teniendo **1920 × 1080 píxeles**. Reducir las muestras de color no equivale a reducir toda la imagen a 960 × 540.
+
+| Concepto                 | Pregunta que responde                                         | Ejemplo                                                                            |
+| ------------------------ | ------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| **Profundidad de color** | ¿Con cuánta precisión representamos el valor de cada muestra? | 10 bits: hasta 1024 niveles por componente                                         |
+| **Submuestreo de color** | ¿En cuántas posiciones guardamos muestras de color?           | 4:2:0: mitad de resolución horizontal y vertical en cada componente de crominancia |
+
+H.264 y H.265 no están limitados a 4:2:0: sus posibilidades dependen del perfil de codificación utilizado. 4:4:4 suele requerir más datos que 4:2:2 o 4:2:0 en condiciones equivalentes, aunque también puede estar comprimido.
+
+<Callout tipo="idea clave">
+  Más bits permiten más niveles por muestra. Menos submuestreo conserva más detalle espacial de color. Convertir un
+  archivo de 8 a 10 bits o de 4:2:0 a 4:4:4 no recupera la información que ya se perdió, aunque trabajar con mayor
+  precisión puede ayudar a evitar pérdidas adicionales durante el procesamiento.
+</Callout>
+
+## Tasa de datos: calidad y tamaño
+
+La **tasa de datos** o **bitrate** indica cuánta información se almacena por segundo de video o audio. Se suele expresar en megabits por segundo —Mbps—. Para una misma duración, una tasa de datos total mayor produce un archivo más grande.
+
+Dos archivos H.264 con la misma resolución y los mismos fps pueden tener tamaños y calidades diferentes. A igualdad de las demás condiciones, una tasa demasiado baja puede hacer visibles bloques o pérdida de detalle. El resultado también depende del contenido, del codificador y de sus ajustes: no basta con comparar los Mbps de códecs diferentes para decidir cuál se verá mejor.
+
+Algunos códecs permiten ajustar directamente esta tasa; en otros, como ProRes, elegimos una variante que determina buena parte de la cantidad de datos. Para entregar, hay que considerar juntos la calidad, el tamaño y la compatibilidad.
+
+**Ejemplo: el mismo corto de tres minutos, con dos tasas de video.**
+
+| Duración      | Tasa de video media | Cálculo: Mbps × segundos ÷ 8 | Tamaño aproximado del video |
+| ------------- | ------------------- | ---------------------------- | --------------------------- |
+| 3 min = 180 s | 8 Mbps              | 8 × 180 ÷ 8                  | **180 MB**                  |
+| 3 min = 180 s | 16 Mbps             | 16 × 180 ÷ 8                 | **360 MB**                  |
+
+Dividimos entre 8 porque un byte contiene 8 bits. Aquí usamos MB decimales; hay que sumar el audio y los datos del contenedor. **Duplicar la tasa duplica aproximadamente el tamaño, pero no significa duplicar la calidad.**
 
 ## Cómo elegir en proyectos audiovisuales
 
-- **Edición pesada / cine:** ProRes en .mov o DNxHR en .mxf/.mov según el programa, preferiblemente en 10 bits si el material y el flujo lo permiten.
-- **Distribución web / redes:** .mp4 + H.264, normalmente en 8 bits.
-- **_Streaming_ 4K / HDR:** .mp4 + H.265 o AV1, mejor en 10 bits.
-- **Archivo / preservación:** conservar la resolución, la cadencia, el muestreo y la profundidad útiles del máster. FFV1 v3 en .mkv ofrece compresión sin pérdida; ProRes 4444, 4444 XQ o 422 HQ son alternativas comprimidas de alta calidad cuando el archivo receptor las acepta.
+Primero define quién recibe el archivo, si lo va a editar o solo a reproducir, y qué límites de tamaño y requisitos técnicos tiene. Esta tabla ofrece puntos de partida; las especificaciones de entrega determinan la elección final.
+
+| Necesidad                       | Contenedor                                | Códec de video                                  | Qué tener en cuenta                                                                                                                                                    |
+| ------------------------------- | ----------------------------------------- | ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Edición                         | .mov o .mxf, según el programa y el códec | ProRes 422 o una variante adecuada de DNxHR     | Facilitan la edición; requieren más almacenamiento. Usa una profundidad acorde con el material y el procesamiento.                                                     |
+| Copia matriz de alta calidad    | .mov o .mxf, según lo solicitado          | ProRes 422 HQ o DNxHR HQX, entre otras opciones | Conserva las características útiles del proyecto. Confirma qué acepta el receptor.                                                                                     |
+| Revisión y distribución web SDR | .mp4                                      | H.264, habitualmente de 8 bits                  | Ajusta la tasa de datos al equilibrio entre calidad y tamaño; confirma también el códec de audio.                                                                      |
+| Distribución 4K o HDR           | Según la plataforma                       | H.265 o AV1, si se aceptan                      | 4K describe resolución; HDR describe alto rango dinámico. Para HDR son habituales los 10 bits, pero también hay que configurar correctamente el color y los metadatos. |
+| Preservación                    | .mkv                                      | FFV1 v3, sin pérdida                            | Conserva la resolución, los fps, el muestreo y la profundidad útiles de la copia matriz; confirma los requisitos del archivo receptor.                                 |
+
+Algunos archivos de preservación también aceptan ProRes 4444, 4444 XQ o 422 HQ. Son opciones comprimidas de alta calidad, pero no equivalen a FFV1 en conservación exacta de los valores de imagen. Guardar una copia matriz tampoco sustituye conservar los originales y los archivos del proyecto.
+
+### Si la exportación se ve lavada
+
+No conviene atribuirlo automáticamente a H.264. Revisa que el programa de edición, la exportación y el reproductor interpreten de forma coherente el espacio de color y los niveles de señal —limitados o completos—. Una diferencia de interpretación puede cambiar la apariencia de los negros y del contraste. Haz una prueba breve en el sistema de destino antes de exportar toda la pieza.
 
 ## Distribución y proyección en salas
 
@@ -136,13 +220,28 @@ El **DCP —Digital Cinema Package—** es el paquete usado para la distribució
 - **Audio:** PCM lineal sin compresión, normalmente a 24 bits y 48 o 96 kHz, también dentro de pistas MXF. Los archivos de mezcla que recibe quien crea el DCP suelen entregarse como WAV.
 - **Composición, subtítulos y metadatos:** documentos XML que describen, relacionan y sincronizan los elementos del paquete.
 
-El proyector digital de la sala interpreta directamente ese paquete, que tiene estas características:
+El sistema de reproducción de la sala procesa el paquete y envía imagen y sonido a los equipos correspondientes. Estas son algunas de sus características:
 
-- **Profundidad de codificación:** la imagen DCP se representa con 12 bits por componente en XYZ. Esto ofrece más precisión de niveles, pero el rango dinámico final depende del máster y del sistema de proyección.
-- **Resoluciones estándar:** 2K —2048 × 1080— y 4K —4096 × 2160—.
+- **Profundidad de codificación:** la imagen DCP se representa con 12 bits por componente en XYZ. Esto ofrece más precisión de niveles, pero el rango dinámico final depende de la copia matriz y del sistema de proyección.
+- **Resoluciones:** el contenedor completo es de 2048 × 1080 en 2K o de 4096 × 2160 en 4K. La imagen puede usar formatos como Flat —1,85:1; 1998 × 1080 en 2K— o Scope —aproximadamente 2,39:1; 2048 × 858 en 2K—. Hay que adaptar el encuadre sin deformar la imagen.
 - **Cadencia:** 24 fps es muy común, pero las velocidades aceptadas dependen del tipo de DCP, la sala y las condiciones del festival. Hay que confirmar antes de exportar.
 - **Espacio de color:** XYZ, no sRGB ni Rec.709, usado para estandarizar el intercambio de cine digital.
-- **Protección:** puede estar cifrado con llaves KDM —_Key Delivery Message_— que autorizan a un cine a reproducirlo durante un tiempo y en un proyector específico.
+- **Protección:** puede estar cifrado; en ese caso, una KDM —_Key Delivery Message_— entrega las claves y autoriza su reproducción en un sistema específico durante un período determinado.
+
+Crear un DCP requiere generar y verificar el paquete. Cambiar la extensión de un archivo no lo convierte en DCP. Antes de entregarlo, confirma las especificaciones con la sala o el festival y, cuando sea posible, prueba su reproducción allí.
+
+## Consulta rápida: ¿qué dato estoy mirando?
+
+| Si ves…                | Estás mirando…   | Te ayuda a saber…                            |
+| ---------------------- | ---------------- | -------------------------------------------- |
+| `.mp4`, `.mov`, `.mkv` | Contenedor       | Cómo se organizan las pistas del archivo     |
+| H.264, ProRes, FFV1    | Códec            | Cómo se codifica y decodifica la imagen      |
+| 1920 × 1080            | Resolución       | Cuántos píxeles tiene la imagen              |
+| 24 fps                 | Cadencia         | Cuántas imágenes hay por segundo             |
+| Rec.709                | Espacio de color | Cómo interpretar sus valores de color        |
+| 10 bits                | Profundidad      | Cuántos niveles puede tener cada componente  |
+| 4:2:2                  | Submuestreo      | Cuánta resolución de crominancia se conserva |
+| 16 Mbps                | Tasa de datos    | Cuántos datos se usan por segundo            |
 
 ## Para profundizar
 
@@ -150,4 +249,7 @@ El proyector digital de la sala interpreta directamente ese paquete, que tiene e
 - [Apple · Acerca de Apple ProRes](https://support.apple.com/102207)
 - [ITU · Recomendación H.264 / AVC](https://www.itu.int/rec/T-REC-H.264)
 - [Library of Congress · Formatos recomendados para imagen en movimiento](https://www.loc.gov/preservation/resources/rfs/moving.html)
+- [Adobe · Ajustes de exportación y tasa de datos](https://helpx.adobe.com/premiere/desktop/render-and-export/export-files/overview-of-export-settings.html)
+- [Linux Kernel · Cuadrículas de luminancia y crominancia](https://www.kernel.org/doc/html/latest/userspace-api/media/v4l/pixfmt-yuv-planar.html)
+- [ISDCF · Resoluciones y relaciones de aspecto en cine digital](https://www.isdcf.com/registry/projectoraspectratios/)
 - [DCI · Digital Cinema System Specification](https://documents.dcimovies.com/DCSS/0f7d382dabf6e84847ce7e4413f198f25b81af05/Digital%20Cinema%20System%20Specification.pdf)

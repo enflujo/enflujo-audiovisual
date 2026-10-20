@@ -2667,6 +2667,17 @@ input:focus-visible {
   font: 500 0.76rem/1.35 var(--sans);
 }
 
+.prosa .mdx-figure--texto {
+  width: 100%;
+  margin: 3rem 0;
+}
+
+.prosa .mdx-figure--texto img {
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+}
+
 .mdx-gallery {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
