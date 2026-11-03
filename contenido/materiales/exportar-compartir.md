@@ -2,7 +2,7 @@
 titulo: Exportar para compartir
 bajada: Una receta comprensible para entregar, proyectar y publicar sin producir archivos gigantes o imágenes deterioradas.
 tipo: Flujo de trabajo
-clase: receta
+clase: recurso
 compartido: true
 publicado: true
 cursos: [laboratorio-animacion, taller-audiovisual-1, narrativa-audiovisual-2]
