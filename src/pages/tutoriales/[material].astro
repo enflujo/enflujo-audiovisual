@@ -5,12 +5,16 @@ import InteractiveTutorial from '../../components/InteractiveTutorial.astro';
 import { mdxComponents } from '../../lib/mdx-components';
 
 export async function getStaticPaths() {
-  const materials = await getCollection('materials');
-  return materials
-    .filter((entry) => entry.data.publicado && entry.data.compartido)
+  const [materials, dedicatedTutorials] = await Promise.all([
+    getCollection('materials'),
+    getCollection('tutorials'),
+  ]);
+  return [...materials, ...dedicatedTutorials]
+    .filter((entry) => entry.data.clase === 'tutorial' && entry.data.publicado && entry.data.compartido)
     .map((entry) => ({ params: { material: entry.id }, props: { entry } }));
 }
-interface Props { entry: CollectionEntry<'materials'> }
+type TutorialEntry = CollectionEntry<'materials'> | CollectionEntry<'tutorials'>;
+interface Props { entry: TutorialEntry }
 const { entry } = Astro.props;
 const { Content, headings } = await render(entry);
 ---

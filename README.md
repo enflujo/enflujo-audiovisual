@@ -28,7 +28,8 @@ Este comando valida tipos, cabeceras de contenido, referencias entre colecciones
 - `contenido/cursos/<curso>/programa.md`: único programa vigente de cada curso, incluidos sus datos semestrales y calendario.
 - `contenido/entregas/<curso>`: guías independientes para explicar las entregas y enlazarlas desde el programa.
 - `contenido/programas-archivados.json`: índice de los PDF que decidiste congelar como archivo.
-- `contenido/materiales`: tutoriales compartidos y recursos internos de los cursos.
+- `contenido/tutoriales`: tutoriales compartidos.
+- `contenido/materiales`: recursos internos de los cursos y tutoriales existentes que siguen allí.
 - `contenido/referentes`: fichas y enlaces de la biblioteca de referentes.
 - `contenido/proyectos`: proyectos de estudiantes, publicación, consentimiento y embebidos.
 - `contenido/galeria`: registros visuales breves del proceso de clase.
@@ -39,7 +40,7 @@ Este comando valida tipos, cabeceras de contenido, referencias entre colecciones
 
 ## Crear contenido
 
-Para un tutorial compartido, duplica un archivo de `contenido/materiales` y usa esta cabecera:
+Para un tutorial compartido, duplica un archivo de `contenido/tutoriales` y usa esta cabecera:
 
 ```md
 ---

@@ -4,8 +4,12 @@ import ContentImage from '../../components/ContentImage.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { route } from '../../lib/routes';
-const tutorials = (await getCollection('materials'))
-  .filter((item) => item.data.publicado && item.data.compartido)
+const [materials, dedicatedTutorials] = await Promise.all([
+  getCollection('materials'),
+  getCollection('tutorials'),
+]);
+const tutorials = [...materials, ...dedicatedTutorials]
+  .filter((item) => item.data.clase === 'tutorial' && item.data.publicado && item.data.compartido)
   .sort((a, b) => a.data.orden - b.data.orden);
 ---
 <BaseLayout active="tutoriales" title="Tutoriales" description="Guías compartidas para resolver asuntos técnicos sin separar la herramienta de las decisiones creativas.">

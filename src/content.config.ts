@@ -115,22 +115,29 @@ const assignments = defineCollection({
   }),
 });
 
+const materialSchema = z.object({
+  titulo: z.string(),
+  bajada: z.string(),
+  tipo: z.string(),
+  clase: z.enum(['tutorial', 'recurso']),
+  herramienta: z.enum(['taller-camaras']).optional(),
+  compartido: z.boolean(),
+  cursos: z.array(reference('courses')).default([]),
+  duracion: z.string(),
+  orden: z.number().default(99),
+  imagen,
+  etiquetas,
+  publicado,
+});
+
 const materials = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './contenido/materiales' }),
-  schema: z.object({
-    titulo: z.string(),
-    bajada: z.string(),
-    tipo: z.string(),
-    clase: z.enum(['tutorial', 'recurso']),
-    herramienta: z.enum(['taller-camaras']).optional(),
-    compartido: z.boolean(),
-    cursos: z.array(reference('courses')).default([]),
-    duracion: z.string(),
-    orden: z.number().default(99),
-    imagen,
-    etiquetas,
-    publicado,
-  }),
+  schema: materialSchema,
+});
+
+const tutorials = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './contenido/tutoriales' }),
+  schema: materialSchema,
 });
 
 const references = defineCollection({
@@ -215,4 +222,14 @@ const gallery = defineCollection({
   }),
 });
 
-export const collections = { courses, programs, assignments, materials, references, viewing, projects, gallery };
+export const collections = {
+  courses,
+  programs,
+  assignments,
+  materials,
+  tutorials,
+  references,
+  viewing,
+  projects,
+  gallery,
+};
