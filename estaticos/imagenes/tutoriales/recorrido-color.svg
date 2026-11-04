@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 660" role="img" aria-labelledby="title desc">
+  <title id="title">Capturas distintas, un recorrido común</title>
+  <desc id="desc">Video Rec.709, Log y RAW revelado se interpretan hacia DaVinci Wide Gamut e Intermediate. Allí corregimos y construimos el estilo; la salida prepara una copia matriz Rec.709 Gamma 2.4.</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#526a65"/></marker></defs>
+  <rect width="800" height="660" rx="16" fill="#f4f1e9"/>
+  <g font-family="Arial, sans-serif" fill="#222b36">
+    <text x="32" y="44" font-size="18" letter-spacing="2">CAPTURA → TRABAJO → ENTREGA</text>
+    <g fill="#fffdf8" stroke="#cbc8bc" stroke-width="2">
+      <rect x="32" y="76" width="232" height="100" rx="10"/>
+      <rect x="284" y="76" width="232" height="100" rx="10"/>
+      <rect x="536" y="76" width="232" height="100" rx="10"/>
+    </g>
+    <g text-anchor="middle">
+      <text x="148" y="115" font-size="23">Video Rec.709</text><text x="148" y="147" font-size="18">Procesado en cámara</text>
+      <text x="400" y="115" font-size="23">Video Log</text><text x="400" y="147" font-size="18">Curva y espacio propios</text>
+      <text x="652" y="115" font-size="23">RAW → revelado</text><text x="652" y="147" font-size="18">Decodificar la captura</text>
+    </g>
+    <g stroke="#526a65" stroke-width="2" fill="none" marker-end="url(#arrow)">
+      <path d="M148 176V221H400V260"/><path d="M400 176V260"/><path d="M652 176V221H400"/>
+    </g>
+    <rect x="150" y="187" width="500" height="28" rx="6" fill="#f4f1e9"/>
+    <text x="400" y="208" text-anchor="middle" font-size="18">Interpretar cada entrada correctamente</text>
+    <rect x="100" y="270" width="600" height="164" rx="12" fill="#dce9e1" stroke="#526a65" stroke-width="2"/>
+    <g text-anchor="middle">
+      <text x="400" y="306" font-size="18" letter-spacing="1">ESPACIO COMÚN DE TRABAJO</text>
+      <text x="400" y="342" font-size="26">DaVinci Wide Gamut / Intermediate</text>
+      <text x="400" y="379" font-size="20">Corregir → dar continuidad → construir estilo</text>
+      <text x="400" y="411" font-size="18">Aquí tomamos las decisiones sobre los planos.</text>
+    </g>
+    <path d="M400 434V518" stroke="#526a65" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="211" y="456" width="378" height="30" fill="#f4f1e9"/>
+    <text x="400" y="478" text-anchor="middle" font-size="19">Transformación de salida</text>
+    <rect x="170" y="528" width="460" height="98" rx="10" fill="#222b36"/>
+    <text x="400" y="566" text-anchor="middle" font-size="25" fill="#fffdf8">Copia matriz SDR</text>
+    <text x="400" y="601" text-anchor="middle" font-size="21" fill="#fffdf8">Rec.709 Gamma 2.4</text>
+  </g>
+</svg>

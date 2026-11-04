@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 390" role="img" aria-labelledby="title desc">
+  <title id="title">Tres funciones para organizar los nodos</title>
+  <desc id="desc">Base para exposición y balance, Continuidad para relacionar el plano con la escena y Estilo para la intención. La gestión de color del proyecto resuelve entrada y salida.</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#526a65"/></marker></defs>
+  <rect width="800" height="390" rx="16" fill="#f4f1e9"/>
+  <g font-family="Arial, sans-serif" fill="#222b36" text-anchor="middle">
+    <text x="400" y="43" font-size="18" letter-spacing="2">DENTRO DE CADA CLIP</text>
+    <text x="400" y="80" font-size="20">Los nodos trabajan en DaVinci Wide Gamut / Intermediate</text>
+    <g stroke="#526a65" stroke-width="2" fill="none" marker-end="url(#arrow)">
+      <path d="M22 188H50"/><path d="M260 188H295"/><path d="M505 188H540"/><path d="M750 188H778"/>
+    </g>
+    <rect x="50" y="118" width="210" height="140" rx="10" fill="#dce9e1" stroke="#526a65" stroke-width="2"/>
+    <text x="155" y="151" font-size="18">01</text><text x="155" y="187" font-size="27">Base</text>
+    <text x="155" y="221" font-size="19">Exposición y balance</text>
+    <rect x="295" y="118" width="210" height="140" rx="10" fill="#dce9e1" stroke="#526a65" stroke-width="2"/>
+    <text x="400" y="151" font-size="18">02</text><text x="400" y="187" font-size="27">Continuidad</text>
+    <text x="400" y="221" font-size="19">Relación con la escena</text>
+    <rect x="540" y="118" width="210" height="140" rx="10" fill="#e9ddca" stroke="#8f7958" stroke-width="2"/>
+    <text x="645" y="151" font-size="18">03</text><text x="645" y="187" font-size="27">Estilo</text>
+    <text x="645" y="221" font-size="19">Intención visual</text>
+    <path d="M50 280V294H750V280" fill="none" stroke="#526a65" stroke-width="2"/>
+    <text x="400" y="330" font-size="20">Entrada y salida: las gestiona el proyecto.</text>
+    <text x="400" y="362" font-size="18">Empieza con Base. Añade nodos cuando los necesites.</text>
+  </g>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 570" role="img" aria-labelledby="title desc">
+  <title id="title">El revelado cambia el punto de partida</title>
+  <desc id="desc">El archivo RAW pasa por revelado con temperatura, tinte y exposición. El video procesado ya contiene decisiones de cámara. Ambos se integran en el espacio común y continúan por corrección y salida.</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#526a65"/></marker></defs>
+  <rect width="800" height="570" rx="16" fill="#f4f1e9"/>
+  <g font-family="Arial, sans-serif" fill="#222b36" text-anchor="middle">
+    <text x="400" y="43" font-size="19" letter-spacing="2">DOS PUNTOS DE PARTIDA</text>
+    <rect x="32" y="76" width="350" height="76" rx="10" fill="#222b36"/>
+    <text x="207" y="123" font-size="25" fill="#fffdf8">Archivo RAW</text>
+    <rect x="418" y="76" width="350" height="76" rx="10" fill="#222b36"/>
+    <text x="593" y="123" font-size="25" fill="#fffdf8">Video procesado</text>
+    <path d="M207 152V184" stroke="#526a65" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M593 152V184" stroke="#526a65" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="32" y="194" width="350" height="138" rx="10" fill="#e9ddca"/>
+    <text x="207" y="231" font-size="24">Revelado / Camera RAW</text>
+    <text x="207" y="270" font-size="20">Temperatura · Tinte · Exposición</text>
+    <text x="207" y="307" font-size="18">Controles según el formato</text>
+    <rect x="418" y="194" width="350" height="138" rx="10" fill="#e6e4db"/>
+    <text x="593" y="231" font-size="24">Procesamiento en cámara</text>
+    <text x="593" y="270" font-size="20">Decisiones incluidas en la imagen</text>
+    <text x="593" y="307" font-size="18">Sin controles de revelado RAW</text>
+    <g stroke="#526a65" stroke-width="2" fill="none" marker-end="url(#arrow)">
+      <path d="M207 332V371H400V405"/><path d="M593 332V371H400"/>
+    </g>
+    <rect x="170" y="344" width="460" height="30" fill="#f4f1e9"/>
+    <text x="400" y="366" font-size="18">Integración mediante la gestión de color</text>
+    <rect x="96" y="416" width="608" height="72" rx="10" fill="#dce9e1" stroke="#526a65" stroke-width="2"/>
+    <text x="400" y="460" font-size="24">Espacio común → nodos → salida</text>
+    <text x="400" y="534" font-size="19">El revelado no sustituye la corrección de la secuencia.</text>
+  </g>
+</svg>

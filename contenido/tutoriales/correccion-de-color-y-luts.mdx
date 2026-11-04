@@ -1,222 +1,317 @@
 ---
 titulo: Corrección de color y LUTs en DaVinci Resolve
-bajada: Un taller para construir una corrección base consistente, separar corrección y estilo, y aplicar LUTs con criterio.
+bajada: 'Del material que grabaste a una secuencia coherente: interpreta las capturas, corrige los planos, construye una intención y cuídala al exportar.'
 tipo: Color
 clase: tutorial
 compartido: true
 publicado: true
 cursos: [laboratorio-animacion, taller-audiovisual-1, narrativa-audiovisual-2]
-duracion: 25 min
+duracion: A tu ritmo
 orden: 11
 imagen: https://images.fastcompany.com/image/upload/fc/3035065-inline-i-2-every-frame-of-tk-famous-films-distilled-to-their-color-palettes.png
 ---
 
-Al finalizar este módulo deberán poder:
+import CurvaDeImagen from '../../src/components/mdx/CurvaDeImagen.astro';
 
-- Diferenciar corrección de color, estilo y LUT.
-- Construir una corrección base consistente.
-- Aplicar LUTs con criterio, no como filtro automático.
-- Evaluar cuándo un LUT funciona y cuándo no.
+Abre una secuencia con material que ya hayas grabado. Vamos a entender cómo llega el color de la cámara, ajustar lo que necesita cada plano y darle una relación al conjunto. Puedes empezar con unos pocos planos de una misma escena y continuar después con el resto de la pieza.
 
-## Parte 1 · Conceptos fundamentales
+En [Formatos de finalización](/tutoriales/formatos-de-finalizacion/) vimos que las capturas pueden tener características distintas y que la línea de tiempo define una base para reunirlas. Con el color sucede algo parecido. Dos cámaras pueden guardar el color de maneras diferentes, por eso primero le diremos a Resolve cómo se grabó cada archivo. Después podremos trabajar con ambos dentro del mismo proyecto y preparar la copia matriz.
 
-### Qué es corrección de color
+Vamos a separar esas decisiones antes de mover las ruedas de color. Así sabremos qué ajustes describen el material de cámara, cuáles organizan el trabajo y cuáles corresponden al archivo que entregaremos.
 
-La corrección de color es el proceso de ajustar una imagen para que sea técnicamente consistente y visualmente creíble. Incluye:
+## 1. Qué hace la cámara con lo que grabas
 
-- Exposición.
-- Balance de blancos.
-- Contraste.
-- Saturación base.
+Imagina que grabas a alguien sentado junto a una ventana. Su cara está en sombra y afuera hay mucho sol. Al mirar la grabación, quieres distinguir tanto el rostro como lo que hay al otro lado del vidrio.
 
-El objetivo es lograr una imagen neutra y usable antes de pensar en un estilo visual.
+La cámara tiene un límite para registrar esa diferencia de luz. También tiene que decidir cómo mostrarla en el video: qué tan oscura quedará la cara, qué tan brillante se verá la ventana y cuánto detalle conservará en cada una. El modo de grabación influye en esas decisiones.
 
-### Qué es un estilo
+### Cuando grabas video convencional
 
-Un estilo es una decisión estética y narrativa. Define la atmósfera, la emoción y el estilo visual del proyecto.
+Seguramente has grabado un video con el celular y lo has compartido sin pasar por un editor. Al reproducirlo, las sombras se ven oscuras, las luces se ven brillantes y los colores tienen un aspecto que puedes reconocer y evaluar.
 
-- Una imagen fría puede producir una sensación distante.
-- Una imagen cálida puede producir una sensación íntima.
+Para producir ese resultado, la cámara ya ajustó cosas. Decidió, por ejemplo, cuánto contraste darle a la escena y cómo mostrar las luces que eran demasiado brillantes. También aplicó el balance de blancos, que influye en si una pared blanca se ve blanca, amarillenta o azulada.
 
-### Qué es un LUT
+En muchas cámaras, ese video se prepara siguiendo una referencia llamada **Rec.709**, muy utilizada para video convencional. Esa referencia permite que distintos equipos tengan una base común para mostrar el color. No es un filtro ni un estilo único, dos cámaras pueden producir imágenes distintas y ambas entregar Rec.709.
 
-Un LUT —_Look-Up Table_— es un archivo que transforma valores de color. Es una tabla que funciona así:
+Decir que la imagen ya está preparada significa que **puedes verla sin tener que hacer primero una conversión desde Log**. Todavía puedes aclarar el rostro, cambiar el contraste o darle otro estilo. Pero si la ventana quedó como una mancha blanca y el archivo no conservó el paisaje, oscurecerla después solo producirá una mancha gris.
 
-> Si entra este color, sale este otro color.
+### Cuando grabas en Log
 
-No mejora automáticamente la imagen. No corrige la exposición ni el balance de blancos. Solo transforma.
+Log cambia la manera de guardar las diferencias entre las partes oscuras y las luminosas. En una cámara que lo permita, puede ayudar a conservar detalles de una escena difícil, como el rostro en sombra y el exterior soleado. Sigue dependiendo de que expongamos bien y de lo que esa cámara sea capaz de captar.
 
-<Callout tipo="idea clave">
-  LUT = traductor de color. No decide qué quieres decir; solo traduce lo que ya existe.
+El archivo se prepara pensando en que después trabajaremos su color. Por eso, al verlo directamente sin la conversión adecuada, las sombras suelen verse grisáceas, las luces apagadas y los colores poco intensos. **Esa apariencia lavada no es el aspecto final que estamos buscando.**
+
+Para mostrarlo como video Rec.709, Resolve necesita saber qué Log usó la cámara. Con esa información hace la conversión que corresponde y podemos empezar a decidir cómo queremos que se vea la escena. Añadir contraste a ojo puede mejorar su apariencia, pero no reemplaza identificar correctamente el material.
+
+En el dibujo puedes cambiar entre las dos formas de grabación. Mira las sombras bajo la mesa y la ventana. La imagen de la derecha representa el resultado preparado para verse en Rec.709.
+
+<CurvaDeImagen />
+
+No necesitas haber grabado en Log para corregir color. Vamos a trabajar también con tus videos Rec.709. Log es otra posibilidad de captura, con ventajas y cuidados propios.
+
+### Ahora sí, qué significan «curva» y «gamma»
+
+Volvamos al rostro en sombra y a la ventana. No basta con decidir que toda la imagen sea más clara o más oscura. Podemos querer aclarar el rostro y, al mismo tiempo, evitar que la ventana se convierta en un blanco sin detalle. Para guardar y mostrar una imagen, hace falta establecer cómo se relacionan sus diferentes niveles de luz.
+
+**La curva describe esa relación.** Una curva de grabación indica cómo se guardaron las diferencias entre sombras, tonos intermedios y luces. Por eso nos importa conocerla: Resolve tiene que leer el archivo de acuerdo con la forma en que se grabó.
+
+Rec.709 también utiliza una curva. No significa «línea recta» y Log no significa simplemente «tener curva». Son maneras distintas de representar los tonos de la imagen.
+
+En los ajustes de Resolve encontrarás estas opciones bajo el nombre **Gamma**. Para seguir el tutorial, úsalo como una indicación sobre cómo se grabaron o cómo se mostrarán esos tonos. Por ejemplo, **S-Log3** es el nombre de una curva de grabación de Sony. Cuando un clip se grabó así, ese es el dato que necesitamos darle a Resolve.
+
+### Además del brillo, necesitamos identificar el color
+
+Conocer la curva nos ayuda a entender las sombras y las luces, pero también necesitamos una referencia para los colores. El **espacio de color** establece, entre otras cosas, qué colores puede representar una imagen. No todas las cámaras ni todas las pantallas trabajan con la misma gama.
+
+Por eso la información suele venir en pareja. Si encuentras **S-Gamut3.Cine / S-Log3**, el primer nombre corresponde al espacio de color y el segundo a la curva. No hace falta memorizar esas palabras, necesitamos encontrarlas en la información del clip para que Resolve lo lea correctamente.
+
+### Y si el archivo es RAW
+
+En RAW, algunas decisiones que normalmente hace la cámara se pueden ajustar al abrir el archivo en Resolve. Por ejemplo, podemos cambiar el balance de blancos durante el revelado, antes de empezar a corregir con los nodos. En el punto 3 lo veremos con un archivo real.
+
+Log y RAW no son lo mismo. Un video Log ya puede tener aplicado el balance de blancos de cámara, mientras que un RAW compatible permite modificarlo en el revelado. Cada formato ofrece posibilidades distintas.
+
+### Identifica tus clips antes de avanzar
+
+Empieza por el archivo dentro de Resolve. Los **metadatos** son la información que acompaña al clip y pueden indicar la cámara, el espacio de color y la curva con que se grabó.
+
+1. Abre la página **Media**, selecciona el archivo en el **Media Pool** y abre el panel **Metadata**.
+2. En el selector de grupos del panel, elige **All Groups** para ver los campos disponibles. Busca información de espacio de color y gamma. Los campos y la información visible dependen de la versión de Resolve, la cámara y el formato del archivo.
+3. Cuando configures la gestión de color en el siguiente punto, revisa también la columna **Input Color Space** del Media Pool. En la vista de lista, haz clic derecho sobre los encabezados y actívala. Así puedes ver la entrada que Resolve está utilizando para cada clip.
+
+**La entrada que muestra Resolve y los datos originales del archivo no son necesariamente lo mismo.** Resolve puede obtener la entrada de los metadatos, pero también puede usar el valor predeterminado del proyecto o una asignación manual. Que la columna muestre Rec.709 no demuestra por sí solo que se haya grabado así.
+
+Si el archivo incluye información suficiente, puedes identificarlo sin volver a la cámara. Si los campos están vacíos o no aclaran el perfil, consulta las notas de rodaje o a quien grabó el material. La configuración de la cámara puede servir como referencia si sabemos que no ha cambiado desde esa toma. **La extensión MP4 o MOV y la apariencia de la imagen no bastan para identificar su color.**
+
+<Callout tipo="si grabaste con celular">
+  Revisa si estaba activado el video HDR. HDR significa alto rango dinámico y puede usar curvas como HLG o PQ. Estos
+  archivos necesitan una entrada distinta de Rec.709, aunque después preparemos una copia SDR, de rango dinámico
+  estándar. Vamos a definir esa salida a continuación.
 </Callout>
 
-### Tipos de LUT
+## 2. Organiza el proyecto antes de corregir
 
-**LUT 1D:** transforma cada canal por separado mediante una curva de entrada y salida. Sirve, por ejemplo, para modificar gamma o contraste, pero no puede mezclar los canales entre sí para hacer transformaciones complejas de tono y saturación.
+Ahora imagina que la escena se grabó con dos cámaras. Una entregó video Rec.709 y la otra grabó en Log. Si tratamos los dos archivos de la misma manera desde el comienzo, no estaremos respetando cómo se guardó cada uno.
 
-**LUT 3D:** transforma combinaciones de valores de rojo, verde y azul. Puede modificar las relaciones entre canales y producir cambios complejos de color.
+Vamos a darle a Resolve tres indicaciones. Primero, cómo debe leer cada archivo. Después, dónde vamos a reunirlos para corregirlos. Por último, qué tipo de imagen debe producir para la copia matriz.
 
-Los LUTs funcionan por mapeo: un píxel con valor X entra y sale convertido a valor Y.
+### La entrada: cómo se grabó cada archivo
 
-### Advertencia importante
+Aquí describimos el material que tenemos. A un clip Rec.709 le corresponde su entrada Rec.709. A uno grabado en S-Log3 le corresponde la combinación de espacio de color y curva que usó esa cámara.
 
-Un LUT solo produce el resultado previsto cuando recibe el tipo de señal para el que fue creado: un espacio de color y una gamma específicos. Si un LUT espera ARRI LogC y recibe Rec.709, por ejemplo, la transformación será incorrecta aunque la imagen esté bien expuesta.
+Esta elección no es estética. No elegimos Log porque nos guste más cómo suena ni Rec.709 porque se vea mejor al probarlo. Buscamos que Resolve lea cada clip de acuerdo con su grabación. Para eso revisamos los metadatos en el punto anterior.
 
-Además, un LUT no analiza la imagen. Puede incluir una transformación técnica o un estilo, pero no detecta ni corrige por sí solo una exposición o un balance de blancos equivocados en cada plano.
+### El espacio de trabajo: dónde reunimos el material
 
-### Riesgo creativo del uso excesivo
+Recuerda la línea de tiempo del tutorial de formatos. Podemos tener una captura en 4K y otra en 1080p, pero elegimos unas dimensiones comunes para montarlas. Con el color también necesitamos un lugar común para reunir capturas distintas antes de corregirlas.
 
-El uso indiscriminado de LUTs puede generar:
+En este tutorial usaremos **DaVinci Wide Gamut / Intermediate**. Es el nombre de una combinación de espacio de color y curva creada para trabajar dentro de Resolve. Nos permite reunir material Rec.709, Log y RAW en un entorno que puede representar una gama amplia de colores y trabajar después sus diferencias.
 
-- Estéticas genéricas.
-- Homogeneización visual.
-- Dependencia de archivos externos, que se deben incluir cuando se mueve el proyecto de un computador a otro.
-- Pérdida de intención narrativa.
+Resolve lleva cada captura a ese espacio de trabajo. Esto no hace que los planos se vean iguales automáticamente, todavía habrá que ajustar diferencias de exposición, iluminación y color. Tampoco añade a un clip Rec.709 detalles que no se grabaron.
 
-Aprendan a usarlos, pero con criterio.
+Si todo el material y la entrega fueran Rec.709, podríamos trabajar directamente en Rec.709. Elegimos este espacio más amplio porque queremos aprender un recorrido que también reciba las otras capturas.
 
-## Parte 2 · Flujo de trabajo en DaVinci Resolve
+### La salida: cómo queremos entregar la pieza
 
-### Antes de crear nodos · gestión de color
+Prepararemos una **copia matriz Rec.709 Gamma 2.4**, una elección habitual para video de rango dinámico estándar, abreviado **SDR**. Es distinto de una entrega HDR, que requiere otro recorrido de finalización y pantallas capaces de mostrarla.
 
-Primero hay que decirle a Resolve cómo está codificado el material de cámara y cuál será el espacio de salida. Hay dos caminos posibles:
+Aquí Rec.709 define la referencia de color de la entrega. Gamma 2.4 completa la indicación de cómo esperamos ver sus tonos oscuros, medios y claros en una pantalla de referencia, en un entorno con poca luz. Es el nombre del ajuste que vamos a seleccionar, no necesitamos calcular ese número para usarlo.
 
-1. **Proyecto gestionado por color:** usar DaVinci YRGB Color Managed o ACES y asignar correctamente el espacio de entrada de cada clip. Resolve se encarga de las transformaciones hacia el espacio de trabajo y la salida.
-2. **Proyecto manual:** usar nodos Color Space Transform —CST— o LUTs técnicos para convertir entre espacios. En este caso hay que conocer con precisión qué recibe y qué entrega cada transformación.
+Mientras corriges, Resolve ya te muestra el trabajo preparado para esa salida. Así puedes juzgar el resultado que estás construyendo. Si una sala o plataforma exige otra entrega, tendrás que revisar sus requisitos antes de elegir la salida.
 
-<Callout tipo="evitar doble transformación">
-  Si el proyecto ya convierte automáticamente el material Log, no apliques además un LUT técnico Log → Rec.709. La
-  imagen quedaría transformada dos veces.
+<Figure
+  ancho="texto"
+  src="/imagenes/tutoriales/recorrido-color.svg"
+  alt="Video Rec.709, video Log y RAW con revelado pasan por su entrada hacia un espacio común de trabajo. Allí se corrigen los planos y se construye el estilo. La salida prepara la copia matriz Rec.709."
+  caption="Cada archivo entra según cómo se grabó. Trabajamos juntos los planos y preparamos el resultado para la copia matriz."
+/>
+
+### Deja que Resolve haga esas conversiones
+
+Vamos a activar **DaVinci YRGB Color Managed**. Con esta opción, Resolve se encarga de llevar cada captura al espacio de trabajo y de preparar el resultado para la salida que elegimos. Nosotros le damos los datos y nos concentramos en corregir los planos.
+
+También verás **DaVinci YRGB**, que permite organizar las conversiones por tu cuenta, y **ACES**, otro sistema para gestionar el color. Para este recorrido elige Color Managed. Después desactivaremos la elección automática de ajustes y seleccionaremos **Custom**, para poder indicar el espacio de trabajo y la salida que acabamos de elegir. Resolve seguirá haciendo las conversiones, estamos definiendo cuáles debe hacer.
+
+### Ahora configura el proyecto
+
+Si ya tienes una corrección avanzada, guarda primero una copia del proyecto. Cambiar la gestión de color puede modificar el aspecto de los ajustes existentes.
+
+Abre el engranaje de **Project Settings → Color Management** —Ajustes del proyecto → Gestión de color—. Los nombres pueden variar un poco entre versiones e idiomas.
+
+1. En **Color science**, selecciona **DaVinci YRGB Color Managed**.
+2. Desactiva **Automatic color management** y elige **Custom** en **Color processing mode** para mostrar los ajustes.
+3. En **Timeline color space**, selecciona **DaVinci WG/Intermediate**. Si aparecen campos separados, usa **DaVinci Wide Gamut** como espacio y **DaVinci Intermediate** como gamma.
+4. En **Output color space**, selecciona **Rec.709 Gamma 2.4**, el destino SDR que definimos para la copia matriz.
+5. En **Input color space**, establece la entrada predeterminada para los clips que Resolve no identifique de otra manera. Si confirmaste que tu material es Rec.709 Gamma 2.4, selecciona esa combinación. Guarda los cambios.
+
+### Dile a Resolve qué entrada corresponde a cada clip
+
+La entrada predeterminada no convierte todos los archivos en material de esa cámara. Es una referencia de respaldo, debemos revisar los clips que necesitan otra interpretación.
+
+En el **Media Pool**, selecciona un clip de video, haz clic derecho y abre **Input Color Space**. Si grabaste en Log, selecciona la combinación exacta de espacio y curva que identificaste en el punto 1. Puedes seleccionar varios clips y asignarles la misma entrada cuando se hayan grabado con la misma configuración. Para los RAW compatibles, Resolve obtiene la información del formato y de su revelado, que veremos en el siguiente punto.
+
+Si no conoces la entrada de un archivo, cambiar opciones hasta que se vea agradable puede ocultar el problema. Primero confirma cómo se grabó. Una vez que la entrada esté bien definida, los ajustes de exposición, balance y continuidad tendrán una base clara.
+
+<Callout tipo="antes de añadir un LUT de conversión">
+  Con esta configuración, Resolve ya lleva el material de cámara al espacio de trabajo y después a Rec.709 para la
+  salida. Si añades además un LUT técnico Log → Rec.709 al clip, estarás aplicando otra conversión sobre una imagen que
+  ya está siendo gestionada. Más adelante veremos cómo usar LUTs creativos dentro de este recorrido.
 </Callout>
 
-### Orden recomendado para este taller
+**Apoyo en video:** en la [capacitación oficial de Blackmagic, sección Color](https://www.blackmagicdesign.com/es/products/davinciresolve/training), abre **Gestión cromática** para ubicar entrada, trabajo y salida. La página ofrece el tutorial en español y su proyecto de práctica. La interfaz corresponde a una versión anterior, puedes consultar esta parte y continuar con tus clips sin completar el video.
 
-1. Confirmar el espacio de entrada y la gestión de color.
-2. Corregir exposición y balance de blancos.
-3. Igualar los planos entre sí.
-4. Construir el estilo o aplicar un LUT creativo compatible con el espacio de trabajo.
-5. Hacer ajustes finales y comprobar la salida en los scopes.
+## 3. Cuando el material es RAW: revelar antes de corregir
 
-### Estructura de nodos recomendada
+Revelar es convertir los datos RAW en una imagen con una interpretación determinada. Resolve ya hace una primera decodificación al abrir un archivo compatible: **ver una imagen no significa que todas las decisiones de revelado hayan quedado fijadas al grabar**.
 
-En un proyecto gestionado por color, una estructura sencilla puede ser:
+En un video convencional, el balance de blancos y buena parte del procesamiento ya forman parte de los valores de imagen. En RAW podemos modificar ciertos parámetros durante el revelado. Los controles dependen del formato y la cámara, RAW tampoco significa necesariamente datos sin compresión o sin ningún procesamiento previo.
 
-| Nodo   | Función                                                     |
-| ------ | ----------------------------------------------------------- |
-| Node 1 | Exposición y balance de blancos                             |
-| Node 2 | Igualación y correcciones secundarias                       |
-| Node 3 | Estilo o LUT creativo compatible con el espacio de la línea |
-| Node 4 | Ajustes finales, solo si son necesarios                     |
+### Mira el proceso con un archivo BRAW
 
-Las transformaciones de entrada y salida las gestiona el proyecto. En un flujo manual pueden aparecer nodos CST antes y después de estos ajustes; por eso no existe un orden universal que sirva para cualquier LUT.
+Si tienes RAW propio, úsalo. Para una demostración, descarga **un solo archivo original Blackmagic RAW** de la [galería oficial de Pocket Cinema Camera](https://www.blackmagicdesign.com/products/blackmagicpocketcinemacamera/gallery), mediante **Download Camera Original File**. Elige el original, no el video de muestra terminado. Comprueba el tamaño: algunos archivos ocupan varios GB. Puedes seguir con tus clips Rec.709 y ver esta parte en clase.
 
-## Parte 3 · Taller 1: corrección base
+1. Importa el `.braw` y colócalo en una línea de tiempo de prueba dentro del proyecto gestionado por color.
+2. En la página **Color**, selecciona el clip y abre la paleta **Camera RAW**. Un MP4 convencional no ofrece esos controles para revelar la captura.
+3. En **Decode Using**, selecciona **Clip** para ajustar ese archivo. Parte de los valores de cámara. Algunos campos de espacio y gamma pueden estar controlados por la gestión de color, deja que Resolve gestione esa integración, sin añadir un CST o LUT técnico adicional.
+4. Para observar el revelado sin un estilo añadido, comprueba que no esté activa una LUT mediante **Apply LUT**, si aparece disponible. Una LUT incrustada puede ser una indicación de visualización, no una corrección obligatoria.
+5. Prueba **Color Temp** y **Tint**, activa **White Balance: Custom** si hace falta. Ajusta después **Exposure**. Estos cambios ocurren en la interpretación RAW, antes de los nodos de corrección. Vuelve a valores adecuados para la escena y continúa con los nodos.
 
-El objetivo es construir una imagen neutra y consistente.
+<Figure
+  ancho="texto"
+  src="/imagenes/tutoriales/revelado-raw.svg"
+  alt="El archivo RAW pasa por revelado, con ajustes de temperatura, tinte y exposición. La imagen entra al espacio común, pasa por corrección y salida. El video ya procesado entra al recorrido sin esos controles RAW."
+  caption="El revelado cambia el punto de partida. Después siguen la corrección, la continuidad y el estilo. Es un esquema del proceso, no una captura de la interfaz."
+/>
 
-Descarga material original de cámara desde alguna de estas fuentes:
+Cambiar el ISO en el revelado, cuando el formato lo permite, modifica la interpretación del brillo, no cambia la luz que recibió el sensor. Bajar exposición tampoco garantiza recuperar una zona saturada al capturar. **Highlight Recovery**, cuando está disponible, intenta reconstruir información a partir de canales que aún la conservan, no recupera cualquier alta luz perdida.
 
-- [Blackmagic Design · Camera Original File](https://www.blackmagicdesign.com/uk/products/blackmagicpocketcinemacamera/gallery)
-- [ARRI · ARRIRAW sample footage](https://www.arri.com/en/learn-help/learn-help-camera-system/camera-sample-footage-reference-image)
-- [Sony Cinematography · Test footage](https://sony-cinematography.com/testfootage/)
+## 4. Construye una base en tus planos
 
-### Paso 1 · Ajustar exposición
+Vuelve a tu secuencia. Empieza con un plano representativo donde reconozcas la luz y los elementos importantes. **Corregir es ajustar exposición, balance, contraste y saturación para construir una base que tenga sentido para esa imagen.** No todas las escenas necesitan quedar neutras, luminosas o igualmente contrastadas.
 
-Busca:
+### Organiza los ajustes en nodos
 
-- Piel natural.
-- Conservar textura en las altas luces cuando forme parte de la intención.
-- Evitar recortes accidentales en blancos y negros.
-- Una distribución tonal coherente con la escena, comprobada en el waveform además del monitor.
+En la página **Color**, un nodo contiene ajustes que puedes activar, desactivar y modificar por separado. Para empezar basta una cadena en serie: la imagen pasa de un nodo al siguiente. Crea el siguiente con **Add Node → Add Serial** en el menú del editor de nodos y nómbralos según su función.
 
-### Paso 2 · Balance de blancos
+<Figure
+  ancho="texto"
+  src="/imagenes/tutoriales/nodos-color.svg"
+  alt="Dentro del clip: nodo 1 Base para exposición y balance, nodo 2 Continuidad para relacionar el plano con la escena y nodo 3 Estilo para la intención visual. La entrada y salida las gestiona el proyecto fuera de esta cadena."
+  caption="Una estructura sencilla para este proyecto gestionado por color. Empieza solo con Base y añade los demás cuando los necesites."
+/>
 
-Busca:
+### Exposición: decide qué debe verse
 
-- Elementos que deban ser neutros sin dominantes no deseadas.
-- Piel creíble.
+Selecciona **Base** y abre **Primaries / Color Wheels**. Usa los controles de brillo bajo las ruedas para empezar, sin desplazar todavía el color de las ruedas.
 
-No neutralices una luz cálida o fría cuando esa dominante sea parte de la escena.
+- **Offset** desplaza el conjunto de la imagen y sirve para un primer ajuste global.
+- **Lift, Gamma y Gain** actúan principalmente sobre sombras, medios tonos y altas luces, con zonas de influencia que se superponen. No son tres compartimentos independientes.
 
-### Paso 3 · Ajustar contraste
+El control **Gamma** de estas ruedas sirve para ajustar principalmente los medios tonos. Aunque comparte el nombre, moverlo no cambia la curva de entrada o salida que configuraste en la gestión de color.
 
-Busca una separación clara entre sombras, medios y altas luces.
+Abre **Scopes → Waveform**. La posición horizontal corresponde a la imagen de izquierda a derecha, la altura indica el nivel de señal. Observa una zona importante —un rostro, una pared, una tela— mientras ajustas su brillo. En una escala SDR de 0 a 100 IRE, 0 y 100 son referencias de negro y blanco, **no tienes que llenar toda la escala en cada plano**.
 
-### Paso 4 · Saturación base
+Una acumulación plana en un extremo puede indicar recorte. Comprueba también el RGB Parade: un canal puede recortarse antes que los otros. Si una camisa pierde textura al subir Gain, retrocede. Si bajar el nivel solo oscurece una superficie uniforme, puede que la textura ya faltara en la captura. Un reflejo especular sin detalle puede ser coherente con la escena.
 
-Mejor quedarse corto que saturar demasiado.
+### Balance de blancos: reconoce la luz
 
-### Validación
+En **Primaries**, prueba **Temp** y **Tint** para corregir una dominante no deseada. Aquí actúan sobre la imagen ya decodificada, no son los mismos ajustes de revelado de Camera RAW.
 
-Antes de continuar, revisa la imagen y los scopes:
+Toma como referencia algo que deba verse neutro **bajo esa iluminación**. El **RGB Parade** muestra los niveles de rojo, verde y azul: una superficie neutra puede ayudar a detectar un desequilibrio, pero no debes alinear los canales de toda la escena. Una pared verde y una lámpara cálida producen diferencias legítimas.
 
-- ¿La piel se ve natural?
-- ¿Las sombras no están lavadas?
-- ¿Las zonas brillantes aún tienen textura o se volvieron blanco plano?
-  - Camisa blanca con textura → bien.
-  - Camisa completamente blanca, sin textura → recortada.
-- ¿La imagen se siente consistente?
+Cuida la piel cuando aparezca, sin perseguir un único color ni un nivel de brillo universal. Conserva la luz cálida, fría o coloreada cuando forme parte de la situación.
 
-### Entrega del taller 1
+### Contraste y saturación: da forma a la base
 
-Exportar una **base consistente**, sin un estilo añadido que dificulte comparar los planos.
+Con **Contrast**, aumenta o reduce la separación tonal, **Pivot** cambia el punto alrededor del cual se distribuye ese contraste. Haz ajustes pequeños y vuelve a mirar las zonas importantes: modificar contraste también puede cambiar cómo percibimos la exposición y el color.
 
-## Parte 4 · Taller 2: LUTs
+Con **Saturation**, ajusta la intensidad general del color. Observa especialmente pieles, luces de color y objetos muy saturados. El **Vectorscope** muestra la distribución de tono y saturación: alejarse del centro indica más saturación, no más calidad. No hay una cantidad correcta para todas las escenas.
 
-El objetivo es usar los LUTs como herramienta, no como filtro automático.
+Para comprobar un ajuste basta con desactivar brevemente ese nodo —**Enable/Disable Node** en su menú— y volver a activarlo. Mira también unos segundos en movimiento: una corrección puede funcionar en un fotograma y fallar cuando el personaje se acerca a la luz.
 
-### Paso 1 · Verificar y aplicar el LUT
+**Apoyo en video:** en la [capacitación oficial, sección Color](https://www.blackmagicdesign.com/es/products/davinciresolve/training), **Introducción al etalonaje** muestra herramientas primarias y scopes. Consulta la herramienta que estés usando y vuelve a tu secuencia.
 
-Comprueba qué espacio de entrada espera cada LUT. Después, aplica mínimo dos LUTs creativos compatibles sobre la base corregida. Un LUT técnico de conversión no es una alternativa estética y no se debe comparar como si fuera un _look_.
+## 5. Dale continuidad a la escena
 
-### Paso 2 · Controlar intensidad
+Una conversión correcta no elimina diferencias de iluminación o exposición entre tomas. La **igualación** busca que los planos se relacionen como parte de una misma situación, conservando las diferencias que tienen sentido.
 
-Si es necesario, reduce la intensidad del LUT usando _Key Output_.
+1. En el visor del plano de referencia, haz clic derecho y elige **Grab Still**. La imagen queda en **Gallery**.
+2. Selecciona otro plano y activa **Image Wipe** con esa referencia. La división del visor permite tener ambas imágenes a la vista.
+3. En **Continuidad**, ajusta primero la relación de brillo, luego las dominantes y después contraste o saturación, según lo que necesite el corte. Si aún no hiciste su base, empieza por ella.
 
-### Paso 3 · Alimentar y ajustar el LUT
+Busca elementos compartidos: la misma cara, una prenda, una pared. No copies valores esperando resultados idénticos, una toma puede necesitar ajustes distintos para llegar a una relación coherente. Reproduce el corte y sigue trabajando: interesa que el salto de color o brillo no distraiga, salvo que lo estés buscando.
 
-Si algo se rompe, revisa primero que el LUT reciba el espacio correcto. Después usa un nodo anterior al LUT para ajustar la señal que entra y uno posterior para retoques finales. Esto suele funcionar mejor que intentar reparar todo después de la transformación.
+Un contraplano orientado hacia una ventana puede ser más luminoso, una entrada a otra habitación puede cambiar de temperatura. Emparejar no consiste en borrar la puesta en escena.
 
-### Ejercicio de análisis
+## 6. Construye una intención y usa los LUTs con criterio
 
-Completa esta tabla para cada prueba:
+El **estilo** es una decisión estética y narrativa sobre la pieza. Puede apoyarse en contraste, relaciones entre colores, densidad de sombras o saturación. Una imagen fría puede sugerir distancia y una cálida intimidad, pero esas asociaciones dependen del contexto: no son un diccionario de emociones.
 
-| LUT | Qué mejora | Qué rompe | Qué emoción genera |
-| --- | ---------- | --------- | ------------------ |
-|     |            |           |                    |
-|     |            |           |                    |
+En **Estilo**, empieza con una intención concreta: por ejemplo, mantener sombras densas y reducir la saturación del entorno. Puedes construirla con las herramientas que ya usaste. Los ajustes de cada clip siguen siendo independientes aunque uses los mismos nombres de nodo.
 
-## Parte 5 · Evaluación crítica
+### Qué hace un LUT
 
-Responde:
+Un **LUT —Look-Up Table—** es una tabla que transforma valores: a un color de entrada le asigna un color de salida. No analiza la escena ni decide qué exposición o balance necesita cada plano.
 
-- ¿Por qué usar este LUT?
-- ¿Cuándo no lo usarías?
-- ¿Qué hace mejor que un ajuste manual?
+| Tipo de uso  | Función                                             | Qué debes conocer                                                                     |
+| ------------ | --------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| **Técnico**  | Convertir una señal entre referencias determinadas. | Espacio y gamma de entrada y salida. Nuestro recorrido ya gestiona esas conversiones. |
+| **Creativo** | Proponer una transformación estética.               | También tiene requisitos de entrada y salida, aunque se venda como un estilo.         |
 
-## Parte 6 · Bibliotecas de LUTs
+Un archivo puede combinar ambas funciones. Su nombre o una imagen promocional no bastan para saber dónde aplicarlo.
 
-### [FreshLUTs](https://freshluts.com/)
+### Aplicarlo en este recorrido
 
-Colección grande de LUTs gratuitos con estilos cinematográficos y creativos.
+Los nodos de nuestro proyecto reciben **DaVinci Wide Gamut / Intermediate**. Para poner un LUT directamente en **Estilo**, debe estar documentado para recibir y devolver esa misma referencia. **Un LUT Rec.709 no se vuelve compatible porque la exportación sea Rec.709**: dentro de los nodos aún estamos en el espacio de trabajo.
 
-### [Uppbeat](https://uppbeat.io/luts)
+Para instalar uno compatible, abre **Project Settings → Color Management → Lookup Tables → Open LUT Folder**, copia el archivo, vuelve a Resolve y pulsa **Update Lists**. En la página Color, haz clic derecho en **Estilo** y selecciónalo en **LUT**. Mantén la base en los nodos anteriores.
 
-Colección de LUTs creativos. Revisa la licencia y el espacio de entrada indicado para cada descarga.
+Si es exclusivamente creativo y conserva el espacio de entrada y salida, puedes moderarlo en **Key → Key Output → Gain** del nodo. Una transformación técnica no debe mezclarse parcialmente con la señal original como si fuera la intensidad de un filtro.
 
-### [FixThePhoto](https://fixthephoto.com/free-luts)
+Si solo tienes un LUT para otra referencia, necesitas conversiones explícitas hacia su entrada y desde su salida, compatibles con el resto de la cadena. Ese es un flujo más avanzado: por ahora construye el estilo manualmente o usa un LUT documentado para nuestro espacio. Si no indica qué señal espera y entrega, no puedes determinar dónde aplicarlo correctamente.
 
-Colecciones organizadas por estilos como cine, GoPro, retro y _vlog_.
+Si el resultado se rompe, revisa primero la compatibilidad. Después ajusta la base que alimenta el LUT y, si hace falta, añade un nodo posterior para retoques. Un LUT puede perder detalle o comprimir colores de una manera que ningún ajuste posterior logre deshacer.
 
-### [PremiumBeat](https://www.premiumbeat.com/blog/29-free-luts-for-video/)
+<Callout tipo="el estilo pertenece a la pieza">
+  Un LUT puede servir en un plano y fallar en otro. Úsalo si ayuda a la intención del conjunto. No hace falta elegir uno
+  para terminar la corrección: un estilo construido manualmente también es una decisión completa.
+</Callout>
 
-Colección curada para estilos comerciales.
+## 7. Cuida el color al exportar
 
-### Recomendación de uso
+Vuelve al destino que definiste al comienzo. Seguimos preparando una salida **Rec.709 Gamma 2.4, SDR**. Conserva esa transformación en la gestión de color, elegir MOV, MP4 o un códec no la sustituye.
 
-No descarguen LUTs para “arreglar” material. Descárguenlos para probar estilos, comparar resultados y entender transformaciones.
+En **Deliver**, prepara la copia matriz con el contenedor y códec adecuados a la entrega. En los ajustes avanzados, comprueba que **Color Space Tag** y **Gamma Tag** correspondan a la salida, **Same as Project** sirve si refleja la configuración que definimos. Las etiquetas ayudan al reproductor a interpretar el archivo: **cambiar una etiqueta no convierte por sí solo los valores de color**.
+
+Deja **Data Levels** en **Auto**, salvo que una especificación requiera otra cosa. Full y Video describen rangos de codificación, no dos calidades, una interpretación incorrecta puede levantar los negros o aumentar el contraste.
+
+Antes de exportar toda la pieza, genera un fragmento corto representativo y reimpórtalo. Asigna al archivo la entrada que corresponde a su salida exportada —aquí, Rec.709 Gamma 2.4— y compáralo con la secuencia bajo la misma gestión de color. Esto ayuda a detectar errores de transformación, niveles o compresión.
+
+Comprueba además el archivo en el reproductor y pantalla de destino cuando sea posible. Reimportar verifica el recorrido dentro de Resolve, no garantiza que todas las pantallas lo muestren igual. Si aparecen diferencias, revisa gestión de color, etiquetas, niveles y condiciones de visualización antes de alterar la corrección para compensarlas.
+
+Conserva la copia matriz y el proyecto con sus originales. Incluye los LUTs externos al trasladar el trabajo y, si usaste archivos RAW auxiliares `.sidecar`, consérvalos también. Desde la matriz prepara las copias de publicación. Retoma [Formatos de finalización](/tutoriales/formatos-de-finalizacion/) para elegir su codificación.
+
+**Apoyo en video:** [Entrega de contenidos, en la capacitación oficial de Blackmagic](https://www.blackmagicdesign.com/es/products/davinciresolve/training), para ubicar los controles de Deliver y la cola de renderización.
+
+## Consulta: LUTs y otras formas de gestionar el color
+
+### LUTs 1D y 3D
+
+Un **LUT 1D** transforma cada canal por separado mediante curvas de entrada y salida. Puede modificar gamma o contraste, pero no mezcla canales para transformar relaciones complejas de tono y saturación. Un **LUT 3D** transforma combinaciones de rojo, verde y azul y permite cambios más complejos entre colores. Esta clasificación describe cómo funciona la tabla, no indica por sí sola si su uso es técnico o creativo.
+
+### Bibliotecas para explorar después
+
+Puedes consultar [FreshLUTs](https://freshluts.com/), [Uppbeat](https://uppbeat.io/luts), [FixThePhoto](https://fixthephoto.com/free-luts) y [PremiumBeat](https://www.premiumbeat.com/blog/29-free-luts-for-video/). Comprueba licencia, requisitos de entrada y salida, y compatibilidad con tu recorrido antes de usar una descarga. No necesitas estas bibliotecas para seguir el tutorial.
+
+### CST y ACES
+
+En un flujo manual, **Color Space Transform —CST—** permite hacer conversiones mediante nodos. Hay que definir qué señal recibe y entrega cada transformación y dónde se hacen las correcciones. **ACES** es otro sistema de gestión de color, con su propia organización de entradas, trabajo y salida. Son alternativas para otros recorridos, no se añaden como pasos extra a la configuración que usamos.
 
 ## Para profundizar
 
-- [Blackmagic Design · Gestión profesional del color](https://www.blackmagicdesign.com/es/products/davinciresolve/color)
-- [Blackmagic Design · Manuales de DaVinci Resolve](https://www.blackmagicdesign.com/support/family/davinci-resolve-and-fusion)
+- [Sony · Qué es S-Log](https://www.sony.com/electronics/support/e-mount-body-ilce-7-series/ilce-7sm2/articles/00145908). Por qué se prepara para trabajar el color después de grabar.
+- [ITU · Norma Rec.709](https://www.itu.int/rec/R-REC-BT.709). Referencia técnica de color y codificación de video HDTV.
+- [Blackmagic Design · Capacitación, videos y proyectos de práctica](https://www.blackmagicdesign.com/es/products/davinciresolve/training). Busca la guía de color y el material correspondiente a tu versión.
+- [Nikon · Configurar la gestión de color en Resolve](https://nps.nikonimaging.com/technical_info/technical_solutions/z_cinema_tips/guide/en/edit_with_davinci_resolve_13.html). Referencia ilustrada de los ajustes, su entrada N-Log corresponde al material Nikon, no a todas las capturas.
+- [Blackmagic Design · Blackmagic RAW](https://www.blackmagicdesign.com/products/blackmagicraw/). Revelado, metadatos y LUTs incrustadas.
+- [Blackmagic Design · Manuales de DaVinci Resolve](https://www.blackmagicdesign.com/support/family/davinci-resolve-and-fusion). Consulta gestión de color, Camera RAW y exportación para tu versión.
